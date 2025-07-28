@@ -1,0 +1,9 @@
+#wpbody-content form.eaar-edit-post-type-form .metabox-holder {
+    padding-top: 0;
+}
+#wpbody-content table.eaar-visibility-options-table.form-table th,
+#wpbody-content table.eaar-visibility-options-table.form-table td,
+#wpbody-content table.eaar-capabilities-table.form-table th,
+#wpbody-content table.eaar-capabilities-table.form-table td {
+    padding: 10px;
+}

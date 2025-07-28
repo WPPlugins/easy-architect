@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "easy-architect/meta",
+  "version": "1.0.0",
+  "title": "Easy Architect Meta",
+  "category": "widget",
+  "description": "Custom meta field management for supported post types.",
+  "textdomain": "easy-architect",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

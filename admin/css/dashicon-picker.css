@@ -1,0 +1,40 @@
+.dashicon-picker-modal {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    padding: 10px;
+    position: absolute;
+    z-index: 1000;
+    margin-top: 4px;
+    margin-right: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    min-width: 260px;
+    max-width: 400px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+.dashicon-picker-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 0;
+}
+.dashicon-picker-list .dashicons {
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background-color: transparent;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+.dashicon-picker-list .dashicons:hover,
+.dashicon-picker-list .dashicons:focus {
+    border-color: #007cba;
+    background-color: #f0f6fa;
+    outline: none;
+}
+.dashicon-preview {
+    margin-left: 10px;
+    font-size: 24px;
+    vertical-align: middle;
+}

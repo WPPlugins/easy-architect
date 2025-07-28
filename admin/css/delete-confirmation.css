@@ -1,0 +1,20 @@
+.ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset button:first-child {
+    background: #d63638;
+    color: white;
+    border-color: #d63638;
+}
+
+.ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset button:first-child:hover {
+    background: #c23628;
+    border-color: #c23628;
+}
+
+.eaar-delete-modal label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+.eaar-delete-modal input[type="radio"] {
+    margin-right: 8px;
+}
