@@ -37,11 +37,31 @@ export default function MetaPlugin() {
     // Fetch meta fields when component mounts
     useEffect(() => {
         wp.apiFetch({ url: '/wp-json/eaar/v1/meta-editor-data?posttype=' + postType })
-            .then(({ metaFields, availableTypes }) => {
+            .then((response) => {
+                // Check for WP_Error-like response
+                if (response && (response.code || response.message)) {
+                    dispatch('core/notices').createErrorNotice(
+                        response.message || __('Unknown error loading meta fields.', 'easy-architect'),
+                        { type: 'snackbar' }
+                    );
+                    setMetaFields([]);
+                    setAvailableTypes([]);
+                    return;
+                }
+                // Normal response
+                const { metaFields, availableTypes } = response;
                 dispatch(STORE_KEY).setMetaFields(metaFields);
                 dispatch(STORE_KEY).setAvailableTypes(availableTypes);
                 setMetaFields(metaFields);
                 setAvailableTypes(availableTypes);
+            })
+            .catch((error) => {
+                dispatch('core/notices').createErrorNotice(
+                    error.message || __('Failed to load meta fields.', 'easy-architect'),
+                    { type: 'snackbar' }
+                );
+                setMetaFields([]);
+                setAvailableTypes([]);
             });
     }, [postType]);
 
@@ -145,9 +165,9 @@ export default function MetaPlugin() {
                                     __nextHasNoMarginBottom
                                     label={ __('Type', 'easy-architect') }
                                     value={ type }
-                                    options={availableTypes.map(type => ({
-                                        label: type.charAt(0).toUpperCase() + type.slice(1),
-                                        value: type
+                                    options={Object.entries(availableTypes).map(([key, data]) => ({
+                                        label: data.label,
+                                        value: key,
                                     }))}
                                     onChange={setType}
                                     required

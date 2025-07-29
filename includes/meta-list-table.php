@@ -183,6 +183,17 @@ class EAAR_Meta_List_Table extends WP_List_Table {
         );
     }
 
+    /**
+     * Render the type column with the translated label.
+     *
+     * @since 1.0.0
+     * @param array $item The current item data.
+     * @return string The translated type label.
+     */
+    public function column_type($item) {
+        return esc_html(EAAR_Meta::get_label_for_type($item['type']));
+    }
+
     public function single_row($item) {
         // Add a class and a data-id attribute for sortable JS
         printf(

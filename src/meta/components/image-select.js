@@ -30,25 +30,25 @@ export default function ImageSelect({ label, value, onChange }) {
                                 <Button
                                     __next40pxDefaultSize
                                     className={
-                                        ! value
+                                        !imageObj
                                             ? 'editor-meta-image__toggle'
                                             : 'editor-meta-image__preview'
                                     }
                                     onClick={ open }
                                 >
-                                    { !! value && (
+                                    { !!imageObj && (
                                         <img
                                             className="editor-meta-image__preview-image"
                                             src={ imageObj?.sizes?.medium?.url || imageObj?.source_url }
                                             alt={ imageObj?.alt || '' }
                                         />
                                     )}
-                                    {!value && (
+                                    { !imageObj && (
                                         __('Set image', 'easy-architect')
                                     )}
                                 </Button>
                                 
-								{ !! value && (
+								{ !!imageObj && (
 									<HStack
 										className={ 'editor-meta-image__actions' }
 									>

@@ -23,26 +23,6 @@ class EAAR_Meta {
     private EAAR_Database $_eaardb;
 
     /**
-     * Lookup for meta types to WP types.
-     *
-     * @var array
-     */
-    private const TYPE_MAP = [
-        'text'     => 'string',
-        'image'    => 'number',
-        'date'     => 'string',
-        'time'     => 'string',
-        'datetime' => 'string'
-    ];
-
-    /**
-     * List of available meta field types.
-     *
-     * @var array
-     */
-    public const AVAILABLE_TYPES = ['text', 'image', 'date', 'time', 'datetime'];
-
-    /**
      * Constructor: Sets up hooks and loads the meta menu.
      */
     public function __construct() {
@@ -59,12 +39,55 @@ class EAAR_Meta {
     }
 
     /**
-     * Return array of available types.
-     *
-     * @return array
-     */
+    * Return array of available custom field types with their labels and meta types.
+    *
+    * @return array Associative array of type keys to arrays with 'label' and 'meta_type'.
+    */
     public static function get_available_types(): array {
-        return self::AVAILABLE_TYPES;
+        return [
+            'text' => [
+                'label'     => esc_html__( 'Text', 'easy-architect' ),
+                'meta_type' => 'string',
+            ],
+            'image' => [
+                'label'     => esc_html__( 'Image', 'easy-architect' ),
+                'meta_type' => 'number',
+            ],
+            'date' => [
+                'label'     => esc_html__( 'Date', 'easy-architect' ),
+                'meta_type' => 'string',
+            ],
+            'time' => [
+                'label'     => esc_html__( 'Time', 'easy-architect' ),
+                'meta_type' => 'string',
+            ],
+            'datetime' => [
+                'label'     => esc_html__( 'Datetime', 'easy-architect' ),
+                'meta_type' => 'string',
+            ],
+        ];
+    }
+
+    /**
+     * Get the WordPress meta type for a given custom field type.
+     *
+     * @param string $type The custom field type key (e.g., 'text', 'image').
+     * @return string The corresponding WordPress meta type (e.g., 'string', 'number').
+     */
+    public static function get_meta_type_for( string $type ): string {
+        $types = self::get_available_types();
+        return $types[$type]['meta_type'] ?? 'string';
+    }
+
+    /**
+     * Get the translated label for a given custom field type.
+     *
+     * @param string $type The custom field type key (e.g., 'text', 'image').
+     * @return string The translated label for the type, or ucfirst($type) if not found.
+     */
+    public static function get_label_for_type( string $type ): string {
+        $types = self::get_available_types();
+        return $types[$type]['label'] ?? ucfirst($type);
     }
 
     /**
@@ -78,7 +101,7 @@ class EAAR_Meta {
         foreach ($this->_meta_fields as $field) {
             register_meta('post', $field->meta_key, [
                 'object_subtype'    => $field->post_type_slug,
-                'type'              => self::TYPE_MAP[$field->type] ?? 'string',
+                'type'              => self::get_meta_type_for($field->type),
                 'single'            => true,
                 'show_in_rest'      => true,
                 'label'             => $field->label,
@@ -100,11 +123,11 @@ class EAAR_Meta {
             'callback' => function( WP_REST_Request $request ) {
                 $post_type_slug = $request->get_param('posttype');
                 if (empty($post_type_slug) || $post_type_slug === "undefined") {
-                    return rest_ensure_response([
-                        'metaFields' => [],
-                        'availableTypes' => EAAR_Meta::get_available_types(),
-                        'error' => 'Missing or invalid post type.'
-                    ]);
+                    return new WP_Error(
+                        'eaar_invalid_post_type',
+                        __('Missing or invalid post type.', 'easy-architect'),
+                        [ 'status' => 400 ]
+                    );
                 }
                 return [
                     'metaFields'      => $this->_eaardb->get_meta_by_post_type_slug($post_type_slug),
@@ -154,7 +177,10 @@ class EAAR_Meta {
         }
 
         $type = $request->get_param('type');
-        $type = isset($type) && $type !== "undefined" ? $type : "text";
+        $available_types = self::get_available_types();
+        if (!isset($available_types[$type])) {
+            $type = 'text';
+        }
 
         $label = substr(esc_html($label), 0, 36);
         $post_type_slug = sanitize_key($post_type_slug);
@@ -166,7 +192,7 @@ class EAAR_Meta {
             // Immediately register the new meta field for the block editor
             register_meta('post', $meta_key, [
                 'object_subtype'    => $post_type_slug,
-                'type'              => self::TYPE_MAP[$type] ?? 'string',
+                'type'              => self::get_meta_type_for($type),
                 'single'            => true,
                 'show_in_rest'      => true,
                 'label'             => $label,

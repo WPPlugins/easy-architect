@@ -153,8 +153,10 @@ class EAAR_Meta_Menu {
                                 <div class="form-field meta-type-wrap">
                                     <label for="meta-type"><?php esc_html_e('Type', 'easy-architect'); ?></label>
                                     <select name="meta-type" id="meta-type" aria-required="true" aria-describedby="type-description" required>
-                                        <?php foreach (EAAR_Meta::get_available_types() as $type): ?>
-                                            <option value="<?php echo esc_attr($type); ?>"><?php echo esc_html(ucfirst($type)); ?></option>
+                                        <?php foreach (EAAR_Meta::get_available_types() as $key => $value): ?>
+                                            <option value="<?php echo esc_attr($key); ?>">
+                                                <?php echo esc_html($value['label']); ?>
+                                            </option>
                                         <?php endforeach; ?>
                                     </select>
                                     <p id="type-description"><?php esc_html_e('Select the type of your custom meta field.', 'easy-architect'); ?></p>
@@ -232,9 +234,9 @@ class EAAR_Meta_Menu {
         }
 
         $available_types = EAAR_Meta::get_available_types();
-        $type = !empty($_POST['meta-type']) && in_array($_POST['meta-type'], $available_types, true)
+        $type = !empty($_POST['meta-type']) && array_key_exists($_POST['meta-type'], $available_types)
             ? sanitize_text_field($_POST['meta-type'])
-            : $available_types[0];
+            : array_key_first($available_types);
 
         $meta_key = EAAR_Meta::sanitize_key($post_type_slug . ' ' . $label);
         $description = !empty($_POST['meta-description']) ? sanitize_textarea_field($_POST['meta-description']) : null;

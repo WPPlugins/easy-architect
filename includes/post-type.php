@@ -100,8 +100,8 @@ class EAAR_Post_Type {
             $taxonomy = sanitize_key( $item->post_type_slug . '-category' );
 
             $tax_args = array(
-                'hierarchical'      => true,
                 'labels'            => $labels,
+                'hierarchical'      => true,
                 'show_ui'           => true,
                 'show_admin_column' => true,
                 'query_var'         => true,
