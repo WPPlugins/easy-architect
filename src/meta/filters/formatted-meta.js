@@ -23,16 +23,21 @@ const withFormattedMeta = createHigherOrderComponent((BlockEdit) => (props) => {
     ) {
         const metaType = getDateTimeMetaType(props.attributes);
         if (metaType) {
-            let format;
+            let format, content = props.attributes.content;
             if (metaType === 'date') {
                 format = getSettings().formats.date;
             } else if (metaType === 'time') {
                 format = getSettings().formats.time;
+                // Prepend today's date if only time is present
+                if (/^\d{2}:\d{2}(:\d{2})?$/.test(content)) {
+                    const today = new Date().toISOString().split('T')[0];
+                    content = `${today}T${content}`;
+                }
             } else {
                 // datetime
                 format = `${getSettings().formats.date} ${getSettings().formats.time}`;
             }
-            const formatted = dateI18n(format, props.attributes.content);
+            const formatted = dateI18n(format, content);
             return <BlockEdit {...props} attributes={{ ...props.attributes, content: formatted }} />;
         }
     }

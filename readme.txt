@@ -3,7 +3,7 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              custom post type, admin, meta, custom fields, templates
 Tested up to:      6.8
-Stable tag:        1.0.2
+Stable tag:        1.0.3
 Requires at least: 6.7
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
@@ -108,6 +108,13 @@ But it's working best with Block Themes.
 10. Display your meta data on the frontend—only fields with content are shown for a clean, dynamic presentation.
 
 == Changelog ==
+
+= 1.0.3 =
+* Improved time meta field UI: time input now matches the look and feel of other meta controls, with inline editing and grouped action buttons.
+* Fixed: Time input no longer closes unexpectedly when editing inside the block editor.
+* Refined CSS for time and date controls for better alignment and consistency with WordPress admin styles.
+* Cleaned up and simplified the DateTimeSelect component (removed unused 'time' mode).
+* General code cleanup and minor UI/UX enhancements.
 
 = 1.0.2 =
 * Improved image select control for meta fields in the editor.

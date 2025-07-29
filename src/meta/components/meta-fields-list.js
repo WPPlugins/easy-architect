@@ -6,7 +6,8 @@ import { useEntityProp } from '@wordpress/core-data';
 import {
     ImageSelect,
     DateTimeSelect,
-    EasyTextControl
+    EasyTextControl,
+    EasyTimeSelect
 } from './';
 
 export default function MetaFieldsList({ metaFields, postType }) {
@@ -19,7 +20,7 @@ export default function MetaFieldsList({ metaFields, postType }) {
         text: EasyTextControl,
         datetime: DateTimeSelect,
         date: DateTimeSelect,
-        time: DateTimeSelect,
+        time: EasyTimeSelect,
         image: ImageSelect,
         // ...add more as needed
     };
@@ -30,7 +31,7 @@ export default function MetaFieldsList({ metaFields, postType }) {
             value: meta[element.meta_key],
             onChange: (newValue) => setMeta({ ...meta, [element.meta_key]: newValue }),
         };
-        if (['datetime', 'date', 'time'].includes(element.type)) {
+        if (['datetime', 'date'].includes(element.type)) {
             return { ...baseProps, mode: element.type };
         }
         return baseProps;

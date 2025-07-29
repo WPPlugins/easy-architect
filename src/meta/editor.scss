@@ -114,6 +114,43 @@
     padding: 16px;
 }
 
+/***************************/
+/* META TIME Select Field */
+/***************************/
 
+.editor-time-select__container {
+    box-shadow: 0 0 0 1px #ccc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 40px;
+    outline-offset: -1px;
+    overflow: hidden;
+    padding: 0 12px; // Add horizontal padding
+    width: 100%;
+    border: 1px solid #949494;
+    border-radius: 2px;
+    background: #fff;
+    transition: border-color 0.1s;
+}
 
+.editor-time-select__input {
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    color: #1d2327;
+    outline: none;
+    min-width: 80px;
+    padding: 4px 0;
+    text-align: center;
+}
 
+.editor-time-select__container:focus-within,
+.editor-time-select__input:focus {
+    border-color: #3858e9;
+}
+
+.editor-time-select__container input.editor-time-select__input {
+    min-width: 80px;
+    max-width: 120px;
+}

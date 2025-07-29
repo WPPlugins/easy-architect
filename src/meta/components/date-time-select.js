@@ -5,8 +5,7 @@ import {
     Popover,
     Button,
     DateTimePicker,
-    DatePicker,
-    TimePicker
+    DatePicker
 } from '@wordpress/components';
 import { useState, useRef } from '@wordpress/element';
 
@@ -19,9 +18,6 @@ export default function DateTimeSelect({ label, value, onChange, mode = 'datetim
         case 'date':
             Picker = DatePicker;
             break;
-        case 'time':
-            Picker = TimePicker;
-            break;
         default:
             Picker = DateTimePicker;
     }
@@ -33,10 +29,6 @@ export default function DateTimeSelect({ label, value, onChange, mode = 'datetim
             // Return only the date part in ISO format (YYYY-MM-DD)
             return now.toISOString().split('T')[0];
         }
-        if (mode === 'time') {
-            // Return only the time part in HH:mm:ss (24h)
-            return now.toTimeString().split(' ')[0];
-        }
         // Default: full ISO string
         return now.toISOString();
     };
@@ -44,7 +36,6 @@ export default function DateTimeSelect({ label, value, onChange, mode = 'datetim
     // Helper to get the correct button label
     const getNowLabel = () => {
         if (mode === 'date') return __('Today', 'easy-architect');
-        if (mode === 'time') return __('Now', 'easy-architect');
         return __('Now', 'easy-architect');
     };
 
@@ -59,7 +50,6 @@ export default function DateTimeSelect({ label, value, onChange, mode = 'datetim
                 { value ? (
                     <span className="editor-meta-date__preview-date">
                         { mode === 'date' && dateI18n(getSettings().formats.date, value) }
-                        { mode === 'time' && dateI18n(getSettings().formats.time, value) }
                         { mode === 'datetime' && dateI18n(
                             `${getSettings().formats.date} ${getSettings().formats.time}`,
                             value
@@ -68,9 +58,7 @@ export default function DateTimeSelect({ label, value, onChange, mode = 'datetim
                 ) : (
                     mode === 'date'
                         ? __('Set date', 'easy-architect')
-                        : mode === 'time'
-                            ? __('Set time', 'easy-architect')
-                            : __('Set date & time', 'easy-architect')
+                        : __('Set date & time', 'easy-architect')
                 )}
             </Button>
             { isOpen && (
@@ -79,7 +67,7 @@ export default function DateTimeSelect({ label, value, onChange, mode = 'datetim
                     onClose={ () => setIsOpen(false) }
                     placement="right-start"
                     focusOnMount={false}
-                    focusLock={true}
+                    focusLock={false}
                     className="editor-meta-date__popover"
                 >
                     <div className="editor-meta-date__popover-header">
@@ -106,9 +94,9 @@ export default function DateTimeSelect({ label, value, onChange, mode = 'datetim
                     </div>
                     <div className="editor-meta-date__popover-content">
                         <Picker
-                            currentDate={ value }
-                            onChange={ (newDate) => {
-                                onChange(newDate);
+                            currentDate={value}
+                            onChange={ (newValue) => {
+                                onChange(newValue);
                                 setIsOpen(false);
                             } }
                             is12Hour={ getSettings().formats.time.indexOf('a') !== -1 }
