@@ -1,8 +1,9 @@
 === Easy Architect ===
 Contributors:      juergen74
+Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              custom post type, admin, meta, custom fields, templates
 Tested up to:      6.8
-Stable tag:        1.0.0
+Stable tag:        1.0.1
 Requires at least: 6.7
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
@@ -108,18 +109,8 @@ But it's working best with Block Themes.
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix: Resolved an issue where the editor JavaScript (index.js) was not loading due to an incorrect dependency handle in the build output. The plugin sidebar and meta features now load reliably in the block editor.
+
 = 1.0.0 =
 * Initial release
-
-== Upgrade Notice ==
-
-= 1.0.0 =
-Initial release of Easy Architect - create dynamic templates with custom post types and fields.
-
-== Credits ==
-
-Developed by juergen74.
-
-== License ==
-
-This plugin is free software, released under the GPLv2 or later license. You can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or any later version.

@@ -1,6 +1,6 @@
 // Import all filters to register them
-import './enhance-group-block';
 import './add-css-classes';
-import './group-block-inspector-controls';
+import './enhance-group-block';
 import './formatted-meta';
+import './group-block-inspector-controls';
 import './with-image-block-id-binding';

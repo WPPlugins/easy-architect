@@ -4,12 +4,10 @@ import {
     Button,
     __experimentalHStack as HStack,
 } from '@wordpress/components';
-import { MediaUpload, MediaUploadCheck } from '@wordpress/blockEditor';
+import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
 import { useSelect } from '@wordpress/data';
 
-
 export default function ImageSelect({ label, value, onChange }) {
-
     // Get the current imageObj from the editor store
     const { imageObj } =
             useSelect( ( select ) => ( {

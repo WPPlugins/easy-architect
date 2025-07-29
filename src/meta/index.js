@@ -4,10 +4,9 @@ import { select } from '@wordpress/data';
 
 import './editor.scss';
 import './style.scss';
-
 /**
  * Internal dependencies
- */
+*/
 import MetaPlugin from './meta-plugin';
 
 /**

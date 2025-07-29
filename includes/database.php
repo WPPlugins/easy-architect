@@ -71,7 +71,7 @@ class EAAR_Database {
                 `post_type_slug` varchar(20) NOT NULL,
                 `label` varchar(36) NOT NULL,
                 `description` text DEFAULT NULL,
-                `type`varchar(20) NOT NULL DEFAULT 'text',
+                `type` varchar(20) NOT NULL DEFAULT 'text',
                 `position` int(10) unsigned NOT NULL,
                 PRIMARY KEY (`meta_id`)
             ) $charset_collate;",
