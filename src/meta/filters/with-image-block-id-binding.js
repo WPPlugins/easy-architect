@@ -49,34 +49,38 @@ const withImageBlockIdBinding = createHigherOrderComponent((BlockEdit) => {
         };
 
         useEffect(() => {
-            if (!boundId) {
-                setAttributes({
-                    id: null,
-                    url: null,
-                    alt: null,
-                    caption: null,
-                    title: null,
-                });
-                return;
-            }
-
-            if (image && url !== image.source_url) {
-                const sizeSlug = props.attributes.sizeSlug || 'large';
-                let mediaAttributes = pickRelevantMediaFiles(image, sizeSlug);
-
-                // Normalize newlines in caption to <br>
-                if (
-                    typeof mediaAttributes.caption === 'string' &&
-                    mediaAttributes.caption.includes('\n')
-                ) {
-                    mediaAttributes.caption = mediaAttributes.caption.replace(/\n/g, '<br>');
+            // Only touch attributes if this block is actually bound to a meta field
+            if (metaKey && props.attributes?.metadata?.bindings?.id?.args?.key === metaKey) {
+                if (!boundId) {
+                    // Only clear if this was previously set by meta binding
+                    setAttributes({
+                        id: undefined,
+                        url: undefined,
+                        alt: undefined,
+                        caption: undefined,
+                        title: undefined,
+                    });
+                    return;
                 }
 
-                setAttributes({
-                    ...mediaAttributes,
-                    id: boundId,
-                    sizeSlug,
-                });
+                if (image && url !== image.source_url) {
+                    const sizeSlug = props.attributes.sizeSlug || 'large';
+                    let mediaAttributes = pickRelevantMediaFiles(image, sizeSlug);
+
+                    // Normalize newlines in caption to <br>
+                    if (
+                        typeof mediaAttributes.caption === 'string' &&
+                        mediaAttributes.caption.includes('\n')
+                    ) {
+                        mediaAttributes.caption = mediaAttributes.caption.replace(/\n/g, '<br>');
+                    }
+
+                    setAttributes({
+                        ...mediaAttributes,
+                        id: boundId,
+                        sizeSlug,
+                    });
+                }
             }
         }, [boundId, image]);
 
