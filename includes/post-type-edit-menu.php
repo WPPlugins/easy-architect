@@ -127,6 +127,9 @@ class EAAR_Post_Type_Edit_Menu {
      */
     public function add_submenu_class() {
         global $submenu;
+            if ( ! isset( $submenu['options-general.php'] ) ) {
+            return;
+        }
         $options_general = $submenu['options-general.php'];
         foreach ($options_general as $key => $value) {
             if ($value[2] === 'eaar_post_type_edit') {

@@ -3,7 +3,7 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              custom post type, admin, meta, custom fields, templates
 Tested up to:      6.8
-Stable tag:        1.0.5
+Stable tag:        1.0.6
 Requires at least: 6.7
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
@@ -108,6 +108,10 @@ But it's working best with Block Themes.
 10. Display your meta data on the frontend—only fields with content are shown for a clean, dynamic presentation.
 
 == Changelog ==
+
+= 1.0.6 =
+* Quickfix: Fixed PHP warnings for non-admin users.
+* Improved permission handling for non-admin users.
 
 = 1.0.5 =
 * Improved image meta binding

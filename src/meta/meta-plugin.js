@@ -22,9 +22,10 @@ import './filters'; // Registers all filters
 export default function MetaPlugin() {
     
     // Get the current post type from the editor store
-    const { postType } =
+    const { postType, canManageMeta } =
             useSelect( ( select ) => ( {
-                postType: select( 'core/editor' ).getCurrentPostType(),
+                postType: select('core/editor').getCurrentPostType(),
+                canManageMeta: !!select('core').canUser('update', 'settings')
             }), []);
     
     const [metaFields, setMetaFields] = useState([]);
@@ -134,18 +135,20 @@ export default function MetaPlugin() {
 
                 <MetaFieldsList metaFields={metaFields} postType={postType} />
                 
-                <FlexItem>
-                    <Button
-                        __next40pxDefaultSize
-                        onClick={ () => setShowForm( ! showForm ) }
-                        className="editor-post-meta__meta-add"
-                        aria-expanded={ showForm }
-                        variant="link"
-                    >
-                        { __( 'Add Meta', 'easy-architect') }
-                    </Button>
-                </FlexItem>
-                { showForm && (
+                {canManageMeta && (
+                    <FlexItem>
+                        <Button
+                            __next40pxDefaultSize
+                            onClick={ () => setShowForm( ! showForm ) }
+                            className="editor-post-meta__meta-add"
+                            aria-expanded={ showForm }
+                            variant="link"
+                        >
+                            { __( 'Add Meta', 'easy-architect') }
+                        </Button>
+                    </FlexItem>
+                )}
+                { showForm && canManageMeta && (
                     <form onSubmit={ onAddMeta }>
                         <Flex direction="column" gap="4">
                             <FlexItem>

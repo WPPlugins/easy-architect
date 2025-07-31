@@ -134,8 +134,16 @@ class EAAR_Meta {
                     'availableTypes'  => EAAR_Meta::get_available_types(),
                 ];
             },
-            'permission_callback' => function () {
-                return current_user_can('manage_options');
+            'permission_callback' => function ( WP_REST_Request $request ) {
+                $post_type_slug = $request->get_param('posttype');
+                if (empty($post_type_slug) || $post_type_slug === "undefined") {
+                    return false;
+                }
+                $post_type_obj = get_post_type_object( $post_type_slug );
+                $cap = $post_type_obj && isset($post_type_obj->cap->edit_posts)
+                    ? $post_type_obj->cap->edit_posts
+                    : 'edit_' . $post_type_slug . 's';
+                return current_user_can( $cap ) || current_user_can( 'manage_options' );
             }
         ]);
 
