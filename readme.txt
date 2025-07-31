@@ -3,7 +3,7 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              custom post type, admin, meta, custom fields, templates
 Tested up to:      6.8
-Stable tag:        1.0.4
+Stable tag:        1.0.5
 Requires at least: 6.7
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
@@ -108,6 +108,11 @@ But it's working best with Block Themes.
 10. Display your meta data on the frontend—only fields with content are shown for a clean, dynamic presentation.
 
 == Changelog ==
+
+= 1.0.5 =
+* Improved image meta binding
+* Prevented invalid REST API requests when image meta fields are empty or cleared.
+* Ensured image meta binding logic does not interfere with unrelated custom fields or other plugins.
 
 = 1.0.4 =
 * Quickfix: Prevented image meta binding logic from interfering with Gallery blocks and causing invalid media requests.

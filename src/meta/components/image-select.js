@@ -62,7 +62,7 @@ export default function ImageSelect({ label, value, onChange }) {
 										<Button
 											__next40pxDefaultSize
 											className="editor-meta-image__action"
-                                            onClick={() => onChange(null)}
+                                            onClick={() => onChange(0)}
 										>
 											{ __( 'Remove', 'easy-architect' ) }
 										</Button>
