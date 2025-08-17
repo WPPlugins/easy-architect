@@ -1,90 +1,25 @@
 /**
- * The following styles get applied inside the editor only.
- *
- * Replace them with your own styles or remove the file completely.
+ * Easy Architect - Meta Field Components
+ * Organized by component, consistent naming, no duplicates
  */
 
-.easy-architect-meta .components-base-control:not(:last-child) {
-	padding-bottom: 1em;
-}
-
-/***************************/
-/* META IMAGE Select Field */
-/***************************/
-.editor-meta-image {
-	padding: 0;
-}
-
-.editor-meta-image__container {
-	position: relative;
-}
-
-.editor-meta-image__preview {
-	height: auto !important;
-	outline: 1px solid #0000001a;
-}
-
-.editor-meta-image__toggle {
-	box-shadow: inset 0 0 0 1px #ccc;
-}
-
-.editor-meta-image__preview,
-.editor-meta-image__toggle {
-	border: 1px solid #949494;
-    border-radius: 2px;
-	box-shadow: 0 0 0 0 var(--wp-admin-theme-color);
-	display: flex;
-    justify-content: center;
-    min-height: 40px;
-    outline-offset: -1px;
-    overflow: hidden;
+/********************************/
+/* 1. EasyImageSelect Component */
+/********************************/
+.easy-image-select {
     padding: 0;
-    width: 100%;
+    background-color: white;
 }
 
-.editor-meta-image__preview .editor-meta-image__preview-image {
-    aspect-ratio: 2 / 1;
-    object-fit: cover;
-    object-position: 50% 50%;
-    width: 100%;
+.easy-image-select__container {
+    position: relative;
 }
 
-.editor-meta-image__actions {
-	bottom: 0;
-    opacity: 0;
-    padding: 8px;
-    position: absolute;
-
-	display: flex;
-    -webkit-box-align: center;
-    align-items: center;
-    flex-direction: row;
-    gap: calc(8px);
-    -webkit-box-pack: justify;
-    justify-content: space-between;
-    width: 100%;
-}
-
-.editor-meta-image__actions .editor-meta-image__action {
-	flex-grow: 1;
-    justify-content: center;
-	-webkit-backdrop-filter: blur(16px) saturate(180%);
-    backdrop-filter: blur(16px) saturate(180%);
-    background: #ffffffbf;
-}
-
-.editor-meta-image__container:focus .editor-meta-image__actions,
-.editor-meta-image__container:focus-within .editor-meta-image__actions,
-.editor-meta-image__container:hover .editor-meta-image__actions {
-    opacity: 1;
-}
-
-/***************************/
-/* META DATE Select Field */
-/***************************/
-
-.editor-meta-date__preview, .editor-meta-date__toggle {
-    box-shadow: 0 0 0 1px #ccc; // var(--wp-admin-theme-color);
+.easy-image-select__preview,
+.easy-image-select__toggle {
+    border: 1px solid #949494;
+    border-radius: 2px;
+    box-shadow: 0 0 0 0 var(--wp-admin-theme-color);
     display: flex;
     justify-content: center;
     min-height: 40px;
@@ -94,7 +29,67 @@
     width: 100%;
 }
 
-.editor-meta-date__popover-header {
+.easy-image-select__preview {
+    height: auto !important;
+    outline: 1px solid #0000001a;
+}
+
+.easy-image-select__toggle {
+    box-shadow: inset 0 0 0 1px #ccc;
+}
+
+.easy-image-select__preview-image {
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: 50% 50%;
+    width: 100%;
+}
+
+.easy-image-select__actions {
+    bottom: 0;
+    opacity: 0;
+    padding: 8px;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 8px;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.easy-image-select__action {
+    flex-grow: 1;
+    justify-content: center;
+    backdrop-filter: blur(16px) saturate(180%);
+    background: #ffffffbf;
+}
+
+.easy-image-select__container:focus .easy-image-select__actions,
+.easy-image-select__container:focus-within .easy-image-select__actions,
+.easy-image-select__container:hover .easy-image-select__actions {
+    opacity: 1;
+}
+
+/***********************************/
+/* 2. EasyDateTimeSelect Component */
+/***********************************/
+.easy-date-time-select__preview,
+.easy-date-time-select__toggle {
+    border: 1px solid #949494;
+    border-radius: 2px;
+    box-shadow: 0 0 0 0 var(--wp-admin-theme-color);
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    min-height: 40px;
+    outline-offset: -1px;
+    overflow: hidden;
+    padding: 0;
+    width: 100%;
+}
+
+.easy-date-time-select__popover-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -103,54 +98,239 @@
     font-weight: bold;
 }
 
-.editor-meta-date__popover-actions {
+.easy-date-time-select__popover-actions {
     display: flex;
     gap: 8px;
     align-items: center;
 }
 
-.editor-meta-date__popover-content {
-	min-width: 320px;
+.easy-date-time-select__popover-content {
+    min-width: 320px;
     padding: 16px;
 }
 
-/***************************/
-/* META TIME Select Field */
-/***************************/
+/*******************************/
+/* 3. EasyMetaButton Component */
+/*******************************/
 
-.editor-time-select__container {
-    box-shadow: 0 0 0 1px #ccc;
+/* Button base */
+.easy-meta-button {
+    padding: 0 !important;
+    margin: 0 !important;
+    min-width: auto !important;
+    height: auto !important;
+    width: auto !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    cursor: pointer;
     display: flex;
-    justify-content: center;
     align-items: center;
-    min-height: 40px;
-    outline-offset: -1px;
-    overflow: hidden;
-    padding: 0 12px; // Add horizontal padding
-    width: 100%;
-    border: 1px solid #949494;
+}
+
+.easy-meta-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Icon base */
+.easy-meta-button__icon {
+    font-size: 16px;
+    transition: color 0.2s ease;
+    cursor: pointer;
+    line-height: 1.2em;
+    vertical-align: middle;
+}
+
+/* Icon states - Using single modifier */
+.easy-meta-button__icon--inactive {
+    color: #1e1e1e;
+}
+
+.easy-meta-button__icon--inactive:hover {
+    color: #000000;
+}
+
+.easy-meta-button__icon--connected {
+    color: #7c3aed; /* WordPress binding purple */
+}
+
+.easy-meta-button__icon--error {
+    color: #d63638; /* WordPress error red */
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.easy-meta-button__icon--disabled {
+    color: #cccccc;
+    cursor: not-allowed;
+}
+
+.easy-meta-button__icon--disabled:hover {
+    color: #cccccc; /* No hover change when disabled */
+}
+
+/* Toolbar variant */
+.easy-meta-button--toolbar {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     border-radius: 2px;
-    background: #fff;
-    transition: border-color 0.1s;
 }
 
-.editor-time-select__input {
-    border: none;
-    background: transparent;
-    font-size: 14px;
-    color: #1d2327;
-    outline: none;
-    min-width: 80px;
-    padding: 4px 0;
-    text-align: center;
+.easy-meta-button--toolbar:hover {
+    background-color: #f0f0f0;
 }
 
-.editor-time-select__container:focus-within,
-.editor-time-select__input:focus {
-    border-color: #3858e9;
+.easy-meta-button--toolbar .easy-meta-button__icon {
+    font-size: 20px !important;
+    width: 20px !important;
+    height: 20px !important;
 }
 
-.editor-time-select__container input.editor-time-select__input {
-    min-width: 80px;
-    max-width: 120px;
+.easy-meta-button--toolbar .easy-meta-button__icon--connected {
+    color: #7c3aed; /* WordPress binding purple */
+}
+
+.easy-meta-button--toolbar:hover .easy-meta-button__icon--inactive {
+    color: #0073aa; /* WordPress blue on hover */
+}
+
+/* Popover styling */
+.easy-meta-button__popover {
+    padding: 16px;
+    min-width: 200px;
+}
+
+.easy-meta-button__popover-error {
+    color: #d63638;
+    font-size: 12px;
+    margin-bottom: 12px;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+/***********************************/
+/* 4. EasyControlWrapper Component */
+/***********************************/
+
+/* Wrapper base */
+.easy-control-wrapper {
+    padding-bottom: 1em;
+}
+
+.easy-control-wrapper:last-child {
+    padding-bottom: 0;
+}
+
+/* Highlighted state for meta fields used by selected block */
+.easy-control-wrapper--highlighted {
+    border-left: 3px solid #0073aa;
+    padding-left: 12px;
+    padding-top: 1em;
+    margin-bottom: 1em;
+    background: rgba(0, 115, 170, 0.05);
+    transition: all 0.2s ease;
+}
+
+/* Label */
+.easy-control-wrapper__label {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: #1e1e1e;
+    letter-spacing: 0.5px;
+}
+
+/* Help text */
+.easy-control-wrapper .components-help {
+    color: #757575;
+    text-transform: none; /* Reset uppercase for help text */
+}
+
+.easy-control-wrapper .components-help--error {
+    color: #d63638 !important;
+    font-weight: 500;
+}
+
+/* Connection indicator */
+.easy-control-wrapper__connections {
+    font-size: 10px;
+    background: #f0f0f0;
+    color: #666;
+    padding: 2px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.easy-control-wrapper__connections--active {
+    background: #0073aa;
+    color: white !important;
+}
+
+/****************************************/
+/* 5. EasyMetaToolbarDropdown Component */
+/****************************************/
+
+/* Toolbar dropdown base */
+.easy-meta-toolbar-dropdown {
+    position: relative;
+}
+
+/* Connected state */
+.easy-meta-toolbar-dropdown--connected::before {
+    background-color: rgba(139, 92, 246, 0.1) !important;
+    border: 1px solid rgba(139, 92, 246, 0.2) !important;
+}
+
+.easy-meta-toolbar-dropdown--connected svg {
+    color: #8b5cf6 !important;
+    fill: #8b5cf6 !important;
+}
+
+.easy-meta-toolbar-dropdown--connected:hover::before {
+    background-color: rgba(139, 92, 246, 0.15) !important;
+    border: 1px solid rgba(139, 92, 246, 0.3) !important;
+}
+
+.easy-meta-toolbar-dropdown--connected:hover svg {
+    color: #8b5cf6 !important;
+    fill: #8b5cf6 !important;
+}
+
+/* Normal state */
+.easy-meta-toolbar-dropdown:not(.easy-meta-toolbar-dropdown--connected)::before {
+    background-color: transparent;
+    border: 1px solid transparent;
+}
+
+.easy-meta-toolbar-dropdown:not(.easy-meta-toolbar-dropdown--connected) svg {
+    color: currentColor;
+    fill: currentColor;
+}
+
+.easy-meta-toolbar-dropdown:not(.easy-meta-toolbar-dropdown--connected):hover::before {
+    background-color: #f0f0f0;
+}
+
+/* Dropdown menu items */
+.components-dropdown-menu__menu-item.is-active {
+    background-color: rgba(139, 92, 246, 0.15) !important;
+    color: #8b5cf6 !important;
+}
+
+.components-dropdown-menu__menu-item:hover {
+    background-color: rgba(139, 92, 246, 0.08) !important;
+}
+
+/************************/
+/* 6. ANIMATIONS & UTILS */
+/************************/
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
 }

@@ -1,5 +1,10 @@
 import { addFilter } from '@wordpress/hooks';
 
+const META_BINDABLE_CORE_BLOCKS = [
+    'core/paragraph',
+    'core/heading',
+];
+
 /**
  * Add custom CSS classes to blocks on save:
  * - Adds "is-meta-empty-hide" to group blocks with the toggle enabled.
@@ -18,6 +23,11 @@ function addClasses(props, element, attributes) {
             cssClasses.push('is-meta-empty-hide');
         }
         return { ...props, className: cssClasses.join(' ') };
+    }
+
+    // Only proceed for meta-bindable core blocks
+    if (!META_BINDABLE_CORE_BLOCKS.includes(element.name)) {
+        return props;
     }
 
     // Add class if block has metadata attribute.

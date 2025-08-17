@@ -8,6 +8,11 @@ import './style.scss';
  * Internal dependencies
 */
 import MetaPlugin from './meta-plugin';
+import './filters'; // Registers all filters
+import { fetchStoreData } from './store/fetch-store-data';
+
+// Load all Data for the Store
+fetchStoreData();
 
 /**
  * Register the sidebar plugin for managing custom meta fields.
@@ -16,6 +21,7 @@ registerPlugin('easy-architect-meta-box', {
     icon: 'tag',
     render: ConditionalMetaPlugin,
 });
+
 
 /**
  * Conditional wrapper component that only renders for supported post types.

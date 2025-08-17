@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Easy Architect
- * Description:       Create custom post types and dynamic templates without coding.
- * Version:           1.0.6
+ * Description:       Create custom post types and dynamic templates without coding. Enhanced with universal meta field connections and advanced icon system.
+ * Version:           1.1.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            Jürgen Müller
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-define('EAAR_VERSION', '1.0.6');
+define('EAAR_VERSION', '1.1.0');
 define('EAAR_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('EAAR_PLUGIN_DIR', plugin_dir_path(__FILE__));
 
@@ -69,6 +69,9 @@ class Easy_Architect {
         // Frontend functionality
         require_once EAAR_PLUGIN_DIR . 'includes/meta.php';
         require_once EAAR_PLUGIN_DIR . 'includes/post-type.php';
+
+        // Frontend and Editor REST for Easy Icon Rating
+        require_once EAAR_PLUGIN_DIR. 'includes/easy-icon.php';
         
         // Admin functionality
         if (is_admin()) {
@@ -101,6 +104,9 @@ class Easy_Architect {
         // Frontend classes
         new EAAR_Meta();
         new EAAR_Post_Type();
+
+        global $easy_icon;
+        $easy_icon = new EAAR_Easy_Icon();
         
         // Admin classes (only in admin)
         if (is_admin()) {

@@ -1,0 +1,138 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "easy-architect/easy-image",
+  "version": "1.1.0",
+  "title": "Easy Image",
+  "category": "media",
+  "description": "Insert an image to make a visual statement.",
+  "keywords": [
+    "img",
+    "photo",
+    "picture"
+  ],
+  "textdomain": "easy-architect",
+  "icon": "format-image",
+  "usesContext": [
+    "allowResize",
+    "imageCrop",
+    "fixedHeight",
+    "postId",
+    "postType",
+    "queryId"
+  ],
+  "attributes": {
+    "blob": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "alt": {
+      "type": "string",
+      "default": ""
+    },
+    "caption": {
+      "type": "string"
+    },
+    "showCaption": {
+      "type": "boolean",
+      "default": false
+    },
+    "title": {
+      "type": "string"
+    },
+    "href": {
+      "type": "string"
+    },
+    "rel": {
+      "type": "string"
+    },
+    "linkClass": {
+      "type": "string"
+    },
+    "id": {
+      "type": "integer"
+    },
+    "width": {
+      "type": "string"
+    },
+    "height": {
+      "type": "string"
+    },
+    "aspectRatio": {
+      "type": "string"
+    },
+    "scale": {
+      "type": "string"
+    },
+    "sizeSlug": {
+      "type": "string"
+    },
+    "linkDestination": {
+      "type": "string"
+    },
+    "linkTarget": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object",
+      "default": {}
+    }
+  },
+  "supports": {
+    "align": [
+      "left",
+      "center",
+      "right",
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "color": {
+      "text": false,
+      "background": false
+    },
+    "filter": {
+      "duotone": true
+    },
+    "spacing": {
+      "margin": true
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "width": true,
+      "__experimentalSkipSerialization": true,
+      "__experimentalDefaultControls": {
+        "color": true,
+        "radius": true,
+        "width": true
+      }
+    },
+    "shadow": {
+      "__experimentalSkipSerialization": true
+    }
+  },
+  "selectors": {
+    "border": ".wp-block-easy-architect-easy-image img, .wp-block-easy-architect-easy-image .wp-block-easy-architect-easy-image__crop-area, .wp-block-easy-architect-easy-image .components-placeholder",
+    "shadow": ".wp-block-easy-architect-easy-image img, .wp-block-easy-architect-easy-image .wp-block-easy-architect-easy-image__crop-area, .wp-block-easy-architect-easy-image .components-placeholder",
+    "filter": {
+      "duotone": ".wp-block-easy-architect-easy-image img, .wp-block-easy-architect-easy-image .components-placeholder"
+    }
+  },
+  "styles": [
+    {
+      "name": "default",
+      "label": "Default",
+      "isDefault": true
+    },
+    {
+      "name": "rounded",
+      "label": "Rounded"
+    }
+  ],
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

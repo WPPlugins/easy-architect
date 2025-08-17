@@ -31,11 +31,6 @@ class EAAR_Meta {
 
         add_action('init', [$this, 'init']);
         add_action('rest_api_init', [$this, 'rest_api_init']);
-
-        // Block-specific render filters for meta formatting
-        add_filter('render_block_core/paragraph', [$this, 'format_date_time_block'], 10, 2);
-        add_filter('render_block_core/heading', [$this, 'format_date_time_block'], 10, 2);
-        add_filter('render_block_core/image', [$this, 'format_dynamic_image'], 10, 2 );
     }
 
     /**
@@ -49,20 +44,16 @@ class EAAR_Meta {
                 'label'     => esc_html__( 'Text', 'easy-architect' ),
                 'meta_type' => 'string',
             ],
-            'image' => [
-                'label'     => esc_html__( 'Image', 'easy-architect' ),
+            'number' => [
+                'label'     => esc_html__( 'Number', 'easy-architect' ),
                 'meta_type' => 'number',
             ],
-            'date' => [
-                'label'     => esc_html__( 'Date', 'easy-architect' ),
-                'meta_type' => 'string',
-            ],
-            'time' => [
-                'label'     => esc_html__( 'Time', 'easy-architect' ),
-                'meta_type' => 'string',
+            'image' => [
+                'label'     => esc_html__( 'Image', 'easy-architect' ),
+                'meta_type' => 'integer',
             ],
             'datetime' => [
-                'label'     => esc_html__( 'Datetime', 'easy-architect' ),
+                'label'     => esc_html__( 'Date & Time', 'easy-architect' ),
                 'meta_type' => 'string',
             ],
         ];
@@ -117,33 +108,17 @@ class EAAR_Meta {
      * @return void
      */
     public function rest_api_init($wp_rest_server): void {
-        // Route to get meta fields for a post type and list of all available meta field types
+        // Route to get meta fields and list of all available meta field types
         register_rest_route('eaar/v1', '/meta-editor-data', [
             'methods'  => WP_REST_Server::READABLE,
             'callback' => function( WP_REST_Request $request ) {
-                $post_type_slug = $request->get_param('posttype');
-                if (empty($post_type_slug) || $post_type_slug === "undefined") {
-                    return new WP_Error(
-                        'eaar_invalid_post_type',
-                        __('Missing or invalid post type.', 'easy-architect'),
-                        [ 'status' => 400 ]
-                    );
-                }
                 return [
-                    'metaFields'      => $this->_eaardb->get_meta_by_post_type_slug($post_type_slug),
+                    'metaFields'      => $this->_eaardb->get_meta(),
                     'availableTypes'  => EAAR_Meta::get_available_types(),
                 ];
             },
             'permission_callback' => function ( WP_REST_Request $request ) {
-                $post_type_slug = $request->get_param('posttype');
-                if (empty($post_type_slug) || $post_type_slug === "undefined") {
-                    return false;
-                }
-                $post_type_obj = get_post_type_object( $post_type_slug );
-                $cap = $post_type_obj && isset($post_type_obj->cap->edit_posts)
-                    ? $post_type_obj->cap->edit_posts
-                    : 'edit_' . $post_type_slug . 's';
-                return current_user_can( $cap ) || current_user_can( 'manage_options' );
+                return current_user_can( 'edit_posts' );
             }
         ]);
 
@@ -208,7 +183,7 @@ class EAAR_Meta {
             ]);
 
             // Return the updated list of meta fields
-            $response = $this->_eaardb->get_meta_by_post_type_slug($post_type_slug);
+            $response = $this->_eaardb->get_meta();
         }
 
         return rest_ensure_response($response);
@@ -247,100 +222,4 @@ class EAAR_Meta {
         $key = preg_replace('|_+|', '_', $key);
         return substr(sanitize_key($key), 0, 36);
     }
-
-    /**
-     * Filter: Format dynamic images bound to meta fields of type 'image'.
-     * Ensures images inserted via meta binding get full responsive markup.
-     *
-     * @param string $block_content The rendered block HTML.
-     * @param array  $block         The parsed block array.
-     * @return string
-     */
-    public function format_dynamic_image( $block_content, $block ) {
-        if (
-            $block['blockName'] === 'core/image' &&
-            isset( $block['attrs']['metadata']['bindings']['id']['args']['key'] )
-        ) {
-            $meta_key = $block['attrs']['metadata']['bindings']['id']['args']['key'];
-            $id = get_post_meta( get_the_ID(), $meta_key, true );
-            if ( ! $id ) {
-                return $block_content;
-            }
-
-            $size = $block['attrs']['sizeSlug'] ?? 'large';
-            $attr = [];
-
-            if ( ! empty( $block['attrs']['alt'] ) ) {
-                $attr['alt'] = $block['attrs']['alt'];
-            }
-            if ( ! empty( $block['attrs']['title'] ) ) {
-                $attr['title'] = $block['attrs']['title'];
-            }
-
-            // Get the correct image HTML from WP
-            $img_html = wp_get_attachment_image( $id, $size, false, $attr );
-
-            // Use WP_HTML_Tag_Processor to merge responsive attributes, preserving custom ones
-            $p = new WP_HTML_Tag_Processor( $block_content );
-            if ( $p->next_tag( 'img' ) ) {
-                // Parse the new image HTML to get the correct responsive attributes
-                $new_img = new WP_HTML_Tag_Processor( $img_html );
-                $new_img->next_tag( 'img' );
-
-                // Overwrite only the responsive attributes, preserve custom ones
-                foreach ( [ 'src', 'srcset', 'sizes', 'width', 'height', 'class', 'alt', 'title' ] as $attr_name ) {
-                    $value = $new_img->get_attribute( $attr_name );
-                    if ( $value !== null ) {
-                        $p->set_attribute( $attr_name, $value );
-                    }
-                }
-                // $p now has the merged <img> tag
-                $block_content = $p->get_updated_html();
-            }
-        }
-        return $block_content;
-    }
-
-    /**
-     * Filter: Format date/time values for frontend block output.
-     * Only replaces the raw meta value, preserving all other markup.
-     *
-     * @param string $block_content The rendered block HTML.
-     * @param array  $block         The parsed block array.
-     * @return string
-     */
-    public function format_date_time_block( $block_content, $block ) {
-        if (
-            isset( $block['attrs']['metadata']['bindings']['content']['args']['key'] )
-        ) {
-            $meta_key = $block['attrs']['metadata']['bindings']['content']['args']['key'];
-            $raw_value = get_post_meta( get_the_ID(), $meta_key, true );
-            // Find the meta field type
-            $meta_type = null;
-            foreach ( $this->_meta_fields as $field ) {
-                if ( $field->meta_key === $meta_key ) {
-                    $meta_type = $field->type;
-                    break;
-                }
-            }
-            if ( $meta_type && $raw_value ) {
-                if ( $meta_type === 'date' ) {
-                    $format = get_option( 'date_format' );
-                } elseif ( $meta_type === 'time' ) {
-                    $format = get_option( 'time_format' );
-                } elseif ( $meta_type === 'datetime' ) {
-                    $format = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
-                } else {
-                    return $block_content;
-                }
-                $timestamp = strtotime( $raw_value );
-                $formatted = date_i18n( $format, $timestamp );
-
-                // Replace only the raw value (text) inside the block content
-                return str_replace( $raw_value, esc_html( $formatted ), $block_content );
-            }
-        }
-        return $block_content;
-    }
-
 }

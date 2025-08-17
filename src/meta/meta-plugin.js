@@ -1,8 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { STORE_KEY } from './store/meta-fields-store';
-import { store as coreStore } from '@wordpress/core-data';
-import { useState, useEffect } from '@wordpress/element';
-import { useSelect, dispatch, select } from '@wordpress/data';
+import { useState } from '@wordpress/element';
+import { useSelect, dispatch } from '@wordpress/data';
 import {
     Flex,
     FlexItem,
@@ -14,7 +13,6 @@ import { PluginDocumentSettingPanel } from '@wordpress/editor';
 
 /* intern dependencies */
 import { MetaFieldsList } from './components';
-import './filters'; // Registers all filters
 
 /**
  * Block Editor Sidebar Plugin for managing custom meta fields.
@@ -22,61 +20,17 @@ import './filters'; // Registers all filters
 export default function MetaPlugin() {
     
     // Get the current post type from the editor store
-    const { postType, canManageMeta } =
-            useSelect( ( select ) => ( {
-                postType: select('core/editor').getCurrentPostType(),
-                canManageMeta: !!select('core').canUser('update', 'settings')
-            }), []);
+    const { postType, canManageMeta, availableTypes } =
+        useSelect( ( select ) => ( {
+            postType: select('core/editor').getCurrentPostType(),
+            canManageMeta: !!select('core').canUser('update', 'settings'),
+            availableTypes: select(STORE_KEY).getAvailableTypes()
+        }), []);
     
-    const [metaFields, setMetaFields] = useState([]);
-    const [availableTypes, setAvailableTypes] = useState([]);
     const [label, setLabel] = useState('');
     const [type, setType] = useState('text');
     const [showForm, setShowForm] = useState(false);
     const [adding, setAdding] = useState(false);
-
-    // Fetch meta fields when component mounts
-    useEffect(() => {
-        wp.apiFetch({ url: '/wp-json/eaar/v1/meta-editor-data?posttype=' + postType })
-            .then((response) => {
-                // Check for WP_Error-like response
-                if (response && (response.code || response.message)) {
-                    dispatch('core/notices').createErrorNotice(
-                        response.message || __('Unknown error loading meta fields.', 'easy-architect'),
-                        { type: 'snackbar' }
-                    );
-                    setMetaFields([]);
-                    setAvailableTypes([]);
-                    return;
-                }
-                // Normal response
-                const { metaFields, availableTypes } = response;
-                dispatch(STORE_KEY).setMetaFields(metaFields);
-                dispatch(STORE_KEY).setAvailableTypes(availableTypes);
-                setMetaFields(metaFields);
-                setAvailableTypes(availableTypes);
-            })
-            .catch((error) => {
-                dispatch('core/notices').createErrorNotice(
-                    error.message || __('Failed to load meta fields.', 'easy-architect'),
-                    { type: 'snackbar' }
-                );
-                setMetaFields([]);
-                setAvailableTypes([]);
-            });
-    }, [postType]);
-
-    /**
-     * Re-fetch the post type schema & trigger store update
-     * Not working, wait for gutenberg fix
-     */
-    async function refreshMetaBindings() {
-        await dispatch(coreStore).invalidateResolution('getPostType', [postType]);
-        console.log('invalidateResolution()');
-        //Now *select* the post type; this triggers a refetch if invalidated
-        const test = await select( coreStore ).getCurrentPostType();
-        console.log( 'getPostType()', test );
-    }
 
     /**
      * Handle adding a new meta field via the REST API.
@@ -89,15 +43,15 @@ export default function MetaPlugin() {
         }
 
         setAdding(true);   
-        let newMeta;
+        let newMetaFields;
         try {
-            newMeta = await wp.apiFetch({
+            newMetaFields = await wp.apiFetch({
                 url: '/wp-json/eaar/v1/smeta?posttype=' + postType + '&label=' + label + '&type=' + type
             })
-            if (Array.isArray(newMeta)) {
-                setMetaFields(newMeta);
+            if (Array.isArray(newMetaFields)) {
+                dispatch(STORE_KEY).setMetaFields(newMetaFields);
                 dispatch('core/notices').createSuccessNotice(
-                    __('Meta field added successfully. Reload the editor to use it in Paragraphs etc. with Attributes->content->Your Field', 'easy-architect'),
+                    __('Meta field added successfully. Reload the editor to use it with blocks. with Attributes->content->Your Field', 'easy-architect'),
                     { type: 'snackbar' }
                 );
             } else {
@@ -125,6 +79,18 @@ export default function MetaPlugin() {
         setLabel(value);
     }
 
+    /**
+     * Helber to convert html entities like &amp; to &
+     *
+     * @param {string} str 
+     * @returns {string} 
+     */
+    const decodeEntities = (str) => {
+        const txt = document.createElement('textarea');
+        txt.innerHTML = str;
+        return txt.value;
+    }
+
     return (
         <PluginDocumentSettingPanel
             title = { __( 'Meta', 'easy-architect' ) }
@@ -133,7 +99,7 @@ export default function MetaPlugin() {
         >
             <Flex direction="column" gap="2">
 
-                <MetaFieldsList metaFields={metaFields} postType={postType} />
+                <MetaFieldsList/>
                 
                 {canManageMeta && (
                     <FlexItem>
@@ -169,7 +135,7 @@ export default function MetaPlugin() {
                                     label={ __('Type', 'easy-architect') }
                                     value={ type }
                                     options={Object.entries(availableTypes).map(([key, data]) => ({
-                                        label: data.label,
+                                        label: decodeEntities(data.label),
                                         value: key,
                                     }))}
                                     onChange={setType}
