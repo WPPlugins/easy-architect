@@ -3,7 +3,7 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              custom post type, meta, custom fields, templates, block bindings
 Tested up to:      6.8
-Stable tag:        1.1.0
+Stable tag:        1.1.1
 Requires at least: 6.7
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
@@ -58,12 +58,17 @@ The curvature slider morphs icons from geometric to organic shapes, giving you i
 
 == Changelog ==
 
+= 1.1.1 =
+* Enhanced: Developer-friendly meta connection system - blocks can now opt into meta field connections via block.json configuration
+* Improved: Cleaner, more maintainable codebase with better documentation and component organization
+* Fixed: Various UI improvements and connection stability enhancements
+
 = 1.1.0 =
 * NEW: Easy Icon block with advanced curvature transformation and dynamic features and meta field integration
 * NEW: Easy Date & Time block with intelligent formatting and meta field integration
 * NEW: Easy Number block with calculator and meta field integration
 * NEW: Easy Image block with meta field integration
-* NEW: Universal meta field connection system for WordPress core blocks like image, paragraph, header
+* NEW: Meta field connection system for WordPress core blocks like paragraph and header
 * Enhanced: Visual connection indicators, real-time sync, and improved UI
 
 = 1.0.0 =

@@ -2,65 +2,74 @@ import { __ } from '@wordpress/i18n';
 import {
     Button,
     __experimentalHStack as HStack,
+    __experimentalText as HelpText
 } from '@wordpress/components';
 import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
-import { useSelect, useDispatch, dispatch } from '@wordpress/data';
-import { useCallback } from '@wordpress/element';
+import { useSelect } from '@wordpress/data';
 
-/* Internal dependencies */
-import EasyControlWrapper from './easy-control-wrapper';
-
-export default function EasyImageSelect({
-    label,
-    value,
+/**
+ * EasyImageControl - Pure image selection UI component
+ * Shows label automatically when provided
+ */
+export default function EasyImageControl({ 
+    value, 
     onChange,
     disabled = false,
-    help,
-    metaField,
-    onMetaFieldChange,
-    metaKeyController,
-    context
+    constraints = {},
+    label,      // If provided, show it above input
+    help,       // If provided, show help text below input
+    helpError   // If true, style help text as error
 }) {
     // Get the current imageObj from the editor store
     const { imageObj } = useSelect((select) => ({
         imageObj: select('core').getMedia(value),
     }), [value]);
 
-    // always set a new id to refresh bound easy images
-    const handleOnSelect = ( media ) => {
-        if ( value !== media.id ) {
-            onChange( media.id );
+    // Always set a new id to refresh bound easy images
+    const handleOnSelect = (media) => {
+        if (value !== media.id) {
+            onChange(media.id);
         } else {
-            onChange( 0 );
-            queueMicrotask( () => {
-                onChange( media.id );
+            onChange(0);
+            queueMicrotask(() => {
+                onChange(media.id);
             });
         }
     };
 
-    // Memoize the render function to prevent recreation on each render
-    const renderImageSelect = useCallback(({ disabled: inheritedDisabled }) => (
-        <div className="easy-image-select">
+    const { allowedTypes } = constraints;
+
+    return (
+        <div className="easy-image-control easy-controller">
+            {/* Auto-show label when provided */}
+            {label && (
+                <div className="easy-image-control__label">
+                    <span className="easy-label">
+                        {label}
+                    </span>
+                </div>
+            )}
+            
             <MediaUploadCheck>
                 <MediaUpload
                     onSelect={handleOnSelect}
                     allowedTypes={['image']}
-                    modalClass="easy-image-select__media-modal"
+                    modalClass="easy-image-control__media-modal"
                     render={({ open }) => (
-                        <div className="easy-image-select__container">
+                        <div className="easy-image-control__container">
                             <Button
                                 __next40pxDefaultSize
                                 className={
                                     !imageObj
-                                        ? 'easy-image-select__toggle'
-                                        : 'easy-image-select__preview'
+                                        ? 'easy-button-base easy-image-control__toggle'
+                                        : 'easy-button-base easy-image-control__preview'
                                 }
                                 onClick={open}
-                                disabled={disabled || inheritedDisabled}
+                                disabled={disabled}
                             >
                                 {!!imageObj && (
                                     <img
-                                        className="easy-image-select__preview-image"
+                                        className="easy-image-control__preview-image"
                                         src={imageObj?.sizes?.medium?.url || imageObj?.source_url}
                                         alt={imageObj?.alt || ''}
                                     />
@@ -71,22 +80,20 @@ export default function EasyImageSelect({
                             </Button>
                             
                             {!!imageObj && (
-                                <HStack
-                                    className={'easy-image-select__actions'}
-                                >
+                                <HStack className={'easy-image-control__actions'}>
                                     <Button
                                         __next40pxDefaultSize
-                                        className="easy-image-select__action"
+                                        className="easy-image-control__action"
                                         onClick={() => { open(); }}
-                                        disabled={disabled || inheritedDisabled}
+                                        disabled={disabled}
                                     >
                                         {__('Replace', 'easy-architect')}
                                     </Button>
                                     <Button
                                         __next40pxDefaultSize
-                                        className="easy-image-select__action"
+                                        className="easy-image-control__action"
                                         onClick={() => onChange(0)}
-                                        disabled={disabled || inheritedDisabled}
+                                        disabled={disabled}
                                     >
                                         {__('Remove', 'easy-architect')}
                                     </Button>
@@ -96,20 +103,13 @@ export default function EasyImageSelect({
                     )}
                 />
             </MediaUploadCheck>
+            
+            {/* Component handles its own help text with error styling */}
+            {help && (
+                <HelpText className={`easy-help-text ${helpError ? 'easy-help-text--error' : ''}`}>
+                    {help}
+                </HelpText>
+            )}
         </div>
-    ), [imageObj, onChange, disabled]);
-
-    return (
-        <EasyControlWrapper
-            label={label}
-            help={help}
-            metaField={metaField}
-            onMetaFieldChange={onMetaFieldChange}
-            metaFieldType="number" // Image ID is a number
-            metaKeyController={metaKeyController}
-            context={context}
-        >
-            {renderImageSelect}
-        </EasyControlWrapper>
     );
 }

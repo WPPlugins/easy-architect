@@ -30,25 +30,10 @@ $link_target = $attributes['linkTarget'] ?? '';
 $size_slug = $attributes['sizeSlug'] ?? '';
 $title = $attributes['title'] ?? '';
 
-// Build CSS classes for figure
-$figure_classes = ['easy-architect-meta'];
-if ($align === 'none') {
-    $figure_classes[] = 'alignnone';
-}
-if ($size_slug) {
-    $figure_classes[] = "size-{$size_slug}";
-}
-if ($width || $height) {
-    $figure_classes[] = 'is-resized';
-}
+// **ULTRA-SIMPLE: Just add our identification class**
+$wrapper_attributes = ['class' => 'easy-architect-meta'];
 
-// Build CSS classes for image
-$image_classes = [];
-if ($id) {
-    $image_classes[] = "wp-image-{$id}";
-}
-
-// Build image styles
+// Keep only image-specific styles
 $image_styles = [];
 if ($aspect_ratio) {
     $image_styles[] = "aspect-ratio: {$aspect_ratio}";
@@ -106,15 +91,70 @@ if (empty($url) && !$image_id) {
     return;
 }
 
-// Build the image element
-$image_html = sprintf(
-    '<img src="%s" alt="%s"%s%s%s />',
-    esc_url($url),
-    esc_attr($alt),
-    !empty($image_classes) ? ' class="' . esc_attr(implode(' ', $image_classes)) . '"' : '',
-    !empty($image_styles) ? ' style="' . esc_attr(implode('; ', $image_styles)) . '"' : '',
-    $title ? ' title="' . esc_attr($title) . '"' : ''
-);
+// Let WordPress build the entire image**
+if ($image_id) {
+    $size = $size_slug ?: 'large';
+    
+    // Let wp_get_attachment_image handle classes**
+    $img_attrs = [
+        'alt' => $alt,
+        'title' => $title,
+        'loading' => 'lazy',
+        'decoding' => 'async'
+    ];
+    
+    // Build only the visual styles we want on the image
+    $image_styles = [];
+    
+    // Functional styles
+    if ($aspect_ratio) $image_styles[] = "aspect-ratio: {$aspect_ratio}";
+    if ($scale) $image_styles[] = "object-fit: {$scale}";
+    if ($width) $image_styles[] = "width: {$width}" . (is_numeric($width) ? 'px' : '');
+    if ($height) $image_styles[] = "height: {$height}" . (is_numeric($height) ? 'px' : '');
+    
+    // **SMART: Only extract visual CSS properties**
+    if (!empty($attributes['style'])) {
+        $style_result = wp_style_engine_get_styles($attributes['style']);
+        if (!empty($style_result['css'])) {
+            $css = $style_result['css'];
+            
+            // Extract only visual styles (exclude layout styles like margin/padding)
+            $css_parts = explode(';', $css);
+            foreach ($css_parts as $part) {
+                $part = trim($part);
+                if (empty($part)) continue;
+                
+                // Skip layout properties - these belong on the figure
+                if (strpos($part, 'margin') === 0 || strpos($part, 'padding') === 0) {
+                    continue;
+                }
+                
+                // Include visual properties on the image
+                if (strpos($part, 'border') === 0 || 
+                    strpos($part, 'box-shadow') === 0 || 
+                    strpos($part, 'filter') === 0) {
+                    $image_styles[] = $part;
+                }
+            }
+        }
+    }
+    
+    if (!empty($image_styles)) {
+        $img_attrs['style'] = implode('; ', $image_styles);
+    }
+    
+    $image_html = wp_get_attachment_image($image_id, $size, false, $img_attrs);
+    
+} else {
+    // Fallback for when we only have URL
+    $image_html = sprintf(
+        '<img src="%s" alt="%s"%s%s />',
+        esc_url($url),
+        esc_attr($alt),
+        !empty($image_styles) ? ' style="' . esc_attr(implode('; ', $image_styles)) . '"' : '',
+        ' decoding="async"'
+    );
+}
 
 // Wrap in link if href is set
 if ($href) {
@@ -157,12 +197,9 @@ if ($show_caption) {
         }
     }
 }
-
 ?>
 
-<figure <?php echo get_block_wrapper_attributes([
-    'class' => implode(' ', $figure_classes)
-]); ?>>
+<figure <?php echo get_block_wrapper_attributes($wrapper_attributes); ?>>
     <?php
     // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $image_html is already properly escaped above.
     echo $image_html;

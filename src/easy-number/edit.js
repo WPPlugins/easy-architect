@@ -14,8 +14,7 @@ import {
     Button,
     BaseControl
 } from '@wordpress/components';
-import { useMetaConnection } from '../meta/hooks';
-import EasyNumberControl from '../meta/components/easy-number-control';
+import { EasyConnectionController, EasyNumberControl } from '../meta/components';
 
 const OPERATIONS = [
     { label: '+', value: 'add' },
@@ -25,13 +24,16 @@ const OPERATIONS = [
     { label: 'mod', value: 'modulo' }
 ];
 
-function calculateChainedResult(numbers) {
-    if (!Array.isArray(numbers) || numbers.length === 0) return '';
-    let result = Number(numbers[0].value) || 0;
-    for (let i = 0; i < numbers.length - 1; i++) {
-        const { operation } = numbers[i];
-        const nextValue = Number(numbers[i + 1].value) || 0;
-        switch (operation) {
+function calculateChainedResult(baseNumber, calculations) {
+    if (!Array.isArray(calculations) || calculations.length === 0) {
+        return baseNumber;
+    }
+    
+    let result = Number(baseNumber) || 0;
+    
+    for (const calc of calculations) {
+        const nextValue = Number(calc.value) || 0;
+        switch (calc.operation) {
             case 'add': result += nextValue; break;
             case 'subtract': result -= nextValue; break;
             case 'multiply': result *= nextValue; break;
@@ -43,79 +45,37 @@ function calculateChainedResult(numbers) {
     return result;
 }
 
-export default function Edit({ attributes, setAttributes, context }) {
+export default function Edit({ attributes, setAttributes, context, connections }) {
     const {
-        numbers = [
-            { value: 0, operation: null }
-        ],
+        calculations = [],
         displayFormat,
         customFormat,
         style
     } = attributes;
 
-    const blockProps = useBlockProps();
+    const { number } = connections;
+    const baseNumber = number.value ?? 0;
+    
+    // Add a calculation step
+    const addCalculation = () => {
+        setAttributes({
+            calculations: [...calculations, { operation: 'add', value: 0 }]
+        });
+    };
 
-    // Meta connection for the first number only
-    const numberConnection = useMetaConnection(
-        'number',
-        setAttributes,
-        context
-    );
-
-    // Use meta value if connected, otherwise attribute
-    const displayNumber = numberConnection.isConnected && numberConnection.value !== undefined
-        ? numberConnection.value
-        : numbers[0]?.value ?? 0;
-
-    // Update a number's value
-    const updateNumber = (idx, value) => {
-        const updated = numbers.map((item, i) =>
-            i === idx ? { ...item, value } : item
+    // Update calculation
+    const updateCalculation = (idx, field, value) => {
+        const updated = calculations.map((item, i) =>
+            i === idx ? { ...item, [field]: value } : item
         );
-        setAttributes({ numbers: updated });
+        setAttributes({ calculations: updated });
     };
 
-    // Update a number's operation
-    const updateOperation = (idx, operation) => {
-        const updated = numbers.map((item, i) =>
-            i === idx ? { ...item, operation } : item
-        );
-        setAttributes({ numbers: updated });
-    };
-
-    // Add a new calculation step (default operation: add)
-    const addNumber = () => {
-        // Copy numbers array
-        const updated = [...numbers];
-        // Set operation of previous last item to 'add'
-        if (updated.length > 0) {
-            updated[updated.length - 1] = {
-                ...updated[updated.length - 1],
-                operation: 'add'
-            };
-        }
-        // Push new last item with operation: null
-        updated.push({ value: 0, operation: null });
-        setAttributes({ numbers: updated });
-    };
-
-    // Remove a number (cannot remove the first)
-    const removeNumber = (idx) => {
-        if (numbers.length <= 1) return;
-        const updated = numbers.filter((_, i) => i !== idx);
-        // Ensure the new last item has operation: null
-        if (updated.length > 0) {
-            updated[updated.length - 1] = {
-                ...updated[updated.length - 1],
-                operation: null
-            };
-        }
-        setAttributes({ numbers: updated });
-    };
-
-    const isValidSprintfFormat = (format) => {
-        // Very basic check: must contain a valid placeholder like %d, %f, %s, etc.
-        return /%(\d+\$)?[+-]?(?:\d+)?(?:\.\d+)?[dfs]/.test(format);
+    // Remove calculation
+    const removeCalculation = (idx) => {
+        setAttributes({
+            calculations: calculations.filter((_, i) => i !== idx)
+        });
     };
 
     // Formatting helpers
@@ -151,6 +111,11 @@ export default function Edit({ attributes, setAttributes, context }) {
         }
     };
 
+    const isValidSprintfFormat = (format) => {
+        // Very basic check: must contain a valid placeholder like %d, %f, %s, etc.
+        return /%(\d+\$)?[+-]?(?:\d+)?(?:\.\d+)?[dfs]/.test(format);
+    };
+
     // Typography controls
     const fontWeight = style?.typography?.fontWeight || '400';
     const fontStyle = style?.typography?.fontStyle || 'normal';
@@ -183,16 +148,12 @@ export default function Edit({ attributes, setAttributes, context }) {
         });
     };
 
-    // Prepare numbers array for calculation (first number uses meta if connected)
-    const numbersForCalc = [
-        { ...numbers[0], value: displayNumber },
-        ...numbers.slice(1)
-    ];
-
-    // Calculate result
+    // Calculate final result
     const result = formatNumberForDisplay(
-        calculateChainedResult(numbersForCalc)
+        calculateChainedResult(baseNumber, calculations)
     );
+
+    const blockProps = useBlockProps();
 
     return (
         <>
@@ -214,69 +175,60 @@ export default function Edit({ attributes, setAttributes, context }) {
             </BlockControls>
 
             <InspectorControls>
-                <PanelBody title={__('Numbers & Calculations', 'easy-architect')}>
-                    {/* First number (with meta connection) */}
-                    <EasyNumberControl
+                <PanelBody title={__('Base Number', 'easy-architect')}>
+                    <EasyConnectionController
                         label={__('Number', 'easy-architect')}
-                        value={displayNumber}
-                        onChange={(value) => updateNumber(0, value)}
-                        metaField={numberConnection.metaKey}
-                        onMetaFieldChange={numberConnection.onMetaFieldChange}
-                        context={context}
+                        value={baseNumber}
+                        onChange={(value) => setAttributes({ number: parseFloat(value) || 0 })}
+                        connection={number}
                     />
-                    {/* Additional calculation steps */}
-                    {numbers.map((item, idx) => {
-                        if (idx === 0) return null;
-                        return (
-                            <div key={idx} style={{ marginBottom: 16 }}>
-                                <BaseControl __nextHasNoMarginBottom>
-                                    <ToggleGroupControl
-                                        __next40pxDefaultSize
-                                        __nextHasNoMarginBottom
-                                        value={numbers[idx - 1].operation}
-                                        isBlock={false}
-                                    >
-                                        {OPERATIONS.map(({ label, value }) => (
-                                            <Button
-                                                key={value}
-                                                value={value}
-                                                variant={numbers[idx - 1].operation === value ? 'primary' : 'secondary'}
-                                                onClick={() => updateOperation(idx - 1, value)}
-                                            >
-                                                {label}
-                                            </Button>
-                                        ))}
-                                        {numbers.length > 1 && (
-                                            <Button
-                                                icon="minus"
-                                                key="remove"
-                                                title="Remove Operation"
-                                                variant="tertiary"
-                                                onClick={() => removeNumber(idx)}
-                                                style={{ marginLeft: 8 }}
-                                            >
-                                            </Button>
-                                        )}
-                                    </ToggleGroupControl>
-                                </BaseControl>
-                                <EasyNumberControl
-                                    label={__('Number', 'easy-architect')}
-                                    value={item.value}
-                                    onChange={(value) => updateNumber(idx, value)}
-                                />
-                            </div>
-                        );
-                    })}
+                </PanelBody>
+
+                <PanelBody title={__('Calculations', 'easy-architect')} initialOpen={false}>
+                    {calculations.map((calc, idx) => (
+                        <div key={idx} style={{ marginBottom: 16 }}>
+                            <BaseControl __nextHasNoMarginBottom>
+                                <ToggleGroupControl
+                                    __next40pxDefaultSize
+                                    __nextHasNoMarginBottom
+                                    value={calc.operation}
+                                    isBlock={false}
+                                >
+                                    {OPERATIONS.map(({ label, value }) => (
+                                        <Button
+                                            key={value}
+                                            variant={calc.operation === value ? 'primary' : 'secondary'}
+                                            onClick={() => updateCalculation(idx, 'operation', value)}
+                                        >
+                                            {label}
+                                        </Button>
+                                    ))}
+                                    <Button
+                                        icon="minus"
+                                        variant="tertiary"
+                                        onClick={() => removeCalculation(idx)}
+                                        style={{ marginLeft: 8 }}
+                                    />
+                                </ToggleGroupControl>
+                            </BaseControl>
+                            <EasyNumberControl
+                                label={__('Value', 'easy-architect')}
+                                value={calc.value}
+                                onChange={(value) => updateCalculation(idx, 'value', parseFloat(value) || 0)}
+                            />
+                        </div>
+                    ))}
+                    
                     <Button
                         icon="plus"
                         variant="secondary"
-                        onClick={addNumber}
-                        style={{ marginTop: 8 }}
+                        onClick={addCalculation}
                     >
-                        {__('Calculation', 'easy-architect')}
+                        {__('Add Calculation', 'easy-architect')}
                     </Button>
                 </PanelBody>
-                <PanelBody title={__('Display Format', 'easy-architect')}>
+
+                <PanelBody title={__('Display Format', 'easy-architect')} initialOpen={false}>
                     <SelectControl
                         __next40pxDefaultSize
                         __nextHasNoMarginBottom

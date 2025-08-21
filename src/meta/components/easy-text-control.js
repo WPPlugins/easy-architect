@@ -1,47 +1,49 @@
 /* WordPress dependencies */
-import { TextControl } from '@wordpress/components';
-import { useCallback } from '@wordpress/element';
-
-/* Internal dependencies */
-import EasyControlWrapper from './easy-control-wrapper';
+import { 
+    TextControl,
+    __experimentalText as HelpText
+} from '@wordpress/components';
 
 /**
- * EasyTextControl - Text input with meta field integration
+ * EasyTextControl - Pure text input UI component
+ * Shows label automatically when provided
  */
 export default function EasyTextControl({ 
-    label, 
     value, 
     onChange,
     disabled = false,
-    help,
-    metaField,
-    onMetaFieldChange,
-    metaKeyController,
-    context
+    constraints = {},
+    label,      // If provided, show it above input
+    help,       // If provided, show help text below input
+    helpError   // If true, style help text as error
 }) {
-    // Memoize the render function to prevent recreation on each render
-    const renderTextControl = useCallback(({ disabled: inheritedDisabled }) => (
-        <TextControl
-            __next40pxDefaultSize={true}
-            __nextHasNoMarginBottom={true}
-            label=""  // Label is handled by wrapper
-            value={value || ''}
-            onChange={onChange}
-            disabled={disabled || inheritedDisabled}
-        />
-    ), [value, onChange, disabled]);
-
     return (
-        <EasyControlWrapper
-            label={label}
-            help={help}
-            metaField={metaField}
-            onMetaFieldChange={onMetaFieldChange}
-            metaFieldType="text"
-            metaKeyController={metaKeyController}
-            context={context}
-        >
-            {renderTextControl}
-        </EasyControlWrapper>
+        <div className="easy-text-control easy-controller">
+            {/* Auto-show label when provided */}
+            {label && (
+                <div className="easy-text-control__label">
+                    <span className="easy-label">
+                        {label}
+                    </span>
+                </div>
+            )}
+            
+            <TextControl
+                __next40pxDefaultSize
+                __nextHasNoMarginBottom
+                label="" // No WordPress label - we handle our own
+                value={value || ''}
+                onChange={onChange}
+                disabled={disabled}
+                maxLength={constraints.maxLength}
+            />
+            
+            {/* Component handles its own help text with error styling */}
+            {help && (
+                <HelpText className={`easy-help-text ${helpError ? 'easy-help-text--error' : ''}`}>
+                    {help}
+                </HelpText>
+            )}
+        </div>
     );
 }

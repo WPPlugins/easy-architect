@@ -54,7 +54,11 @@ function reducer(state = DEFAULT_STATE, action) {
             }
             
             // Calculate merged constraints from ALL connections that HAVE constraints
-            const connectionsWithConstraints = existingConnections.filter(conn => conn.constraints);
+            const connectionsWithConstraints = existingConnections.filter(conn => 
+                conn.constraints && 
+                // Only process number/unit constraints - they're the only ones that make sense to merge
+                (conn.attributeType === 'number' || conn.attributeType === 'unit')
+            );
             
             let mergedConstraints = null;
             if (connectionsWithConstraints.length > 0) {

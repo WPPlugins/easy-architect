@@ -2,76 +2,76 @@
 import {
     Flex,
     FlexItem,
+    __experimentalNumberControl as NumberControl,
     RangeControl,
-    __experimentalNumberControl as NumberControl
+    __experimentalText as HelpText
 } from '@wordpress/components';
-import { useCallback } from '@wordpress/element';
-
-/* Internal dependencies */
-import EasyControlWrapper from './easy-control-wrapper';
 
 /**
- * EasyNumberControl - Number input with dual interface
+ * EasyNumberControl - Pure number input UI component with dual interface
+ * Shows label automatically when provided
  */
-export default function EasyNumberControl({ 
-    label, 
-    value, 
+export default function EasyNumberControl({
+    value,
     onChange,
-    constraints = { min: 0, max: 100, step: 0.1 },
     disabled = false,
-    help,
-    metaField,
-    onMetaFieldChange,
-    metaKeyController,
-    context
+    constraints = { min: 0, max: 100, step: 0.1 },
+    label,      // If provided, show it above input
+    help,       // If provided, show help text below input
+    helpError   // If true, style help text as error
 }) {
-    const numericValue = parseFloat(value) || 0;
 
-    // Memoize the render function to prevent recreation on each render
-    const renderNumberInputs = useCallback(({ disabled: inheritedDisabled, constraints: finalConstraints }) => (
-        <Flex gap={2}>
-            <FlexItem isBlock>
-                <NumberControl
-                    __next40pxDefaultSize
-                    label=""
-                    value={numericValue}
-                    step={finalConstraints.step}
-                    onChange={(newValue) => onChange(newValue || 0)}
-                    disabled={disabled || inheritedDisabled}
-                    size="__unstable-large"
-                />
-            </FlexItem>
-            
-            <FlexItem isBlock>
-                <RangeControl
-                    __nextHasNoMarginBottom
-                    __next40pxDefaultSize
-                    label={label}
-                    hideLabelFromVision
-                    value={numericValue}
-                    min={finalConstraints.min}
-                    max={finalConstraints.max}
-                    step={finalConstraints.step}
-                    onChange={(newValue) => onChange(newValue || 0) }
-                    disabled={disabled || inheritedDisabled}
-                    withInputField={false}
-                />
-            </FlexItem>
-        </Flex>
-    ), [numericValue, onChange, disabled] );
+    // Mode-aware constraint application
+    const isClampMode = constraints.mode === 'clamp';
 
     return (
-        <EasyControlWrapper
-            label={label}
-            help={help}
-            metaField={metaField}
-            onMetaFieldChange={onMetaFieldChange}
-            metaFieldType="number" 
-            constraints={constraints}
-            metaKeyController={metaKeyController}
-            context={context}
-        >
-            {renderNumberInputs}
-        </EasyControlWrapper>
+        <div className="easy-number-control easy-controller">
+            {/* Auto-show label when provided */}
+            {label && (
+                <div className="easy-number-control__label">
+                    <span className="easy-label">
+                        {label}
+                    </span>
+                </div>
+            )}
+            
+            <Flex gap={2}>
+                <FlexItem isBlock>
+                    <NumberControl
+                        __next40pxDefaultSize
+                        __nextHasNoMarginBottom
+                        label="" // No WordPress label - we handle our own
+                        value={value}
+                        onChange={onChange}
+                        min={isClampMode ? constraints.min : undefined}
+                        max={isClampMode ? constraints.max : undefined}
+                        step={constraints.step}
+                        disabled={disabled}
+                    />
+                </FlexItem>
+                
+                <FlexItem isBlock>
+                    <RangeControl
+                        __nextHasNoMarginBottom
+                        __next40pxDefaultSize
+                        label="" // No WordPress label - we handle our own
+                        value={value || 0}
+                        min={constraints.min}
+                        max={constraints.max}
+                        step={constraints.step}
+                        withInputField={false}
+                        onChange={onChange}
+                        disabled={disabled}
+                    />
+                </FlexItem>
+            </Flex>
+            
+            {/* Component handles its own help text with error styling */}
+            {help && (
+                <HelpText className={`easy-help-text ${helpError ? 'easy-help-text--error' : ''}`}>
+                    {help}
+                </HelpText>
+            )}
+        </div>
     );
 }

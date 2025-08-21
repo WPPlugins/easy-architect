@@ -5,7 +5,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-date-time',
-		'version' => '1.1.0',
+		'version' => '1.1.1',
 		'title' => 'Easy Date & Time',
 		'category' => 'text',
 		'icon' => 'calendar-alt',
@@ -50,6 +50,17 @@ return array(
 				'default' => array(
 					'typography' => array(
 						'lineHeight' => '1'
+					)
+				)
+			),
+			'connections' => array(
+				'type' => 'object',
+				'default' => array(
+					'datetime' => array(
+						'type' => 'datetime',
+						'constraints' => array(
+							'format' => 'Y-m-d H:i:s'
+						)
 					)
 				)
 			)
@@ -117,7 +128,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-icon',
-		'version' => '1.1.0',
+		'version' => '1.1.1',
 		'title' => 'Easy Icon',
 		'category' => 'design',
 		'description' => 'Icons that adapt to your content\'s meaning.',
@@ -215,6 +226,28 @@ return array(
 				'default' => array(
 					
 				)
+			),
+			'connections' => array(
+				'type' => 'object',
+				'default' => array(
+					'repeat' => array(
+						'type' => 'number',
+						'constraints' => array(
+							'min' => 0,
+							'max' => 100,
+							'step' => 1,
+							'mode' => 'clamp'
+						)
+					),
+					'partialFill' => array(
+						'type' => 'number',
+						'constraints' => array(
+							'min' => 0,
+							'max' => 5,
+							'step' => 0.1
+						)
+					)
+				)
 			)
 		),
 		'supports' => array(
@@ -232,10 +265,10 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-image',
-		'version' => '1.1.0',
+		'version' => '1.1.1',
 		'title' => 'Easy Image',
 		'category' => 'media',
-		'description' => 'Insert an image to make a visual statement.',
+		'description' => 'Insert an image to make a visual statement. Optionally connect to image meta fields.',
 		'keywords' => array(
 			'img',
 			'photo',
@@ -310,6 +343,20 @@ return array(
 				'default' => array(
 					
 				)
+			),
+			'connections' => array(
+				'type' => 'object',
+				'default' => array(
+					'id' => array(
+						'type' => 'image',
+						'sync' => 'bidirectional',
+						'constraints' => array(
+							'allowedTypes' => array(
+								'image'
+							)
+						)
+					)
+				)
 			)
 		),
 		'supports' => array(
@@ -372,7 +419,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-number',
-		'version' => '1.1.0',
+		'version' => '1.1.1',
 		'title' => 'Easy Number',
 		'category' => 'text',
 		'icon' => 'calculator',
@@ -388,18 +435,15 @@ return array(
 			'postId'
 		),
 		'attributes' => array(
-			'numbers' => array(
+			'number' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'calculations' => array(
 				'type' => 'array',
 				'default' => array(
-					array(
-						'value' => 0,
-						'operation' => null
-					)
+					
 				)
-			),
-			'operation' => array(
-				'type' => 'string',
-				'default' => 'add'
 			),
 			'displayFormat' => array(
 				'type' => 'string',
@@ -413,6 +457,19 @@ return array(
 				'type' => 'object',
 				'default' => array(
 					
+				)
+			),
+			'connections' => array(
+				'type' => 'object',
+				'default' => array(
+					'number' => array(
+						'type' => 'number',
+						'constraints' => array(
+							'min' => -100,
+							'max' => 100,
+							'step' => 0.01
+						)
+					)
 				)
 			),
 			'style' => array(
@@ -486,7 +543,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/meta',
-		'version' => '1.1.0',
+		'version' => '1.1.1',
 		'title' => 'Easy Architect Meta',
 		'category' => 'plugin',
 		'description' => 'Custom meta field management for supported post types.',

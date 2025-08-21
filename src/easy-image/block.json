@@ -2,10 +2,10 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "easy-architect/easy-image",
-    "version": "1.1.0",
+    "version": "1.1.1",
 	"title": "Easy Image",
 	"category": "media",
-    "description": "Insert an image to make a visual statement.",
+    "description": "Insert an image to make a visual statement. Optionally connect to image meta fields.",
     "keywords": [ "img", "photo", "picture" ],
     "textdomain": "easy-architect",
     "icon": "format-image",
@@ -74,6 +74,18 @@
 		"metadata": {
 			"type": "object",
 			"default": {}
+		},
+		"connections": {
+			"type": "object",
+			"default": {
+				"id": {
+					"type": "image",
+					"sync": "bidirectional",
+					"constraints": { 
+						"allowedTypes": ["image"] 
+					}
+				}
+			}
 		}
 	},
 	"supports": {

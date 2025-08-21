@@ -2,7 +2,7 @@
     "$schema": "https://schemas.wp.org/trunk/block.json",
     "apiVersion": 3,
     "name": "easy-architect/easy-number",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "title": "Easy Number",
     "category": "text",
     "icon": "calculator",
@@ -15,15 +15,13 @@
     "textdomain": "easy-architect",
     "usesContext": [ "postType", "postId" ],
     "attributes": {
-        "numbers": {
-            "type": "array",
-            "default": [
-                { "value": 0, "operation": null }
-            ]
+        "number": {
+            "type": "number",
+            "default": 0
         },
-        "operation": {
-            "type": "string",
-            "default": "add"
+        "calculations": {
+            "type": "array", 
+            "default": []
         },
         "displayFormat": {
             "type": "string",
@@ -36,6 +34,15 @@
         "metadata": {
             "type": "object",
             "default": {}
+        },
+        "connections": {
+            "type": "object",
+            "default": {
+                "number": {
+                    "type": "number",
+                    "constraints": { "min": -100, "max": 100, "step": 0.01 }
+                }
+            }
         },
         "style": {
             "type": "object",

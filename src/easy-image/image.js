@@ -104,6 +104,7 @@ export default function Image({
     parentLayoutType,
     maxContentWidth,
     showPlaceholderMessage: lockControls,
+    idConnection
 }) {
     const {
         url = '',
@@ -145,19 +146,22 @@ export default function Image({
     const { allowResize = true } = context;
 
     // Always fetch the latest image object from the REST API when id changes
-    const [image, setImage] = useState({});
+    const [image, setImage] = useState(null);
     useEffect(() => {
-        if (!id) {
-            setImage({});
+        if (!idConnection.value) {
+            setImage(null);
             return;
         }
-        apiFetch({ path: `/wp/v2/media/${id}` }).then(setImage);
-    }, [id]);
+        apiFetch({ path: `/wp/v2/media/${idConnection.value}` }).then(setImage);
+    }, [idConnection.value]);
 
     // When image object changes, update block attributes accordingly
     useEffect(() => {
         if (image) {
             handleOnSelect(image);
+        } else {
+            if (!isExternalImage(id, url))
+                onSelectImage(undefined);
         }
     }, [image]);
 
@@ -172,7 +176,7 @@ export default function Image({
         return html.trim();
     };
 
-    // Handle selecting an image from the media library
+    // Handle selecting an image from the media library or rest api
     const handleOnSelect = (input) => {
         let media;
         if (input && typeof input.caption === 'object') {
@@ -367,6 +371,7 @@ export default function Image({
     // Reset all image settings
     const resetAll = () => {
         setAttributes({
+            id: undefined,
             alt: undefined,
             width: undefined,
             height: undefined,

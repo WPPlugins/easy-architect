@@ -35,10 +35,3 @@ export const UNITS_ICON_GAP_RANGE_CONTROL = {
 export const UNITS_STROKE_WIDTH_RANGE_CONTROL = {
     px: { min: 0, max: 10, step: 0.1 }
 };
-
-// Meta field constraints - used for both default controls and meta connections
-export const META_FIELD_CONSTRAINTS = {
-    curvature: { min: -10, max: 10, step: 0.05 },
-    repeat: { min: 0, max: 100, step: 1 },
-    partialFill: { min: 0, max: 10, step: 0.1 }
-};

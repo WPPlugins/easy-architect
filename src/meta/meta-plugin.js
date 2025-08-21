@@ -12,7 +12,7 @@ import {
 import { PluginDocumentSettingPanel } from '@wordpress/editor';
 
 /* intern dependencies */
-import { MetaFieldsList } from './components';
+import { EasyMetaFieldsList } from './components';
 
 /**
  * Block Editor Sidebar Plugin for managing custom meta fields.
@@ -99,7 +99,7 @@ export default function MetaPlugin() {
         >
             <Flex direction="column" gap="2">
 
-                <MetaFieldsList/>
+                <EasyMetaFieldsList/>
                 
                 {canManageMeta && (
                     <FlexItem>

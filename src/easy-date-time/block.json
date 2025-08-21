@@ -2,7 +2,7 @@
     "$schema": "https://schemas.wp.org/trunk/block.json",
     "apiVersion": 3,
     "name": "easy-architect/easy-date-time",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "title": "Easy Date & Time",
     "category": "text",
     "icon": "calendar-alt",
@@ -42,6 +42,15 @@
             "default": {
             "typography": {
                 "lineHeight": "1"
+                }
+            }
+        },
+        "connections": {
+            "type": "object",
+            "default": {
+                "datetime": {
+                    "type": "datetime",
+                    "constraints": { "format": "Y-m-d H:i:s" }
                 }
             }
         }

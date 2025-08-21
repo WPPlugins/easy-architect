@@ -15,31 +15,22 @@ import {
 import { dateI18n, getSettings } from '@wordpress/date';
 
 // Import your existing components
-import EasyDateTimeSelect from '../meta/components/easy-date-time-select';
-import { useMetaConnection } from '../meta/hooks';
+import { EasyConnectionController } from '../meta/components';
 
-export default function Edit({ attributes, setAttributes, context }) {
+export default function Edit({ setAttributes, attributes, connections }) {
     const { 
-        datetime,
         displayFormat, 
         customFormat, 
         showRelative,
         style
     } = attributes;
 
+    const {
+        datetime
+    } = connections;
+
     const blockProps = useBlockProps();
- 
-    // Get connection info and handlers
-    const datetimeConnection = useMetaConnection(
-        'datetime',
-        setAttributes,
-        context
-    );
-    
-    const displayDatetime = datetimeConnection.isConnected && datetimeConnection.value !== undefined
-        ? datetimeConnection.value
-        : datetime;
-    
+     
     // Helper to get current typography values
     const getCurrentTypography = () => ({
         fontWeight: style?.typography?.fontWeight || '400',
@@ -150,13 +141,11 @@ export default function Edit({ attributes, setAttributes, context }) {
 
             <InspectorControls>
                 <PanelBody title={__('Date & Time', 'easy-architect')}>
-                    <EasyDateTimeSelect
+                    <EasyConnectionController
                         label={__('Date & Time', 'easy-architect')}
-                        value={displayDatetime}
+                        value={datetime.value}
                         onChange={(value) => setAttributes({ datetime: value })}
-                        metaField={datetimeConnection.metaKey}
-                        onMetaFieldChange={datetimeConnection.onMetaFieldChange}
-                        context={context}
+                        connection={datetime}
                     />
                 </PanelBody>
 
@@ -202,9 +191,9 @@ export default function Edit({ attributes, setAttributes, context }) {
             <div {...blockProps}>
                 <time 
                     className="easy-date-time-display"
-                    dateTime={displayDatetime}
+                    dateTime={datetime.value}
                 >
-                    {formatDateForDisplay(displayDatetime)}
+                    {formatDateForDisplay(datetime.value)}
                 </time>
             </div>
         </>

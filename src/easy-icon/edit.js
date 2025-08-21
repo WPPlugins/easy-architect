@@ -35,10 +35,8 @@ import {
     UNITS_ICON_GAP_RANGE_CONTROL,
     UNITS_STROKE_WIDTH,
     UNITS_STROKE_WIDTH_RANGE_CONTROL,
-    META_FIELD_CONSTRAINTS
 } from './constants';
-import { EasyNumberControl, EasyUnitControl } from '../meta/components';
-import { useMetaConnection } from '../meta/hooks';
+import { EasyNumberControl, EasyUnitControl, EasyConnectionController } from '../meta/components';
 
 // --- Module-level cache for measured path data ---
 const sharedPathData = {};
@@ -49,7 +47,7 @@ const sharedPathData = {};
  * - Meta field integration
  * - Full styling controls
  */
-export default function Edit({ attributes, setAttributes, clientId, context }) {
+export default function Edit({ attributes, setAttributes, clientId, context, connections }) {
     /* --- Theme Colors --- */
     const { colors } = useSelect((select) => {
         const settings = select('core/block-editor').getSettings();
@@ -60,8 +58,6 @@ export default function Edit({ attributes, setAttributes, clientId, context }) {
     const {
         icon = 'star',
         curvature,
-        repeat,
-        partialFill,
         justifyContent = 'flex-start',
         fillColor,
         partialColor,
@@ -76,11 +72,18 @@ export default function Edit({ attributes, setAttributes, clientId, context }) {
         displayFormat
     } = attributes;
 
+    const {
+        repeat,
+        partialFill
+    } = connections;
+
     /* --- State & Refs --- */
     const pathRef = useRef(null); // For SVG path measurement
     const [calcPath, setCalcPath] = useState(''); // Temporary path for measurement
     const [rating, setRating] = useState(0); // Current rating value
     const [ratingCount, setRatingCount] = useState(0); // Number of ratings
+
+    const displayPartialFill = enableRating ? rating : Math.max(partialFill.value, 0);
 
     // --- Unique key for icon/curvature combo ---
     const pathCacheKey = `${icon}::${curvature}`;
@@ -90,28 +93,7 @@ export default function Edit({ attributes, setAttributes, clientId, context }) {
     const clipPathId = `clipPath-${clientId}`;
     const baseFillId = `baseFill-${clientId}`;
 
-    /* --- Meta Connections --- */
-    const repeatConnection = useMetaConnection(
-        'repeat', setAttributes, context, META_FIELD_CONSTRAINTS.repeat
-    );
-    const partialFillConnection = useMetaConnection(
-        'partialFill', setAttributes, context, META_FIELD_CONSTRAINTS.partialFill
-    );
 
-    /* --- Derived Values --- */
-    // Clamp repeat and partialFill to safe values
-    let displayRepeat = repeatConnection.isConnected && repeatConnection.value !== undefined
-        ? Math.max(0, Math.min(250, Math.round(parseFloat(repeatConnection.value) || 0)))
-        : repeat;
-    let displayPartialFill = partialFillConnection.isConnected && partialFillConnection.value !== undefined
-        ? Math.max(0, parseFloat(partialFillConnection.value))
-        : partialFill;
-
-    if (enableRating) {
-        displayPartialFill = rating;
-    }
-    
-    
     /* --- Helper Functions --- */
 
     // Get theme color by palette position with fallback
@@ -271,28 +253,30 @@ export default function Edit({ attributes, setAttributes, clientId, context }) {
                         label={__('Curvature', 'easy-architect')}
                         value={curvature || 0}
                         onChange={(value) => setAttributes({ curvature: parseFloat(value) || 0 })}
-                        constraints={META_FIELD_CONSTRAINTS.curvature}
+                        constraints={{ min: -10, max: 10, step: 0.05 }}
                         help={__('Left: round outer corners, Right: round inner corners', 'easy-architect')}
                     />
                     {/* Repeat Count */}
-                    <EasyNumberControl
+                    <EasyConnectionController
                         label={__('Repeat', 'easy-architect')}
-                        value={displayRepeat || 0}
+                        value={repeat.value || 0}
                         onChange={(value) => setAttributes({ repeat: parseInt(value) || 0 })}
-                        metaField={repeatConnection.metaKey}
-                        onMetaFieldChange={repeatConnection.onMetaFieldChange}
-                        constraints={repeatConnection.constraints || META_FIELD_CONSTRAINTS.repeat}
-                        context={context}
+                        connection={repeat}
                     />
-                    {/* Partial Fill */}
-                    <EasyNumberControl
+                    {/* Partial Fill - CONDITIONAL BASED ON RATING */}
+                    <EasyConnectionController
                         label={__('Partial Fill', 'easy-architect')}
-                        value={displayPartialFill || 0}
-                        onChange={(value) => setAttributes({ partialFill: parseFloat(value) || 0 })}
-                        metaField={partialFillConnection.metaKey}
-                        onMetaFieldChange={partialFillConnection.onMetaFieldChange}
-                        constraints={partialFillConnection.constraints || META_FIELD_CONSTRAINTS.partialFill}
-                        context={context}
+                        value={displayPartialFill}
+                        onChange={enableRating ? undefined : (value) => setAttributes({ partialFill: parseFloat(value) || 0 })}
+                        connection={partialFill}
+                        disabled={enableRating}
+                        help={enableRating ? 
+                            partialFill.metaKey ? 
+                                __('Rating mode: Value shows current rating average. Meta field connection is preserved but inactive. Use toolbar to disconnect if needed.', 'easy-architect') :
+                                __('Rating mode: Value shows current rating average.', 'easy-architect')
+                            : 
+                            undefined  // No help text when in normal mode - it's self-explanatory
+                        }
                     />
                 </PanelBody>
                 <PanelBody title={__('Display', 'easy-architect')} initialOpen={true}>
@@ -389,9 +373,10 @@ export default function Edit({ attributes, setAttributes, clientId, context }) {
                             const defaultValue = UNITS_ICON_SIZE.find(u => u.value === unit)?.default || 40;
                             setAttributes({ iconSize: defaultValue + unit });
                         }}
+                        constraints={{ min: 0 }}                            // 🌟 Fixed: Pass as constraints object
                         rangeControlConfig={UNITS_ICON_SIZE_RANGE_CONTROL}
-                        min={0}
                     />
+
                     {/* Icon Gap */}
                     <EasyUnitControl
                         label={__('Icon Gap', 'easy-architect')}
@@ -402,9 +387,10 @@ export default function Edit({ attributes, setAttributes, clientId, context }) {
                             const defaultValue = UNITS_ICON_GAP.find(u => u.value === unit)?.default || 4;
                             setAttributes({ iconGap: defaultValue + unit });
                         }}
+                        constraints={{ min: 0 }}                            // 🌟 Fixed: Pass as constraints object
                         rangeControlConfig={UNITS_ICON_GAP_RANGE_CONTROL}
-                        min={0}
                     />
+
                     {/* Stroke Width */}
                     <EasyUnitControl
                         label={__('Stroke Width', 'easy-architect')}
@@ -414,8 +400,8 @@ export default function Edit({ attributes, setAttributes, clientId, context }) {
                         onUnitChange={(unit) => {
                             setAttributes({ strokeWidth: '1px' });
                         }}
+                        constraints={{ min: 0 }}                            // 🌟 Fixed: Pass as constraints object
                         rangeControlConfig={UNITS_STROKE_WIDTH_RANGE_CONTROL}
-                        min={0}
                     />
                 </PanelBody>
             </InspectorControls>
@@ -482,7 +468,7 @@ export default function Edit({ attributes, setAttributes, clientId, context }) {
                     wrap={true}
                 >
                     {/* Render icons */}
-                    {[...Array(displayRepeat)].map((_, i) => {
+                    {[...Array(repeat.value)].map((_, i) => {
                         const fillState = getIconFillState(i);
                         const iconFillColor = fillState.type === 'empty' ? currentFillColor :
                                              fillState.type === 'full' ? currentPartialColor :
@@ -514,7 +500,7 @@ export default function Edit({ attributes, setAttributes, clientId, context }) {
                         <FlexItem className='easy-icon-display-text'>
                             {(() => {
                                 try {
-                                    return sprintf(displayFormat, displayPartialFill, displayRepeat);
+                                    return sprintf(displayFormat, displayPartialFill, repeat.value );
                                 } catch (e) {
                                     return <span>{__('Invalid display format', 'easy-architect')}</span>;
                                 }

@@ -19,13 +19,11 @@ import { __, sprintf } from '@wordpress/i18n';
 import { image as icon, plugins as pluginsIcon } from '@wordpress/icons';
 import { store as noticesStore } from '@wordpress/notices';
 import { useResizeObserver } from '@wordpress/compose';
-import { useEntityProp } from '@wordpress/core-data';
 
 /* -------------------- Internal dependencies -------------------- */
 import { useUploadMediaFromBlobURL, useMaxWidthObserver } from './hooks';
 import Image from './image';
 import { Caption } from './components';
-import { useMetaConnection } from '../meta/hooks';
 
 /* -------------------- Module constants -------------------- */
 import {
@@ -70,7 +68,7 @@ function hasSize( image, size ) {
 }
 
 /* -------------------- Main Edit Component -------------------- */
-export default function Edit( {
+export default function Edit({
     attributes,
     setAttributes,
     isSelected,
@@ -79,13 +77,13 @@ export default function Edit( {
     onReplace,
     context,
     clientId,
+    connections,
     __unstableParentLayout: parentLayout,
-} ) {
+}) {
     const {
         url = '',
         caption,
         showCaption,
-        id,
         width,
         height,
         sizeSlug,
@@ -94,29 +92,10 @@ export default function Edit( {
         align,
     } = attributes;
 
+    const {
+        id: idConnection
+    } = connections || {};
 
-    // --- Only meta id binding remains ---
-    const [meta, setMeta] = useEntityProp('postType', context.postType, 'meta');
-    const idConnection = useMetaConnection('id', setAttributes, context);
-
-    // Sync block attribute 'id' from meta value (if connected)
-    useEffect(() => {
-        if (!idConnection.isConnected) return;
-        if (idConnection.value > 0) setAttributes({ id: idConnection.value });
-        else onSelectImage(undefined);
-    }, [idConnection.value, idConnection.isConnected]);
-
-    // Sync meta value from block attribute 'id' (if connected)
-    // never set undefined on meta integer fields.
-    // Won't be accepted and the old value pops back up on save.
-    useEffect(() => {
-        if (!idConnection.isConnected) return;
-        if (!meta) return; // Prevents errors in template mode
-        const value = id || 0;
-        setMeta({ ...meta, [idConnection.metaKey]: value });
-    }, [id]);
-
-    
     // --- Standard image block logic (copied/adapted from core/image) ---
     const [temporaryURL, setTemporaryURL] = useState(attributes.blob);
     const [mediaCaption, setMediaCaption] = useState('');
@@ -275,7 +254,7 @@ export default function Edit( {
     });
 
     // Editor image preview
-    const isExternal = isExternalImage(id, url);
+    const isExternal = isExternalImage(idConnection?.value, url);
     const src = isExternal ? url : undefined;
     const mediaPreview = !!url && (
         <img
@@ -305,10 +284,11 @@ export default function Edit( {
         className: classes,
     });
 
-    const idConnectionMessage = sprintf(__('Connected to %s', 'easy-architect'), idConnection.label);
+    // Fix: Connection message
+    const idConnectionMessage = sprintf(__('Connected to %s', 'easy-architect'), idConnection?.label || '');
     const showPlaceholderMessage =
-        (!isSelected && idConnection.isConnected) ||
-        (idConnection.isConnected && !context.postId);
+        (!isSelected && idConnection?.isConnected) ||
+        (idConnection?.isConnected && !context.postId);
     const lockCaption = !!context['pattern/overrides'];
 
     // Placeholder renderer for MediaPlaceholder
@@ -369,6 +349,7 @@ export default function Edit( {
                     parentLayoutType={layoutType}
                     maxContentWidth={maxContentWidth}
                     showPlaceholderMessage={showPlaceholderMessage}
+                    idConnection={idConnection}
                 />
                 <MediaPlaceholder
                     icon={<BlockIcon icon={icon} />}
@@ -379,7 +360,7 @@ export default function Edit( {
                     accept="image/*"
                     allowedTypes={ALLOWED_MEDIA_TYPES}
                     handleUpload={(files) => files.length === 1}
-                    value={{ id, src }}
+                    value={{ id: idConnection?.value, src }} // Fix: Use idConnection.value
                     mediaPreview={mediaPreview}
                     disableMediaButtons={temporaryURL || url}
                 />

@@ -12,18 +12,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Get block attributes with defaults
-$numbers        = $attributes['numbers'] ?? [ [ 'value' => 0, 'operation' => null ] ];
+$number         = $attributes['number'] ?? 0;
+$calculations   = $attributes['calculations'] ?? [];
 $display_format = $attributes['displayFormat'] ?? 'raw';
 $custom_format  = $attributes['customFormat'] ?? '';
 
-// Check for meta binding for the first value
+// Check for meta binding for the number
 $is_bound = !empty($attributes['metadata']['bindings']['number']['args']['key']);
 $meta_key = $is_bound ? $attributes['metadata']['bindings']['number']['args']['key'] : '';
 
+// Get base number (from meta or attribute)
+$base_number = $number;
 if ( $is_bound && $meta_key ) {
     $meta_value = get_post_meta( get_the_ID(), $meta_key, true );
-    if ( isset( $numbers[0] ) ) {
-        $numbers[0]['value'] = $meta_value;
+    if ( is_numeric( $meta_value ) ) {
+        $base_number = floatval( $meta_value );
     }
 }
 
@@ -34,53 +37,52 @@ if ($is_bound) {
 }
 $css_classes[] = "easy-number-format-{$display_format}";
 
-// Early return if no valid numbers
-if ( empty( $numbers ) || ! isset( $numbers[0]['value'] ) ) {
-    ?>
-    <div <?php echo get_block_wrapper_attributes([
-        'class' => implode(' ', $css_classes)
-    ]); ?>></div>
-    <?php
-    return;
-}
-
-// Calculation logic as anonymous function (now with modulo)
-$calculate_chained_result = function( $numbers ) {
-    if ( ! is_array( $numbers ) || count( $numbers ) === 0 ) {
-        return '';
+// Calculation logic - new clean structure
+$calculate_chained_result = function( $base_number, $calculations ) {
+    if ( ! is_numeric( $base_number ) ) {
+        return 0;
     }
-    $result = floatval( $numbers[0]['value'] );
-    for ( $i = 0; $i < count( $numbers ) - 1; $i++ ) {
-        $operation = $numbers[$i]['operation'] ?? null;
-        $next_value = floatval( $numbers[$i + 1]['value'] );
+    
+    $result = floatval( $base_number );
+    
+    if ( ! is_array( $calculations ) || empty( $calculations ) ) {
+        return $result;
+    }
+    
+    foreach ( $calculations as $calc ) {
+        $operation = $calc['operation'] ?? null;
+        $value = floatval( $calc['value'] ?? 0 );
+        
         switch ( $operation ) {
             case 'add':
-                $result += $next_value;
+                $result += $value;
                 break;
             case 'subtract':
-                $result -= $next_value;
+                $result -= $value;
                 break;
             case 'multiply':
-                $result *= $next_value;
+                $result *= $value;
                 break;
             case 'divide':
-                $result = $next_value != 0 ? $result / $next_value : '∞';
+                $result = $value != 0 ? $result / $value : '∞';
                 break;
             case 'modulo':
-                $result = $next_value != 0 ? fmod($result, $next_value) : '∞';
+                $result = $value != 0 ? fmod($result, $value) : '∞';
                 break;
             default:
                 break;
         }
     }
+    
     return $result;
 };
 
-// Format the number value as anonymous function
+// Format the number value
 $format_number = function( $value, $display_format, $custom_format ) {
     if ( ! is_numeric( $value ) ) {
         return __( 'Invalid number', 'easy-architect' );
     }
+    
     $num = floatval( $value );
 
     switch ( $display_format ) {
@@ -92,8 +94,13 @@ $format_number = function( $value, $display_format, $custom_format ) {
             return number_format_i18n( $num, 2 );
         case 'custom':
             if ( ! empty( $custom_format ) ) {
+                // Sanitize format string for security
+                $safe_format = preg_replace('/[^%0-9\$\.\-+ fdsxXbcueEoO\'",:;\/\(\)\[\]\{\}_|~@#\?\!\&\=\*\^\\\\a-zA-Z]/u', '', $custom_format);
+                $safe_format = mb_substr($safe_format, 0, 100);
+                
                 try {
-                    return sprintf( $custom_format, $num );
+                    $formatted = @sprintf( $safe_format, $num );
+                    return $formatted !== false ? $formatted : __( 'Invalid format string', 'easy-architect' );
                 } catch ( \Throwable $e ) {
                     return __( 'Invalid format string', 'easy-architect' );
                 }
@@ -105,7 +112,8 @@ $format_number = function( $value, $display_format, $custom_format ) {
     }
 };
 
-$calculated_value = $calculate_chained_result( $numbers );
+// Calculate and format the result
+$calculated_value = $calculate_chained_result( $base_number, $calculations );
 $formatted_value = $format_number( $calculated_value, $display_format, $custom_format );
 
 ?>

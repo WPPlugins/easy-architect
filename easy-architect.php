@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Easy Architect
- * Description:       Create custom post types and dynamic templates without coding. Enhanced with universal meta field connections and advanced icon system.
- * Version:           1.1.0
+ * Description:       Visually build custom post types, meta fields, and dynamic templates—no code. Advanced block editor integration and dynamic icons.
+ * Version:           1.1.1
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            Jürgen Müller
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-define('EAAR_VERSION', '1.1.0');
+define('EAAR_VERSION', '1.1.1');
 define('EAAR_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('EAAR_PLUGIN_DIR', plugin_dir_path(__FILE__));
 
@@ -42,6 +42,7 @@ class Easy_Architect {
     function __construct() {
         add_action( 'init', [$this, 'init'] );
         add_action( 'wp_enqueue_scripts', [$this, 'enqueue_scripts'] );
+        add_action( 'enqueue_block_editor_assets', [$this, 'enqueue_block_editor_assets'] );
         add_filter( 'plugin_action_links_' . plugin_basename(__FILE__), [$this, 'plugin_action_links'] );
         register_activation_hook( __FILE__, [$this, 'activation'] );
 
@@ -173,6 +174,20 @@ class Easy_Architect {
             array(),
             EAAR_VERSION
         );
+    }
+
+    /**
+     * Localize script for easy image.
+     *
+     * @since 1.1.1
+     * @return void
+     */
+    function enqueue_block_editor_assets() {
+        wp_localize_script('easy-architect-easy-image-editor-script', 'easyArchitect', [
+            'pluginUrl' => plugin_dir_url(__FILE__),
+            'nonce' => wp_create_nonce('easy_architect_nonce'),
+            'ajaxUrl' => admin_url('admin-ajax.php'),
+        ]);
     }
 
     /**
