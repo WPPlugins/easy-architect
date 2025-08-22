@@ -61,7 +61,7 @@ export default function EasyMetaFieldsList() {
     const [metaInputs, setMetaInputs] = useState(<></>);
 
     /* === COMPONENT CONFIGURATION === */
-    
+
     /**
      * Generate props for EasyMetaController components
      * Maps meta field definitions to controller component props
@@ -89,7 +89,7 @@ export default function EasyMetaFieldsList() {
             help: field.description                 // Help text from field description
         })
     });
-
+    console.log(metaFields);
     /* === RENDER MANAGEMENT === */
     
     /**

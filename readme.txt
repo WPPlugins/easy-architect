@@ -3,7 +3,7 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              custom post type, meta, custom fields, templates, block bindings
 Tested up to:      6.8
-Stable tag:        1.1.1
+Stable tag:        1.1.2
 Requires at least: 6.7
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
@@ -57,6 +57,10 @@ The curvature slider morphs icons from geometric to organic shapes, giving you i
 5. Design dynamic templates that adapt to your content.
 
 == Changelog ==
+
+= 1.1.2 =
+* Fixed: Meta fields now display in correct position order in sidebar
+* Fixed: Image block properly shows connected meta field label in connection status
 
 = 1.1.1 =
 * Enhanced: Developer-friendly meta connection system - blocks can now opt into meta field connections via block.json configuration

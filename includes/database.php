@@ -231,7 +231,7 @@ class EAAR_Database {
     function get_meta(): array|null {
         $result = $this->_wpdb->get_results(
             $this->_wpdb->prepare(
-                "SELECT * FROM %i",
+                "SELECT * FROM %i ORDER BY post_type_slug ASC, position ASC",
                 $this->_meta_table
             ),
             OBJECT

@@ -285,7 +285,7 @@ export default function Edit({
     });
 
     // Fix: Connection message
-    const idConnectionMessage = sprintf(__('Connected to %s', 'easy-architect'), idConnection?.label || '');
+    const idConnectionMessage = sprintf(__('Connected to %s', 'easy-architect'), idConnection?.metaLabel || '');
     const showPlaceholderMessage =
         (!isSelected && idConnection?.isConnected) ||
         (idConnection?.isConnected && !context.postId);
