@@ -62,7 +62,7 @@ export default function EasyConnectionController({
     
     // Extract connection properties with clean destructuring
     const {
-        type,                    // Field type ('text', 'number', etc.)
+        type,                   // Field type ('text', 'number', etc.)
         metaKey,                // Connected meta field key (if any)
         metaLabel,              // Human-readable meta field label
         isConnected,            // Connection status

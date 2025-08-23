@@ -1,5 +1,4 @@
 import { __ } from '@wordpress/i18n';
-import { useState, useEffect } from '@wordpress/element';
 import { useEntityProp } from '@wordpress/core-data';
 import { useSelect } from '@wordpress/data';
 
@@ -55,65 +54,6 @@ export default function EasyMetaFieldsList() {
     // WordPress entity prop for real-time meta synchronization
     const [meta, setMeta] = useEntityProp('postType', postType, 'meta');
 
-    /* === STATE === */
-    
-    // Rendered meta field components (prevents re-renders when data unchanged)
-    const [metaInputs, setMetaInputs] = useState(<></>);
-
-    /* === COMPONENT CONFIGURATION === */
-
-    /**
-     * Generate props for EasyMetaController components
-     * Maps meta field definitions to controller component props
-     * 
-     * @param {Object} field - Meta field definition from store
-     * @returns {Object} Props object for EasyMetaController
-     */
-    const getComponentProps = (field) => ({
-        // Core props
-        metaKeyController: field.meta_key,           // Store lookup key
-        label: field.label || field.meta_key,       // Display label with fallback
-        type: field.type,                           // Field type for control selection
-        
-        // Value management
-        value: meta[field.meta_key],                // Current meta value
-        onChange: (newValue) => {                   // Update handler
-            setMeta({ 
-                ...meta, 
-                [field.meta_key]: newValue 
-            });
-        },
-        
-        // Optional features
-        ...(field.description && { 
-            help: field.description                 // Help text from field description
-        })
-    });
-    console.log(metaFields);
-    /* === RENDER MANAGEMENT === */
-    
-    /**
-     * Update rendered components when meta fields or values change
-     * Uses useEffect to prevent unnecessary re-renders and maintain clean state
-     */
-    useEffect(() => {
-        // Early return if no fields available
-        if (!metaFields?.length) {
-            setMetaInputs(<></>);
-            return;
-        }
-
-        // Generate controller components for all fields
-        const controllerComponents = metaFields.map(field => (
-            <EasyMetaController 
-                key={field.meta_key} 
-                {...getComponentProps(field)} 
-            />
-        ));
-        
-        setMetaInputs(controllerComponents);
-    }, [metaFields, meta]);
-
     /* === RENDER === */
     
     // Early return if no meta fields registered
@@ -129,7 +69,17 @@ export default function EasyMetaFieldsList() {
 
     return (
         <div className="easy-meta-fields-list">
-            {metaInputs}
+            {metaFields.map(field => (
+                <EasyMetaController 
+                    key={field.meta_key}
+                    metaKeyController={field.meta_key}
+                    label={field.label || field.meta_key}
+                    type={field.type}
+                    value={meta[field.meta_key]}
+                    onChange={(newValue) => setMeta({ ...meta, [field.meta_key]: newValue })}
+                    {...(field.description && { help: field.description })}
+                />
+            ))}
         </div>
     );
 }

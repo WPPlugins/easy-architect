@@ -19,12 +19,10 @@ function camelCaseToLabel(camelCase) {
  * EasyConnectionToolbar - Multi-level connection toolbar for meta fields
  * 
  * Features:
- * - Single connection: Direct field selection
- * - Multiple connections: Two-level navigation (connections → fields)
- * - Auto-generated labels from camelCase names
- * - WordPress-native styling with MenuItem components
- * - Purple background for connected fields
- * - Proper toggle behavior with outside click detection
+ * - Only shows connections that have compatible fields available
+ * - Hides entire toolbar if no connections have compatible fields
+ * - Smart filtering: image connections only show if image fields exist
+ * - Single vs multiple connection logic based on available connections
  */
 export default function EasyConnectionToolbar({ connections, context }) {
     const [selectedConnection, setSelectedConnection] = useState(null);
@@ -32,7 +30,6 @@ export default function EasyConnectionToolbar({ connections, context }) {
     const buttonRef = useRef();
     
     const connectionEntries = Object.entries(connections);
-    const connectionCount = connectionEntries.length;
     
     // Call hooks unconditionally for all connections to get field data
     const connectionFieldsData = {};
@@ -44,28 +41,49 @@ export default function EasyConnectionToolbar({ connections, context }) {
             context
         );
     });
-    
-    // Don't render if no connections defined
-    if (connectionCount === 0) {
+
+    // 🌟 Filter connections to only include those with compatible fields available
+    const availableConnections = connectionEntries.filter(([connectionName, _]) => {
+        const fieldData = connectionFieldsData[connectionName];
+        return fieldData?.compatibleFields?.length > 0 || fieldData?.isConnected;
+    });
+
+    const availableConnectionCount = availableConnections.length;
+
+    // Early return if no connections have compatible fields
+    if (availableConnectionCount === 0) {
         return null;
     }
     
-    // Calculate how many connections are currently active
-    const connectedCount = connectionEntries.filter(([connectionName, _]) => {
+    // Calculate how many available connections are currently active
+    const connectedCount = availableConnections.filter(([connectionName, _]) => {
         return connectionFieldsData[connectionName]?.isConnected;
     }).length;
-    
+
+    // Check if any connections have errors
+    const hasConnectionErrors = availableConnections.some(([connectionName, _]) => {
+        return connectionFieldsData[connectionName]?.hasConnectionError;
+    });
+
     // Generate appropriate button label based on connection status
     let buttonLabel;
-    if (connectedCount === 0) {
+    if (hasConnectionErrors) {
+        buttonLabel = __('Connection error', 'easy-architect');
+    } else if (connectedCount === 0) {
         buttonLabel = __('Connect to meta fields', 'easy-architect');
-    } else if (connectedCount === connectionCount) {
+    } else if (connectedCount === availableConnectionCount) {
         buttonLabel = __('All connected', 'easy-architect');
     } else {
-        buttonLabel = `${connectedCount}/${connectionCount} connected`;
+        buttonLabel = `${connectedCount}/${availableConnectionCount} connected`;
     }
 
-    const className = `easy-connection-toolbar ${connectedCount > 0 ? 'easy-connection-toolbar--connected' : ''}`;
+    // Generate CSS classes based on state priority: error > connected > default
+    let className = 'easy-connection-toolbar';
+    if (hasConnectionErrors) {
+        className += ' easy-connection-toolbar--error';
+    } else if (connectedCount > 0) {
+        className += ' easy-connection-toolbar--connected';
+    }
 
     /**
      * Handle toolbar button click - toggles popover and manages navigation state
@@ -77,12 +95,12 @@ export default function EasyConnectionToolbar({ connections, context }) {
         setIsOpen(prev => {
             const newValue = !prev;
             
-            if (connectionCount === 1) {
-                // Single connection: Open directly to field selection
-                const [singleConnectionName] = connectionEntries[0];
+            if (availableConnectionCount === 1) {
+                // Single available connection: Open directly to field selection
+                const [singleConnectionName] = availableConnections[0];
                 setSelectedConnection(newValue ? singleConnectionName : null);
             } else {
-                // Multiple connections: Always start at connection selector
+                // Multiple available connections: Always start at connection selector
                 setSelectedConnection(null);
             }
             
@@ -135,8 +153,8 @@ export default function EasyConnectionToolbar({ connections, context }) {
                             {selectedConnection ? (
                                 /* Field Selection Level - Show available meta fields for selected connection */
                                 <MenuGroup>
-                                    {/* Back button only shown for multiple connections */}
-                                    {connectionCount > 1 && (
+                                    {/* Back button only shown for multiple available connections */}
+                                    {availableConnectionCount > 1 && (
                                         <MenuItem
                                             onClick={() => setSelectedConnection(null)}
                                             icon="arrow-left-alt2"
@@ -173,9 +191,9 @@ export default function EasyConnectionToolbar({ connections, context }) {
                                     ))}
                                 </MenuGroup>
                             ) : (
-                                /* Connection Selection Level - Show available connections (multiple connections only) */
+                                /* Connection Selection Level - Show only available connections */
                                 <MenuGroup>
-                                    {connectionEntries.map(([connectionName, connection]) => {
+                                    {availableConnections.map(([connectionName, connection]) => {
                                         const isConnected = connectionFieldsData[connectionName]?.isConnected;
                                         const connectedField = connectionFieldsData[connectionName]?.compatibleFields.find(
                                             f => f.meta_key === connection.metaKey

@@ -80,7 +80,7 @@ export default function MetaPlugin() {
     }
 
     /**
-     * Helber to convert html entities like &amp; to &
+     * Helper to convert html entities like &amp; to &
      *
      * @param {string} str 
      * @returns {string} 

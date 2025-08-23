@@ -63,11 +63,7 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding-bottom: 1em;
-}
-
-.easy-controller:last-child {
-    padding-bottom: 0;
+    padding-bottom: 8px;
 }
 
 /* Universal connection indicator */
@@ -236,6 +232,7 @@
     position: relative;
 }
 
+/* Connected state - purple */
 .easy-connection-toolbar--connected::before {
     background-color: rgba(139, 92, 246, 0.1) !important;
     border: 1px solid rgba(139, 92, 246, 0.2) !important;
@@ -256,17 +253,39 @@
     fill: #8b5cf6 !important;
 }
 
-.easy-connection-toolbar:not(.easy-connection-toolbar--connected)::before {
+/* 🌟 Error state - red (takes priority over connected) */
+.easy-connection-toolbar--error::before {
+    background-color: rgba(214, 54, 56, 0.1) !important;
+    border: 1px solid rgba(214, 54, 56, 0.2) !important;
+}
+
+.easy-connection-toolbar--error svg {
+    color: #d63638 !important;
+    fill: #d63638 !important;
+}
+
+.easy-connection-toolbar--error:hover::before {
+    background-color: rgba(214, 54, 56, 0.15) !important;
+    border: 1px solid rgba(214, 54, 56, 0.3) !important;
+}
+
+.easy-connection-toolbar--error:hover svg {
+    color: #d63638 !important;
+    fill: #d63638 !important;
+}
+
+/* Default state - no special styling */
+.easy-connection-toolbar:not(.easy-connection-toolbar--connected):not(.easy-connection-toolbar--error)::before {
     background-color: transparent;
     border: 1px solid transparent;
 }
 
-.easy-connection-toolbar:not(.easy-connection-toolbar--connected) svg {
+.easy-connection-toolbar:not(.easy-connection-toolbar--connected):not(.easy-connection-toolbar--error) svg {
     color: currentColor;
     fill: currentColor;
 }
 
-.easy-connection-toolbar:not(.easy-connection-toolbar--connected):hover::before {
+.easy-connection-toolbar:not(.easy-connection-toolbar--connected):not(.easy-connection-toolbar--error):hover::before {
     background-color: #f0f0f0;
 }
 
