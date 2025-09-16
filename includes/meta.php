@@ -52,6 +52,10 @@ class EAAR_Meta {
                 'label'     => esc_html__( 'Image', 'easy-architect' ),
                 'meta_type' => 'integer',
             ],
+            'gallery' => [
+                'label'     => esc_html__( 'Gallery', 'easy-architect' ),
+                'meta_type' => 'array',
+            ],
             'datetime' => [
                 'label'     => esc_html__( 'Date & Time', 'easy-architect' ),
                 'meta_type' => 'string',
@@ -90,14 +94,30 @@ class EAAR_Meta {
         $this->_meta_fields = $this->_eaardb->get_meta();
 
         foreach ($this->_meta_fields as $field) {
-            register_meta('post', $field->meta_key, [
+            $meta_args = [
                 'object_subtype'    => $field->post_type_slug,
                 'type'              => self::get_meta_type_for($field->type),
                 'single'            => true,
-                'show_in_rest'      => true,
                 'label'             => $field->label,
                 'description'       => $field->description,
-            ]);
+            ];
+
+            // Handle array types (like gallery arrays) with proper REST schema
+            if ($field->type === 'gallery') {
+                $meta_args['show_in_rest'] = [
+                    'schema' => [
+                        'type'  => 'array',
+                        'items' => [
+                            'type' => 'integer'
+                        ]
+                    ]
+                ];
+            } else {
+                // For non-array types, simple show_in_rest is fine
+                $meta_args['show_in_rest'] = true;
+            }
+
+            register_meta('post', $field->meta_key, $meta_args);
         }
     }
 

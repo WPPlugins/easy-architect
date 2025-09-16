@@ -15,7 +15,6 @@ export default function EasyImageControl({
     value, 
     onChange,
     disabled = false,
-    constraints = {},
     label,      // If provided, show it above input
     help,       // If provided, show help text below input
     helpError   // If true, style help text as error
@@ -36,8 +35,6 @@ export default function EasyImageControl({
             });
         }
     };
-
-    const { allowedTypes } = constraints;
 
     return (
         <div className="easy-image-control easy-controller">

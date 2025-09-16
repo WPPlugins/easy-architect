@@ -84,23 +84,37 @@ $format_datetime = function($value, $display_format, $custom_format, $show_relat
     
     // Show relative time if requested (not for time-only display)
     if ($show_relative && $display_format !== 'time') {
-        // Use WordPress timezone-aware functions
-        $now = current_time('timestamp');
-        $diff = $now - $timestamp;
-        $days = (int) floor($diff / DAY_IN_SECONDS);
+        // Get today's date at midnight (strip time) - WordPress timezone aware
+        $today = new DateTime('now', wp_timezone());
+        $today->setTime(0, 0, 0); // Reset to midnight
         
-        if ($days === 0) {
+        // Get selected date at midnight (strip time) - WordPress timezone aware  
+        $selected_date = new DateTime('@' . $timestamp);
+        $selected_date->setTimezone(wp_timezone()); // Convert to site timezone
+        $selected_date->setTime(0, 0, 0); // Reset to midnight
+        
+        // Calculate difference in days (calendar days, not 24-hour periods)
+        $diff_in_days = $today->diff($selected_date)->days;
+        
+        // Determine if it's past or future
+        $is_past = $selected_date < $today;
+        if ($is_past) {
+            $diff_in_days = -$diff_in_days;
+        }
+        
+        // Return relative time based on calendar days
+        if ($diff_in_days === 0) {
             return __('Today', 'easy-architect');
-        } elseif ($days === 1) {
-            return __('Yesterday', 'easy-architect');
-        } elseif ($days === -1) {
+        } elseif ($diff_in_days === 1) {
             return __('Tomorrow', 'easy-architect');
-        } elseif ($days > 0) {
-            // translators: %d: Number of days ago.
-            return sprintf(_n('%d day ago', '%d days ago', $days, 'easy-architect'), $days);
-        } elseif ($days < 0) {
+        } elseif ($diff_in_days === -1) {
+            return __('Yesterday', 'easy-architect');
+        } elseif ($diff_in_days > 1) {
             // translators: %d: Number of days in the future.
-            return sprintf(_n('In %d day', 'In %d days', abs($days), 'easy-architect'), abs($days));
+            return sprintf(_n('In %d day', 'In %d days', $diff_in_days, 'easy-architect'), $diff_in_days);
+        } elseif ($diff_in_days < -1) {
+            // translators: %d: Number of days ago.
+            return sprintf(_n('%d day ago', '%d days ago', abs($diff_in_days), 'easy-architect'), abs($diff_in_days));
         }
     }
     

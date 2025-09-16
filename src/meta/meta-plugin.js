@@ -2,6 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { STORE_KEY } from './store/meta-fields-store';
 import { useState } from '@wordpress/element';
 import { useSelect, dispatch } from '@wordpress/data';
+import { decodeEntities } from '@wordpress/html-entities';
 import {
     Flex,
     FlexItem,
@@ -79,18 +80,7 @@ export default function MetaPlugin() {
         setLabel(value);
     }
 
-    /**
-     * Helper to convert html entities like &amp; to &
-     *
-     * @param {string} str 
-     * @returns {string} 
-     */
-    const decodeEntities = (str) => {
-        const txt = document.createElement('textarea');
-        txt.innerHTML = str;
-        return txt.value;
-    }
-
+    // RENDER
     return (
         <PluginDocumentSettingPanel
             title = { __( 'Meta', 'easy-architect' ) }

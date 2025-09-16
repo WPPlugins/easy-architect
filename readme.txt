@@ -3,7 +3,7 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              custom post type, meta, custom fields, templates, block bindings
 Tested up to:      6.8
-Stable tag:        1.1.3
+Stable tag:        1.1.4
 Requires at least: 6.7
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
@@ -20,6 +20,8 @@ Drag-and-drop meta field ordering, visual indicators, and automatic hiding of em
 Whether for a movie database, portfolio, or any custom content, Easy Architect gives you powerful, code-free control over your site’s structure and display.
 
 **Key Features:**
+* NEW: Completely rewritten Easy Image with aspect ratio, lightbox, overlay, overlay captions, meta connection and more.
+* NEW: Easy Gallery Block: Create responsive grid galleries from an Easy Image template, optional with meta connection.
 * Visual creation and management of custom post types and meta fields
 * Dynamic template building with the block editor—no PHP required
 * Universal meta field connections: bind any block to meta fields, with real-time sync and visual indicators
@@ -55,8 +57,16 @@ The curvature slider morphs icons from geometric to organic shapes, giving you i
 3. Connect blocks to meta fields and see real-time sync and visual indicators.
 4. Use Easy Icon blocks for ratings or progress bars with advanced shape control.
 5. Design dynamic templates that adapt to your content.
+6. Create Image Galleries with optional aspect ratio, lightbox and object position.
+7. Fullscreen lighbox with swipe, keyboard and mouse controls.
 
 == Changelog ==
+
+= 1.1.4 =
+* Fixed: Easy Date Time block shows correct relative time now
+* NEW: Easy Gallery Block with meta connection.
+* NEW: Completely rewritten Easy Image with aspect ratio, lightbox, overlay, overlay captions, meta connection and more.
+* NEW: CSS object position in media overlay global per image - overwritable on individual image
 
 = 1.1.3 =
 * Fixed: Meta field input cursor no longer jumps to end position during typing in sidebar plugin

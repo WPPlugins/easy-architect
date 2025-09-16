@@ -14,7 +14,7 @@ import {
 } from '@wordpress/components';
 import { dateI18n, getSettings } from '@wordpress/date';
 
-// Import your existing components
+// Internal Dependencies
 import { EasyConnectionController } from '../meta/components';
 
 export default function Edit({ setAttributes, attributes, connections }) {
@@ -81,16 +81,24 @@ export default function Edit({ setAttributes, attributes, connections }) {
             }
 
             if (showRelative) {
-                const timestamp = Math.floor(dateObj.getTime() / 1000);
-                const now = Math.floor(Date.now() / 1000);
-                const diff = now - timestamp;
-                const days = Math.floor(diff / (60 * 60 * 24));
+                // Get today's date at midnight (strip time)
+                const today = new Date();
+                today.setHours(0, 0, 0, 0); // Reset to midnight
                 
-                if (days === 0) return __('Today', 'easy-architect');
-                if (days === 1) return __('Yesterday', 'easy-architect');
-                if (days === -1) return __('Tomorrow', 'easy-architect');
-                if (days > 0) return sprintf(__('%d days ago', 'easy-architect'), days);
-                if (days < 0) return sprintf(__('In %d days', 'easy-architect'), Math.abs(days));
+                // Get selected date at midnight (strip time)
+                const selectedDate = new Date(dateObj);
+                selectedDate.setHours(0, 0, 0, 0); // Reset to midnight
+                
+                // Calculate difference in days (calendar days, not 24-hour periods)
+                const diffInMs = selectedDate.getTime() - today.getTime();
+                const diffInDays = Math.round(diffInMs / (1000 * 60 * 60 * 24));
+                
+                // Return relative time based on calendar days
+                if (diffInDays === 0) return __('Today', 'easy-architect');
+                if (diffInDays === 1) return __('Tomorrow', 'easy-architect');
+                if (diffInDays === -1) return __('Yesterday', 'easy-architect');
+                if (diffInDays > 1) return sprintf(__('In %d days', 'easy-architect'), diffInDays);
+                if (diffInDays < -1) return sprintf(__('%d days ago', 'easy-architect'), Math.abs(diffInDays));
             }
 
             // Format based on displayFormat

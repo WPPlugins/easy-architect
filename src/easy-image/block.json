@@ -2,133 +2,70 @@
     "$schema": "https://schemas.wp.org/trunk/block.json",
     "apiVersion": 3,
     "name": "easy-architect/easy-image",
-    "version": "1.1.3",
+    "version": "1.1.4",
     "title": "Easy Image",
     "category": "media",
     "description": "Insert an image to make a visual statement. Optionally connect to image meta fields.",
-    "keywords": [ "img", "photo", "picture" ],
+    "keywords": [ "img", "photo", "picture", "gallery" ],
     "textdomain": "easy-architect",
-    "icon": "format-image",
-    "usesContext": [
-        "allowResize",
-        "imageCrop",
-        "fixedHeight",
-        "postId",
-        "postType",
-        "queryId"
+    "icon": "cover-image",
+    "allowedBlocks": [
+        "easy-architect/image-display",
+        "easy-architect/image-caption"
     ],
+    "usesContext": ["imageId"],
     "attributes": {
-        "blob": {
-            "type": "string"
-        },
-        "url": {
-            "type": "string"
-        },
-        "alt": {
-            "type": "string",
-            "default": ""
-        },
-        "caption": {
-            "type": "string"
-        },
-        "showCaption": {
-            "type": "boolean",
-            "default": false
-        },
-        "title": {
-            "type": "string"
-        },
-        "href": {
-            "type": "string"
-        },
-        "rel": {
-            "type": "string"
-        },
-        "linkClass": {
-            "type": "string"
-        },
-        "id": {
+        "imageId": {
             "type": "integer"
-        },
-        "width": {
-            "type": "string"
-        },
-        "height": {
-            "type": "string"
-        },
-        "aspectRatio": {
-            "type": "string"
-        },
-        "scale": {
-            "type": "string"
-        },
-        "sizeSlug": {
-            "type": "string"
-        },
-        "linkDestination": {
-            "type": "string"
-        },
-        "linkTarget": {
-            "type": "string"
-        },
-        "metadata": {
-            "type": "object",
-            "default": {}
         },
         "connections": {
             "type": "object",
             "default": {
-                "id": {
-                    "type": "image",
-                    "sync": "bidirectional"
+                "imageId": { 
+                    "type": "image" 
                 }
             }
         }
     },
     "supports": {
-        "align": [ "left", "center", "right", "wide", "full" ],
+        "align": [ "wide", "full" ],
         "anchor": true,
+        "ariaLabel": true,
+        "html": false,
         "color": {
-            "text": false,
-            "background": false
+            "gradients": true,
+            "__experimentalDefaultControls": {
+                "background": true,
+                "text": true
+            }
         },
-        "filter": {
-            "duotone": true
-        },
-        "spacing": {
-            "margin": true
-        },
+        "shadow": true,
         "__experimentalBorder": {
             "color": true,
             "radius": true,
+            "style": true,
             "width": true,
-            "__experimentalSkipSerialization": true,
             "__experimentalDefaultControls": {
                 "color": true,
                 "radius": true,
+                "style": true,
                 "width": true
             }
         },
-        "shadow": {
-            "__experimentalSkipSerialization": true
+        "typography": {
+            "fontSize": true,
+            "lineHeight": true,
+            "__experimentalFontFamily": true,
+            "__experimentalFontWeight": true,
+            "__experimentalFontStyle": true,
+            "__experimentalTextTransform": true,
+            "__experimentalTextDecoration": true,
+            "__experimentalLetterSpacing": true,
+            "__experimentalDefaultControls": {
+                "fontSize": true
+            }
         }
     },
-    "selectors": {
-        "border": ".wp-block-easy-architect-easy-image img, .wp-block-easy-architect-easy-image .wp-block-easy-architect-easy-image__crop-area, .wp-block-easy-architect-easy-image .components-placeholder",
-        "shadow": ".wp-block-easy-architect-easy-image img, .wp-block-easy-architect-easy-image .wp-block-easy-architect-easy-image__crop-area, .wp-block-easy-architect-easy-image .components-placeholder",
-        "filter": {
-            "duotone": ".wp-block-easy-architect-easy-image img, .wp-block-easy-architect-easy-image .components-placeholder"
-        }
-    },
-    "styles": [
-        {
-            "name": "default",
-            "label": "Default",
-            "isDefault": true
-        },
-        { "name": "rounded", "label": "Rounded" }
-    ],
     "editorScript": "file:./index.js",
-    "style": "file:./style-index.css",
     "render": "file:./render.php"
 }

@@ -6,13 +6,13 @@ import { useState, useRef } from '@wordpress/element';
 import { useMetaConnectionFields } from '../hooks';
 
 /**
- * Convert camelCase to Label Case for display
- * Examples: partialFill → Partial Fill, iconSize → Icon Size
+ * Convert camelCase to LABEL CASE for display (matching sidebar style)
+ * Examples: partialFill → PARTIAL FILL, iconSize → ICON SIZE
  */
 function camelCaseToLabel(camelCase) {
     return camelCase
         .replace(/([a-z])([A-Z])/g, '$1 $2') // Insert space before uppercase letters
-        .replace(/^./, str => str.toUpperCase()); // Capitalize first letter
+        .toUpperCase(); // Convert to uppercase to match sidebar labels
 }
 
 /**
@@ -28,9 +28,8 @@ export default function EasyConnectionToolbar({ connections, context }) {
     const [selectedConnection, setSelectedConnection] = useState(null);
     const [isOpen, setIsOpen] = useState(false);
     const buttonRef = useRef();
-    
+
     const connectionEntries = Object.entries(connections);
-    
     // Call hooks unconditionally for all connections to get field data
     const connectionFieldsData = {};
     connectionEntries.forEach(([connectionName, connection]) => {
@@ -41,13 +40,13 @@ export default function EasyConnectionToolbar({ connections, context }) {
             context
         );
     });
-
-    // 🌟 Filter connections to only include those with compatible fields available
+    
+    // Filter connections to only include those with compatible fields available
     const availableConnections = connectionEntries.filter(([connectionName, _]) => {
         const fieldData = connectionFieldsData[connectionName];
         return fieldData?.compatibleFields?.length > 0 || fieldData?.isConnected;
     });
-
+    
     const availableConnectionCount = availableConnections.length;
 
     // Early return if no connections have compatible fields
@@ -74,7 +73,9 @@ export default function EasyConnectionToolbar({ connections, context }) {
     } else if (connectedCount === availableConnectionCount) {
         buttonLabel = __('All connected', 'easy-architect');
     } else {
-        buttonLabel = `${connectedCount}/${availableConnectionCount} connected`;
+        const ratio = `${connectedCount}/${availableConnectionCount}`;
+        const connectedWord = __('connected', 'easy-architect');
+        buttonLabel = `${ratio} ${connectedWord}`;
     }
 
     // Generate CSS classes based on state priority: error > connected > default

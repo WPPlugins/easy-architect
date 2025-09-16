@@ -1,0 +1,100 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "easy-architect/image-caption",
+  "version": "1.1.4",
+  "title": "Caption",
+  "category": "media",
+  "description": "Add a caption to your Easy Image.",
+  "keywords": [
+    "caption",
+    "image",
+    "picture"
+  ],
+  "textdomain": "easy-architect",
+  "icon": "text",
+  "parent": [
+    "easy-architect/easy-image",
+    "easy-architect/overlay-container"
+  ],
+  "usesContext": [
+    "imageId"
+  ],
+  "attributes": {
+    "content": {
+      "type": "string",
+      "default": ""
+    },
+    "source": {
+      "type": "string",
+      "default": "caption"
+    },
+    "metaKey": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "styles": [
+    {
+      "name": "default",
+      "label": "Standard",
+      "isDefault": true
+    },
+    {
+      "name": "overlay",
+      "label": "Overlay"
+    }
+  ],
+  "example": {
+    "attributes": {
+      "content": "Beautiful mountain landscape",
+      "source": "custom"
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "color": {
+      "gradients": true,
+      "link": true,
+      "__experimentalDefaultControls": {
+        "background": true,
+        "text": true
+      }
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "__experimentalDefaultControls": {
+        "margin": false,
+        "padding": false
+      }
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontFamily": true,
+      "__experimentalTextDecoration": true,
+      "__experimentalFontStyle": true,
+      "__experimentalFontWeight": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalTextTransform": true,
+      "__experimentalWritingMode": true,
+      "__experimentalDefaultControls": {
+        "fontSize": true,
+        "fontAppearance": true
+      }
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

@@ -78,8 +78,8 @@ function useAttributeToMetaSync(connection, attributeValue, enabled = true) {
  */
 const withMetaSupport = createHigherOrderComponent((BlockEdit) => (props) => {
     // Extract connection configuration from block.json
-    const connectionsConfig = props.attributes?.connections?.default || props.attributes?.connections;
-    
+    const connectionsConfig = props.attributes?.connections;
+
     // Skip enhancement if no connections declared
     if (!connectionsConfig || typeof connectionsConfig !== 'object') {
         return <BlockEdit {...props} />;

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Easy Architect
  * Description:       Visually build custom post types, meta fields, and dynamic templates—no code. Advanced block editor integration and dynamic icons.
- * Version:           1.1.3
+ * Version:           1.1.4
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            Jürgen Müller
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-define('EAAR_VERSION', '1.1.3');
+define('EAAR_VERSION', '1.1.4');
 define('EAAR_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('EAAR_PLUGIN_DIR', plugin_dir_path(__FILE__));
 
@@ -42,7 +42,6 @@ class Easy_Architect {
     function __construct() {
         add_action( 'init', [$this, 'init'] );
         add_action( 'wp_enqueue_scripts', [$this, 'enqueue_scripts'] );
-        add_action( 'enqueue_block_editor_assets', [$this, 'enqueue_block_editor_assets'] );
         add_filter( 'plugin_action_links_' . plugin_basename(__FILE__), [$this, 'plugin_action_links'] );
         register_activation_hook( __FILE__, [$this, 'activation'] );
 
@@ -73,6 +72,12 @@ class Easy_Architect {
 
         // Frontend and Editor REST for Easy Icon Rating
         require_once EAAR_PLUGIN_DIR. 'includes/easy-icon.php';
+
+        // Frontend because REST API for media image object-position
+        require_once EAAR_PLUGIN_DIR . 'includes/media-modal-object-position.php';
+
+        // Frontend for lightbox
+        require_once EAAR_PLUGIN_DIR . 'includes/easy-lightbox.php';
         
         // Admin functionality
         if (is_admin()) {
@@ -108,6 +113,9 @@ class Easy_Architect {
 
         global $easy_icon;
         $easy_icon = new EAAR_Easy_Icon();
+        
+        new EAAR_Media_Modal_Object_Position();
+        new EAAR_Easy_Lightbox();
         
         // Admin classes (only in admin)
         if (is_admin()) {
@@ -177,20 +185,6 @@ class Easy_Architect {
     }
 
     /**
-     * Localize script for easy image.
-     *
-     * @since 1.1.1
-     * @return void
-     */
-    function enqueue_block_editor_assets() {
-        wp_localize_script('easy-architect-easy-image-editor-script', 'easyArchitect', [
-            'pluginUrl' => plugin_dir_url(__FILE__),
-            'nonce' => wp_create_nonce('easy_architect_nonce'),
-            'ajaxUrl' => admin_url('admin-ajax.php'),
-        ]);
-    }
-
-    /**
      * Plugin activation hook: Create database tables and register uninstall hook.
      *
      * Called when the plugin is activated. Creates necessary database tables
@@ -244,3 +238,5 @@ class Easy_Architect {
 }
 
 new Easy_Architect();
+
+

@@ -1,4 +1,5 @@
 /* WordPress dependencies */
+import { __ } from '@wordpress/i18n';
 import { useSelect } from '@wordpress/data';
 import { Flex } from '@wordpress/components';
 
@@ -7,6 +8,7 @@ import EasyNumberControl from './easy-number-control';
 import EasyTextControl from './easy-text-control';
 import EasyDateTimeControl from './easy-date-time-control';
 import EasyImageControl from './easy-image-control';
+import EasyGalleryControl from './easy-gallery-control';
 import EasyUnitControl from './easy-unit-control';
 
 /* Meta field utilities */
@@ -92,6 +94,8 @@ export default function EasyMetaController({
                 return EasyDateTimeControl;
             case 'image': 
                 return EasyImageControl;
+            case 'gallery':
+                return EasyGalleryControl;
             case 'unit': 
                 return EasyUnitControl;
             default: 
@@ -147,7 +151,7 @@ export default function EasyMetaController({
                     {/* Connection indicator badge */}
                     {connections?.length > 0 && (
                         <span className={badgeClasses}>
-                            {connections.length} connected
+                            {`${connections.length} ${__('connected', 'easy-architect')}`}
                         </span>
                     )}
                 </Flex>

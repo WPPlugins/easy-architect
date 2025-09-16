@@ -8,6 +8,7 @@ import EasyNumberControl from './easy-number-control';
 import EasyTextControl from './easy-text-control';
 import EasyDateTimeControl from './easy-date-time-control';
 import EasyImageControl from './easy-image-control';
+import EasyGalleryControl from './easy-gallery-control';
 import EasyUnitControl from './easy-unit-control';
 
 /* Meta field utilities */
@@ -60,7 +61,7 @@ export default function EasyConnectionController({
 
     /* === CONNECTION DATA === */
     
-    // Extract connection properties with clean destructuring
+    // Extract connection properties
     const {
         type,                   // Field type ('text', 'number', etc.)
         metaKey,                // Connected meta field key (if any)
@@ -93,6 +94,8 @@ export default function EasyConnectionController({
                 return EasyDateTimeControl;
             case 'image': 
                 return EasyImageControl;
+            case 'gallery':
+                return EasyGalleryControl;
             case 'unit': 
                 return EasyUnitControl;
             default: 

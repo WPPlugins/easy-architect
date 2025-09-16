@@ -5,7 +5,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-date-time',
-		'version' => '1.1.3',
+		'version' => '1.1.4',
 		'title' => 'Easy Date & Time',
 		'category' => 'text',
 		'icon' => 'calendar-alt',
@@ -63,9 +63,7 @@ return array(
 			)
 		),
 		'supports' => array(
-			'splitting' => true,
 			'anchor' => true,
-			'className' => false,
 			'__experimentalBorder' => array(
 				'color' => true,
 				'radius' => true,
@@ -121,11 +119,115 @@ return array(
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
 	),
+	'easy-gallery' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'easy-architect/easy-gallery',
+		'version' => '1.1.4',
+		'title' => 'Easy Gallery',
+		'category' => 'media',
+		'description' => 'Insert a Gallery to make a visual statement. Optionally connect to gallery meta fields.',
+		'keywords' => array(
+			'img',
+			'photo',
+			'picture',
+			'gallery'
+		),
+		'textdomain' => 'easy-architect',
+		'icon' => 'format-gallery',
+		'allowedBlocks' => array(
+			'easy-architect/easy-image'
+		),
+		'attributes' => array(
+			'imageIds' => array(
+				'type' => 'array',
+				'items' => array(
+					'type' => 'integer'
+				),
+				'default' => array(
+					
+				)
+			),
+			'connections' => array(
+				'type' => 'object',
+				'default' => array(
+					'imageIds' => array(
+						'type' => 'gallery'
+					)
+				)
+			)
+		),
+		'supports' => array(
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'anchor' => true,
+			'ariaLabel' => true,
+			'html' => false,
+			'color' => array(
+				'gradients' => true,
+				'heading' => true,
+				'button' => true,
+				'link' => true,
+				'__experimentalDefaultControls' => array(
+					'background' => true,
+					'text' => true
+				)
+			),
+			'shadow' => true,
+			'spacing' => array(
+				'margin' => array(
+					'top',
+					'bottom'
+				),
+				'padding' => true,
+				'blockGap' => true,
+				'__experimentalDefaultControls' => array(
+					'padding' => true,
+					'blockGap' => true
+				)
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true,
+				'__experimentalDefaultControls' => array(
+					'color' => true,
+					'radius' => true,
+					'style' => true,
+					'width' => true
+				)
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalTextDecoration' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true
+				)
+			),
+			'layout' => array(
+				'allowSwitching' => false,
+				'default' => array(
+					'type' => 'grid'
+				)
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'render' => 'file:./render.php'
+	),
 	'easy-icon' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-icon',
-		'version' => '1.1.3',
+		'version' => '1.1.4',
 		'title' => 'Easy Icon',
 		'category' => 'design',
 		'description' => 'Icons that adapt to your content\'s meaning.',
@@ -262,156 +364,88 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-image',
-		'version' => '1.1.3',
+		'version' => '1.1.4',
 		'title' => 'Easy Image',
 		'category' => 'media',
 		'description' => 'Insert an image to make a visual statement. Optionally connect to image meta fields.',
 		'keywords' => array(
 			'img',
 			'photo',
-			'picture'
+			'picture',
+			'gallery'
 		),
 		'textdomain' => 'easy-architect',
-		'icon' => 'format-image',
+		'icon' => 'cover-image',
+		'allowedBlocks' => array(
+			'easy-architect/image-display',
+			'easy-architect/image-caption'
+		),
 		'usesContext' => array(
-			'allowResize',
-			'imageCrop',
-			'fixedHeight',
-			'postId',
-			'postType',
-			'queryId'
+			'imageId'
 		),
 		'attributes' => array(
-			'blob' => array(
-				'type' => 'string'
-			),
-			'url' => array(
-				'type' => 'string'
-			),
-			'alt' => array(
-				'type' => 'string',
-				'default' => ''
-			),
-			'caption' => array(
-				'type' => 'string'
-			),
-			'showCaption' => array(
-				'type' => 'boolean',
-				'default' => false
-			),
-			'title' => array(
-				'type' => 'string'
-			),
-			'href' => array(
-				'type' => 'string'
-			),
-			'rel' => array(
-				'type' => 'string'
-			),
-			'linkClass' => array(
-				'type' => 'string'
-			),
-			'id' => array(
+			'imageId' => array(
 				'type' => 'integer'
-			),
-			'width' => array(
-				'type' => 'string'
-			),
-			'height' => array(
-				'type' => 'string'
-			),
-			'aspectRatio' => array(
-				'type' => 'string'
-			),
-			'scale' => array(
-				'type' => 'string'
-			),
-			'sizeSlug' => array(
-				'type' => 'string'
-			),
-			'linkDestination' => array(
-				'type' => 'string'
-			),
-			'linkTarget' => array(
-				'type' => 'string'
-			),
-			'metadata' => array(
-				'type' => 'object',
-				'default' => array(
-					
-				)
 			),
 			'connections' => array(
 				'type' => 'object',
 				'default' => array(
-					'id' => array(
-						'type' => 'image',
-						'sync' => 'bidirectional'
+					'imageId' => array(
+						'type' => 'image'
 					)
 				)
 			)
 		),
 		'supports' => array(
 			'align' => array(
-				'left',
-				'center',
-				'right',
 				'wide',
 				'full'
 			),
 			'anchor' => true,
+			'ariaLabel' => true,
+			'html' => false,
 			'color' => array(
-				'text' => false,
-				'background' => false
+				'gradients' => true,
+				'__experimentalDefaultControls' => array(
+					'background' => true,
+					'text' => true
+				)
 			),
-			'filter' => array(
-				'duotone' => true
-			),
-			'spacing' => array(
-				'margin' => true
-			),
+			'shadow' => true,
 			'__experimentalBorder' => array(
 				'color' => true,
 				'radius' => true,
+				'style' => true,
 				'width' => true,
-				'__experimentalSkipSerialization' => true,
 				'__experimentalDefaultControls' => array(
 					'color' => true,
 					'radius' => true,
+					'style' => true,
 					'width' => true
 				)
 			),
-			'shadow' => array(
-				'__experimentalSkipSerialization' => true
-			)
-		),
-		'selectors' => array(
-			'border' => '.wp-block-easy-architect-easy-image img, .wp-block-easy-architect-easy-image .wp-block-easy-architect-easy-image__crop-area, .wp-block-easy-architect-easy-image .components-placeholder',
-			'shadow' => '.wp-block-easy-architect-easy-image img, .wp-block-easy-architect-easy-image .wp-block-easy-architect-easy-image__crop-area, .wp-block-easy-architect-easy-image .components-placeholder',
-			'filter' => array(
-				'duotone' => '.wp-block-easy-architect-easy-image img, .wp-block-easy-architect-easy-image .components-placeholder'
-			)
-		),
-		'styles' => array(
-			array(
-				'name' => 'default',
-				'label' => 'Default',
-				'isDefault' => true
-			),
-			array(
-				'name' => 'rounded',
-				'label' => 'Rounded'
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalTextDecoration' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true
+				)
 			)
 		),
 		'editorScript' => 'file:./index.js',
-		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
 	),
 	'easy-number' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-number',
-		'version' => '1.1.3',
+		'version' => '1.1.4',
 		'title' => 'Easy Number',
 		'category' => 'text',
 		'icon' => 'calculator',
@@ -531,15 +565,300 @@ return array(
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
 	),
+	'image-caption' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'easy-architect/image-caption',
+		'version' => '1.1.4',
+		'title' => 'Caption',
+		'category' => 'media',
+		'description' => 'Add a caption to your Easy Image.',
+		'keywords' => array(
+			'caption',
+			'image',
+			'picture'
+		),
+		'textdomain' => 'easy-architect',
+		'icon' => 'text',
+		'parent' => array(
+			'easy-architect/easy-image',
+			'easy-architect/overlay-container'
+		),
+		'usesContext' => array(
+			'imageId'
+		),
+		'attributes' => array(
+			'content' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'source' => array(
+				'type' => 'string',
+				'default' => 'caption'
+			),
+			'metaKey' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'styles' => array(
+			array(
+				'name' => 'default',
+				'label' => 'Standard',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'overlay',
+				'label' => 'Overlay'
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'content' => 'Beautiful mountain landscape',
+				'source' => 'custom'
+			)
+		),
+		'supports' => array(
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			),
+			'color' => array(
+				'gradients' => true,
+				'link' => true,
+				'__experimentalDefaultControls' => array(
+					'background' => true,
+					'text' => true
+				)
+			),
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'__experimentalDefaultControls' => array(
+					'margin' => false,
+					'padding' => false
+				)
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalTextDecoration' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalWritingMode' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true,
+					'fontAppearance' => true
+				)
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
+	),
+	'image-display' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'easy-architect/image-display',
+		'version' => '1.1.4',
+		'title' => 'Image',
+		'category' => 'media',
+		'description' => 'Add an image to your Easy Image.',
+		'keywords' => array(
+			'img',
+			'photo',
+			'picture'
+		),
+		'textdomain' => 'easy-architect',
+		'icon' => 'format-image',
+		'parent' => array(
+			'easy-architect/easy-image'
+		),
+		'allowedBlocks' => array(
+			'easy-architect/overlay-container'
+		),
+		'usesContext' => array(
+			'imageId'
+		),
+		'attributes' => array(
+			'aspectRatio' => array(
+				'type' => 'object'
+			),
+			'objectPosition' => array(
+				'type' => 'object'
+			),
+			'linkData' => array(
+				'type' => 'object'
+			),
+			'lightboxOptions' => array(
+				'type' => 'object'
+			)
+		),
+		'supports' => array(
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'anchor' => true,
+			'ariaLabel' => true,
+			'filter' => array(
+				'duotone' => true
+			),
+			'html' => false,
+			'shadow' => true,
+			'spacing' => array(
+				'margin' => array(
+					'top',
+					'bottom'
+				),
+				'padding' => true,
+				'__experimentalDefaultControls' => array(
+					'padding' => true
+				)
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true,
+				'__experimentalDefaultControls' => array(
+					'color' => true,
+					'radius' => true,
+					'style' => true,
+					'width' => true
+				)
+			),
+			'selectors' => array(
+				'filter' => array(
+					'duotone' => '.wp-block-easy-architect-image-display img'
+				)
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'render' => 'file:./render.php'
+	),
 	'meta' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/meta',
-		'version' => '1.1.3',
+		'version' => '1.1.4',
 		'title' => 'Easy Architect Meta',
 		'category' => 'plugin',
 		'description' => 'Custom meta field management for supported post types.',
 		'textdomain' => 'easy-architect',
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css'
+	),
+	'overlay-container' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'easy-architect/overlay-container',
+		'version' => '1.1.4',
+		'title' => 'Overlay Container',
+		'category' => 'design',
+		'description' => 'Add an overlay to your Image.',
+		'keywords' => array(
+			'overlay',
+			'image',
+			'picture'
+		),
+		'textdomain' => 'easy-architect',
+		'parent' => array(
+			'easy-architect/image-display'
+		),
+		'allowedBlocks' => array(
+			'easy-architect/image-caption'
+		),
+		'example' => array(
+			'innerBlocks' => array(
+				array(
+					'name' => 'easy-architect/image-caption',
+					'attributes' => array(
+						'content' => 'Beautiful landscape',
+						'source' => 'custom'
+					)
+				)
+			),
+			'viewportWidth' => 400,
+			'viewportHeight' => 400
+		),
+		'styles' => array(
+			array(
+				'name' => 'standard',
+				'label' => 'Standard',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'classic',
+				'label' => 'Classic'
+			),
+			array(
+				'name' => 'linear',
+				'label' => 'Linear'
+			),
+			array(
+				'name' => 'vignette',
+				'label' => 'Vignette'
+			)
+		),
+		'supports' => array(
+			'color' => array(
+				'background' => true,
+				'gradients' => true
+			),
+			'html' => false,
+			'layout' => array(
+				'allowSizingOnChildren' => true,
+				'allowJustification' => true,
+				'allowVerticalAlignment' => true,
+				'allowOrientation' => true,
+				'default' => array(
+					'type' => 'flex',
+					'justifyContent' => 'left',
+					'verticalAlignment' => 'bottom'
+				)
+			),
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'blockGap' => array(
+					'__experimentalDefault' => '1.25em'
+				),
+				'__experimentalDefaultControls' => array(
+					'blockGap' => true,
+					'padding' => false,
+					'margin' => false
+				)
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalTextDecoration' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalWritingMode' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true,
+					'fontAppearance' => true
+				)
+			)
+		),
+		'attributes' => array(
+			
+		),
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css'
