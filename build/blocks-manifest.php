@@ -1,11 +1,94 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'easy-accordion' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'easy-architect/easy-accordion',
+		'version' => '1.1.5',
+		'title' => 'Easy Accordion',
+		'category' => 'design',
+		'icon' => 'archive',
+		'description' => 'Accordion Block',
+		'keywords' => array(
+			'accordion',
+			'faq'
+		),
+		'textdomain' => 'easy-architect',
+		'allowedBlocks' => array(
+			'core/group'
+		),
+		'attributes' => array(
+			'animationSpeed' => array(
+				'type' => 'integer',
+				'default' => 400
+			),
+			'transitionTiming' => array(
+				'type' => 'string',
+				'default' => 'ease'
+			),
+			'activeIndex' => array(
+				'type' => 'integer',
+				'default' => null
+			)
+		),
+		'supports' => array(
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'anchor' => true,
+			'html' => false,
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			),
+			'color' => array(
+				'gradients' => true,
+				'link' => true,
+				'__experimentalDefaultControls' => array(
+					'background' => true,
+					'text' => true
+				)
+			),
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'__experimentalDefaultControls' => array(
+					'margin' => false,
+					'padding' => false
+				)
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalTextDecoration' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalWritingMode' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true,
+					'fontAppearance' => true
+				)
+			),
+			'interactivity' => false,
+			'lock' => false
+		),
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css',
+		'viewScript' => 'file:./view.js'
+	),
 	'easy-date-time' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-date-time',
-		'version' => '1.1.4',
+		'version' => '1.1.5',
 		'title' => 'Easy Date & Time',
 		'category' => 'text',
 		'icon' => 'calendar-alt',
@@ -123,7 +206,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-gallery',
-		'version' => '1.1.4',
+		'version' => '1.1.5',
 		'title' => 'Easy Gallery',
 		'category' => 'media',
 		'description' => 'Insert a Gallery to make a visual statement. Optionally connect to gallery meta fields.',
@@ -223,11 +306,80 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'render' => 'file:./render.php'
 	),
+	'easy-glyph' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'easy-architect/easy-glyph',
+		'version' => '1.1.5',
+		'title' => 'Easy Glyph',
+		'category' => 'design',
+		'icon' => 'translation',
+		'description' => 'Pick a Glyph',
+		'keywords' => array(
+			'fonts',
+			'glyph',
+			'icon'
+		),
+		'textdomain' => 'easy-architect',
+		'attributes' => array(
+			'glyph' => array(
+				'type' => 'string',
+				'default' => 'A'
+			)
+		),
+		'supports' => array(
+			'anchor' => true,
+			'html' => false,
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			),
+			'color' => array(
+				'gradients' => true,
+				'link' => true,
+				'__experimentalDefaultControls' => array(
+					'background' => true,
+					'text' => true
+				)
+			),
+			'shadow' => true,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'__experimentalDefaultControls' => array(
+					'margin' => false,
+					'padding' => false
+				)
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalTextDecoration' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalWritingMode' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true,
+					'fontAppearance' => true,
+					'fontFamily' => true
+				)
+			),
+			'interactivity' => false,
+			'lock' => false
+		),
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css'
+	),
 	'easy-icon' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-icon',
-		'version' => '1.1.4',
+		'version' => '1.1.5',
 		'title' => 'Easy Icon',
 		'category' => 'design',
 		'description' => 'Icons that adapt to your content\'s meaning.',
@@ -364,7 +516,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-image',
-		'version' => '1.1.4',
+		'version' => '1.1.5',
 		'title' => 'Easy Image',
 		'category' => 'media',
 		'description' => 'Insert an image to make a visual statement. Optionally connect to image meta fields.',
@@ -445,7 +597,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-number',
-		'version' => '1.1.4',
+		'version' => '1.1.5',
 		'title' => 'Easy Number',
 		'category' => 'text',
 		'icon' => 'calculator',
@@ -569,7 +721,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/image-caption',
-		'version' => '1.1.4',
+		'version' => '1.1.5',
 		'title' => 'Caption',
 		'category' => 'media',
 		'description' => 'Add a caption to your Easy Image.',
@@ -669,7 +821,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/image-display',
-		'version' => '1.1.4',
+		'version' => '1.1.5',
 		'title' => 'Image',
 		'category' => 'media',
 		'description' => 'Add an image to your Easy Image.',
@@ -750,7 +902,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/meta',
-		'version' => '1.1.4',
+		'version' => '1.1.5',
 		'title' => 'Easy Architect Meta',
 		'category' => 'plugin',
 		'description' => 'Custom meta field management for supported post types.',
@@ -763,7 +915,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/overlay-container',
-		'version' => '1.1.4',
+		'version' => '1.1.5',
 		'title' => 'Overlay Container',
 		'category' => 'design',
 		'description' => 'Add an overlay to your Image.',

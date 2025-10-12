@@ -3,7 +3,7 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              custom post type, meta, custom fields, templates, block bindings
 Tested up to:      6.8
-Stable tag:        1.1.4
+Stable tag:        1.1.5
 Requires at least: 6.7
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
@@ -20,8 +20,6 @@ Drag-and-drop meta field ordering, visual indicators, and automatic hiding of em
 Whether for a movie database, portfolio, or any custom content, Easy Architect gives you powerful, code-free control over your site’s structure and display.
 
 **Key Features:**
-* NEW: Completely rewritten Easy Image with aspect ratio, lightbox, overlay, overlay captions, meta connection and more.
-* NEW: Easy Gallery Block: Create responsive grid galleries from an Easy Image template, optional with meta connection.
 * Visual creation and management of custom post types and meta fields
 * Dynamic template building with the block editor—no PHP required
 * Universal meta field connections: bind any block to meta fields, with real-time sync and visual indicators
@@ -31,6 +29,10 @@ Whether for a movie database, portfolio, or any custom content, Easy Architect g
 * Enhanced Group block: hide groups if meta fields are empty for dynamic layouts
 * Full compatibility with WordPress core blocks and block bindings
 * Clean, minimal, and fast—feels like a native part of WordPress
+* NEW: Easy Glyph Block: Pick glyphs from any installed font. Very nice for symbol fonts like 'dashicons', or googles 'material symbols' font.
+* NEW: Easy Accordion Block: Add an Accordion to your site, with adjustable animation speed and timing functions.
+* NEW: Completely rewritten Easy Image with aspect ratio, lightbox, overlay, overlay captions, meta connection and more.
+* NEW: Easy Gallery Block: Create responsive grid galleries from an Easy Image template, optional with meta connection.
 
 == Workflow Example ==
 
@@ -59,8 +61,13 @@ The curvature slider morphs icons from geometric to organic shapes, giving you i
 5. Design dynamic templates that adapt to your content.
 6. Create Image Galleries with optional aspect ratio, lightbox and object position.
 7. Fullscreen lighbox with swipe, keyboard and mouse controls.
+8. Easy Accordion Block with Easy Glyph Picker.
 
 == Changelog ==
+
+= 1.1.5 =
+* NEW: Easy Glyph Block.
+* NEW: Easy Accordion Block.
 
 = 1.1.4 =
 * Fixed: Easy Date Time block shows correct relative time now

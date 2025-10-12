@@ -40,7 +40,7 @@ export default function Edit({ clientId, setAttributes, connections, context }) 
     const innerBlocksProps = useInnerBlocksProps({
         template: [['easy-architect/image-display'], ['easy-architect/image-caption']],
         renderAppender: false,
-    })
+    });
 
     return (
         <>

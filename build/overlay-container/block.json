@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "easy-architect/overlay-container",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "title": "Overlay Container",
   "category": "design",
   "description": "Add an overlay to your Image.",

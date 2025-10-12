@@ -1,0 +1,18 @@
+.wp-block-easy-architect-easy-accordion {
+
+    > .wp-block-group,
+    > * > .wp-block-group {
+        overflow: hidden;
+    }
+
+    & .header {
+        cursor: pointer;
+        z-index: 2;
+    }
+
+    & .panel {
+        display: block;
+        z-index: 1;
+    }
+
+}
