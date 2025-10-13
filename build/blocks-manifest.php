@@ -310,15 +310,17 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-glyph',
-		'version' => '1.1.5',
+		'version' => '1.1.6',
 		'title' => 'Easy Glyph',
 		'category' => 'design',
 		'icon' => 'translation',
-		'description' => 'Pick a Glyph',
+		'description' => 'Pick a Glyph.',
 		'keywords' => array(
 			'fonts',
 			'glyph',
-			'icon'
+			'icon',
+			'character',
+			'symbol'
 		),
 		'textdomain' => 'easy-architect',
 		'attributes' => array(
