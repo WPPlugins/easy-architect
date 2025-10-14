@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Easy Architect
  * Description:       Visually build custom post types, meta fields, and dynamic templates—no code. Advanced block editor integration and dynamic icons.
- * Version:           1.1.6
+ * Version:           1.1.7
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            Jürgen Müller
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-define('EAAR_VERSION', '1.1.6');
+define('EAAR_VERSION', '1.1.7');
 define('EAAR_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('EAAR_PLUGIN_DIR', plugin_dir_path(__FILE__));
 
@@ -186,11 +186,20 @@ class Easy_Architect {
     }
 
     function admin_enqueue_scripts() {
+        $global_styles_css = wp_get_global_stylesheet(['styles']);
+        $default_font_slug = null;
+        
+        // Look for body font-family declaration
+        if (preg_match('/body\s*{[^}]*font-family:\s*var\(--wp--preset--font-family--([^)]+)\)/i', $global_styles_css, $matches)) {
+            $default_font_slug = $matches[1];
+        }
+
         wp_localize_script(
             'easy-architect-easy-glyph-editor-script',
             'EAAR_GLYPH_LOCALIZE',
             [
                 'templateDirectoryUri' => get_template_directory_uri(),
+                'defaultFontSlug' => $default_font_slug, // This should be 'manrope'
             ]
         );
     }

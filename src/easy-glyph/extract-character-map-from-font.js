@@ -4,8 +4,7 @@
  *
  */
 
-import { decompressWoff2 } from './woff2-decompressor.js';
-
+import { decompressWoff2 } from "./woff2-decompress";
 
 // ---------- Helpers ----------
 function readTag(buf, offset) {

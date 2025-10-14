@@ -8,13 +8,12 @@ import {
     BlockContextProvider,
     __experimentalUseBlockPreview as useBlockPreview,
     store as blockEditorStore,
-    InnerBlocks
 } from '@wordpress/block-editor';
 import {
     PanelBody,
 } from '@wordpress/components';
 import { Button, Placeholder } from '@wordpress/components';
-import { background, image as icon } from '@wordpress/icons';
+import { image as icon } from '@wordpress/icons';
 import { createBlock } from '@wordpress/blocks';
 import { useSelect, useDispatch } from '@wordpress/data';
 import clsx from 'clsx';

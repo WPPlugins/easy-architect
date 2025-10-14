@@ -3,7 +3,7 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              custom post type, meta, custom fields, templates, block bindings
 Tested up to:      6.8
-Stable tag:        1.1.6
+Stable tag:        1.1.7
 Requires at least: 6.7
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
@@ -64,6 +64,10 @@ The curvature slider morphs icons from geometric to organic shapes, giving you i
 8. Easy Accordion Block with Easy Glyph Picker.
 
 == Changelog ==
+
+= 1.1.7 =
+* Enhanced: Easy Glyph Block won't rely on server MIME type application/wasm anymore.
+* Optimized: Easy Accordion Block has now optimized default colors that work on any theme.
 
 = 1.1.6 =
 * Quickfix: Easy Glyph Block. Fallback if no theme fonts are installed. Could throw an error.

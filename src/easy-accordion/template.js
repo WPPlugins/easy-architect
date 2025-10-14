@@ -1,5 +1,11 @@
 import { __ } from '@wordpress/i18n';
 
+const ACCORDION_COLORS = {
+    headerBg: '#e1a138',
+    borderColor: '#333333', 
+    iconBg: '#ffffffd0',
+};
+
 export const TEMPLATE = [
     [
         'core/group',
@@ -18,7 +24,7 @@ export const TEMPLATE = [
                     metadata: { name: 'Header' },
                     className: 'header',
                     style: {
-                        color: { background: 'var:preset|color|accent-1' },
+                        color: { background: ACCORDION_COLORS.headerBg },
                         spacing: {
                             padding: {
                                 top: 'var:preset|spacing|20',
@@ -55,7 +61,7 @@ export const TEMPLATE = [
                                     glyph: '#',
                                     className: 'icon',
                                     style: {
-                                        color: { background: '#ffffffd0' },
+                                        color: { background: ACCORDION_COLORS.iconBg },
                                         spacing: {
                                             padding: {
                                                 top: 'var:preset|spacing|20',
@@ -117,9 +123,9 @@ export const TEMPLATE = [
                     style: {
                         border: {
                             radius: { bottomLeft: '5px', bottomRight: '5px' },
-                            right: { width: '1px', color: 'var:preset|color|contrast' },
-                            bottom: { width: '1px', color: 'var:preset|color|contrast' },
-                            left: { width: '1px', color: 'var:preset|color|contrast' },
+                            right: { width: '1px', color: ACCORDION_COLORS.borderColor },
+                            bottom: { width: '1px', color: ACCORDION_COLORS.borderColor },
+                            left: { width: '1px', color: ACCORDION_COLORS.borderColor },
                         },
                         spacing: {
                             padding: {
