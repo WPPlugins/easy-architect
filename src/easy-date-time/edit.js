@@ -1,21 +1,19 @@
 import { __ } from '@wordpress/i18n';
 import { 
     useBlockProps, 
-    InspectorControls,
-    BlockControls 
+    InspectorControls
 } from '@wordpress/block-editor';
 import { 
     PanelBody, 
     SelectControl, 
     TextControl, 
-    ToggleControl,
-    ToolbarGroup,
-    ToolbarButton
+    ToggleControl
 } from '@wordpress/components';
 import { dateI18n, getSettings } from '@wordpress/date';
 
 // Internal Dependencies
 import { EasyConnectionController } from '../meta/components';
+import { TypographyBlockControls } from '../utils';
 
 export default function Edit({ setAttributes, attributes, connections }) {
     const { 
@@ -31,45 +29,6 @@ export default function Edit({ setAttributes, attributes, connections }) {
 
     const blockProps = useBlockProps();
      
-    // Helper to get current typography values
-    const getCurrentTypography = () => ({
-        fontWeight: style?.typography?.fontWeight || '400',
-        fontStyle: style?.typography?.fontStyle || 'normal'
-    });
-
-    // Check if currently bold/italic
-    const { fontWeight, fontStyle } = getCurrentTypography();
-    const isBold = fontWeight === '700' || fontWeight === 'bold';
-    const isItalic = fontStyle === 'italic';
-
-    // Toggle bold function
-    const toggleBold = () => {
-        const newWeight = isBold ? '400' : '700';
-        setAttributes({
-            style: {
-                ...style,
-                typography: {
-                    ...style?.typography,
-                    fontWeight: newWeight
-                }
-            }
-        });
-    };
-
-    // Toggle italic function  
-    const toggleItalic = () => {
-        const newStyle = isItalic ? 'normal' : 'italic';
-        setAttributes({
-            style: {
-                ...style,
-                typography: {
-                    ...style?.typography,
-                    fontStyle: newStyle
-                }
-            }
-        });
-    };
-
     // Format date value for display
     const formatDateForDisplay = (value) => {
         if (!value) return __('Select date & time', 'easy-architect');
@@ -130,22 +89,10 @@ export default function Edit({ setAttributes, attributes, connections }) {
 
     return (
         <>
-            <BlockControls group="inline">
-                <ToolbarGroup>
-                    <ToolbarButton
-                        icon="editor-bold"
-                        title={__('Bold', 'easy-architect')}
-                        isActive={isBold}
-                        onClick={toggleBold}
-                    />
-                    <ToolbarButton
-                        icon="editor-italic"
-                        title={__('Italic', 'easy-architect')}
-                        isActive={isItalic}
-                        onClick={toggleItalic}
-                    />
-                </ToolbarGroup>
-            </BlockControls>
+            <TypographyBlockControls
+                style={style}
+                setAttributes={setAttributes}
+            />
 
             <InspectorControls>
                 <PanelBody title={__('Date & Time', 'easy-architect')}>
@@ -163,6 +110,7 @@ export default function Edit({ setAttributes, attributes, connections }) {
                         __nextHasNoMarginBottom
                         label={__('Display As', 'easy-architect')}
                         value={displayFormat}
+                        disabled={showRelative}
                         options={[
                             { label: __('Date & Time', 'easy-architect'), value: 'datetime' },
                             { label: __('Date Only', 'easy-architect'), value: 'date' },
@@ -172,7 +120,7 @@ export default function Edit({ setAttributes, attributes, connections }) {
                         onChange={(value) => setAttributes({ displayFormat: value })}
                     />
                     
-                    {displayFormat === 'custom' && (
+                    {displayFormat === 'custom' && !showRelative && (
                         <TextControl
                             __next40pxDefaultSize
                             __nextHasNoMarginBottom

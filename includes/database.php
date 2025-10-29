@@ -48,6 +48,8 @@ class EAAR_Database {
         $this->_wpdb = $wpdb;
         $this->_meta_table = $wpdb->prefix . 'easy_architect_meta';
         $this->_post_type_table = $wpdb->prefix . 'easy_architect_post_type';
+        //TODO
+        //$this->_taxonomy_table = $wpdb->prefix . 'easy_architect_taxonomy';
     }
 
     /**

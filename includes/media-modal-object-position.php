@@ -89,7 +89,10 @@ class EAAR_Media_Modal_Object_Position {
 
         // Get image preview for draggable UI
         $preview = wp_get_attachment_image_src( $post->ID, 'medium' );
-        $src     = $preview ? esc_url( $preview[0] ) : '';
+        if (!$preview) {
+            return;
+        }
+        $src = $preview ? esc_url( $preview[0] ) : '';
 
         $form_fields['eaar_object_position'] = [
             'label' => __( 'Object Position', 'easy-architect' ),

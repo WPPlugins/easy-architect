@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "easy-architect/image-display",
-  "version": "1.1.5",
+  "version": "1.1.8",
   "title": "Image",
   "category": "media",
   "description": "Add an image to your Easy Image.",

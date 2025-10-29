@@ -2,18 +2,18 @@ import { __, sprintf } from '@wordpress/i18n';
 import {
     useBlockProps,
     InspectorControls,
-    BlockControls
 } from '@wordpress/block-editor';
 import {
     PanelBody,
     SelectControl,
     TextControl,
-    ToolbarGroup,
-    ToolbarButton,
     __experimentalToggleGroupControl as ToggleGroupControl,
     Button,
-    BaseControl
+    BaseControl,
 } from '@wordpress/components';
+
+// Internal Dependencies
+import { TypographyBlockControls } from '../utils';
 import { EasyConnectionController, EasyNumberControl } from '../meta/components';
 
 const OPERATIONS = [
@@ -50,7 +50,7 @@ export default function Edit({ attributes, setAttributes, context, connections }
         calculations = [],
         displayFormat,
         customFormat,
-        style
+        style,
     } = attributes;
 
     const { number } = connections;
@@ -116,38 +116,6 @@ export default function Edit({ attributes, setAttributes, context, connections }
         return /%(\d+\$)?[+-]?(?:\d+)?(?:\.\d+)?[dfs]/.test(format);
     };
 
-    // Typography controls
-    const fontWeight = style?.typography?.fontWeight || '400';
-    const fontStyle = style?.typography?.fontStyle || 'normal';
-    const isBold = fontWeight === '700' || fontWeight === 'bold';
-    const isItalic = fontStyle === 'italic';
-
-    const toggleBold = () => {
-        const newWeight = isBold ? '400' : '700';
-        setAttributes({
-            style: {
-                ...style,
-                typography: {
-                    ...style?.typography,
-                    fontWeight: newWeight
-                }
-            }
-        });
-    };
-
-    const toggleItalic = () => {
-        const newStyle = isItalic ? 'normal' : 'italic';
-        setAttributes({
-            style: {
-                ...style,
-                typography: {
-                    ...style?.typography,
-                    fontStyle: newStyle
-                }
-            }
-        });
-    };
-
     // Calculate final result
     const result = formatNumberForDisplay(
         calculateChainedResult(baseNumber, calculations)
@@ -157,22 +125,10 @@ export default function Edit({ attributes, setAttributes, context, connections }
 
     return (
         <>
-            <BlockControls group="inline">
-                <ToolbarGroup>
-                    <ToolbarButton
-                        icon="editor-bold"
-                        title={__('Bold', 'easy-architect')}
-                        isActive={isBold}
-                        onClick={toggleBold}
-                    />
-                    <ToolbarButton
-                        icon="editor-italic"
-                        title={__('Italic', 'easy-architect')}
-                        isActive={isItalic}
-                        onClick={toggleItalic}
-                    />
-                </ToolbarGroup>
-            </BlockControls>
+            <TypographyBlockControls
+                style={style}
+                setAttributes={setAttributes}
+            />
 
             <InspectorControls>
                 <PanelBody title={__('Base Number', 'easy-architect')}>

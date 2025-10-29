@@ -15,6 +15,7 @@ import {
 import { useState, useEffect } from '@wordpress/element';
 
 // Internal Dependencies
+import { TypographyBlockControls } from '../utils';
 import { extractCharacterMapFromFont } from './extract-character-map-from-font';
 const { templateDirectoryUri, defaultFontSlug } = EAAR_GLYPH_LOCALIZE;
 
@@ -34,7 +35,8 @@ export default function Edit({ setAttributes, attributes }) {
     const {
         glyph,
         fontFamily,
-        fontSize
+        fontSize,
+        style,
     } = attributes;
 
     // States
@@ -94,6 +96,11 @@ export default function Edit({ setAttributes, attributes }) {
 
     return (
         <>
+            <TypographyBlockControls
+                style={style}
+                setAttributes={setAttributes}
+            />
+            
             <InspectorControls>
                 <PanelBody title={__('Pick a Glyph', 'easy-architect')}>
 

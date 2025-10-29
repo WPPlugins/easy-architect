@@ -38,8 +38,6 @@ export default function Edit({ attributes, setAttributes, context, clientId, ...
     } = attributes;
 
     const { imageId } = context;
-
-    // Fetch image data from REST API
     const { imageData, isLoading, error } = useImageData(imageId);
 
     const { insertBlock, removeBlock } = useDispatch(blockEditorStore);
@@ -71,18 +69,10 @@ export default function Edit({ attributes, setAttributes, context, clientId, ...
         style: {
             ...(aspectRatio && { aspectRatio: `${aspectRatio.w} / ${aspectRatio.h}` }),
             overflow: 'hidden',
-            position: 'relative'
+            position: 'relative',
+            containerType: 'inline-size'
         }
     });
-
-    if (isLoading) {
-        return <div style={{
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            ...(aspectRatio && { aspectRatio: `${aspectRatio.w} / ${aspectRatio.h}` })
-        }}><Spinner /></div>;
-    }
 
     /* === BUILD RESPONSIVE IMAGE ATTRIBUTES === */
     
@@ -99,7 +89,7 @@ export default function Edit({ attributes, setAttributes, context, clientId, ...
     
     // Responsive sizes attribute (similar to WordPress core)
     const sizes = 'auto';// `(max-width: ${width}px) 100vw, ${width}px`;
-    
+
     // Use 'medium' size (300px) for ObjectPositionControl
     const mediumSize = imageData?.media_details?.sizes?.medium;
     const mediumSrc = mediumSize?.source_url || imageData?.source_url;
@@ -128,8 +118,8 @@ export default function Edit({ attributes, setAttributes, context, clientId, ...
                     linkTarget={linkData?.linkTarget}
                     linkClass={linkData?.linkClass}
                     rel={linkData?.rel}
-                    showLightboxSetting={ true }
-                    lightboxEnabled={ !!lightboxOptions || false  }
+                    showLightboxSetting={true}
+                    lightboxEnabled={!!lightboxOptions || false}
                     onSetLightbox={(value) => value
                         ? setAttributes({ lightboxOptions: { source: 'caption', customCaption: '', captionAlignment: 'bottom left' } })
                         : setAttributes({ lightboxOptions: undefined })}
@@ -164,7 +154,17 @@ export default function Edit({ attributes, setAttributes, context, clientId, ...
                 </ToolsPanel>
             </InspectorControls>
             <div {...blockProps}>
-                {imageData &&
+                {isLoading ? (
+                    <div style={{
+                        display: 'flex',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        height: '100%',
+                        width: '100%'
+                    }}>
+                        <Spinner />
+                    </div>
+                ) : imageData ? (
                     <img 
                         loading="lazy"
                         decoding="async"
@@ -182,18 +182,16 @@ export default function Edit({ attributes, setAttributes, context, clientId, ...
                             objectPosition: displayObjectPosition
                         }}
                     />
-                }
-                {!imageData && 
+                ) : (
                     <Placeholder
-                        {...blockProps}
                         icon={icon}
                         label={__('Easy Image', 'easy-architect')}
-                        instructions={ error
+                        instructions={error
                             ? __('Error loading image.', 'easy-architect')
                             : __('Select image in the sidebar.', 'easy-architect')
                         }
                     />
-                }
+                )}
                 <InnerBlocks 
                     allowedBlocks={["easy-architect/overlay-container"]}
                     renderAppender={false}
