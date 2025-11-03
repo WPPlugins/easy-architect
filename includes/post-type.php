@@ -395,14 +395,14 @@ class EAAR_Post_Type {
                 $this->render_gallery($meta_value);
                 break;
             case 'datetime':
-                echo date_i18n($this->_date_time_format, strtotime($meta_value));
+                echo esc_html( date_i18n($this->_date_time_format, strtotime($meta_value)) );
                 break;
             case 'number':
-                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- number_format_i18n() returns safe localized number
-                echo number_format_i18n( $meta_value, 2 );
+                echo esc_html( number_format_i18n( $meta_value, 2 ) );
                 break;
             case 'text':
-                echo esc_html($meta_value);
+                $text = wp_trim_words($meta_value, 15, ' (...)');
+                echo esc_html($text);
                 break;
         }
     }
@@ -427,7 +427,7 @@ class EAAR_Post_Type {
         $count_render_max = 4;
         $count = min($count_render_max, $count_images);
 
-        echo "<div style='position:relative;display:grid;grid-template-columns:repeat($count, 1fr);gap:2px;aspect-ratio:1/1;height:64px'>";
+        echo "<div style='position:relative;display:grid;grid-template-columns:repeat(" . esc_attr($count) . ", 1fr);gap:2px;aspect-ratio:1/1;height:64px'>";
 
         for ($i=0; $i < $count ; $i++) {
             $object_position = get_post_meta($meta_value[$i], 'eaar_object_position', true);

@@ -88,7 +88,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-date-time',
-		'version' => '1.1.8',
+		'version' => '1.1.9',
 		'title' => 'Easy Date & Time',
 		'category' => 'text',
 		'icon' => 'calendar-alt',
@@ -310,7 +310,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-glyph',
-		'version' => '1.1.8',
+		'version' => '1.1.9',
 		'title' => 'Easy Glyph',
 		'category' => 'design',
 		'icon' => 'translation',
@@ -514,6 +514,72 @@ return array(
 			'wp-i18n'
 		)
 	),
+	'easy-iframe-embed' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'easy-architect/easy-iframe-embed',
+		'version' => '0.9.0',
+		'title' => 'Easy iFrame Embed',
+		'category' => 'embed',
+		'icon' => 'embed-generic',
+		'description' => 'GDPR-compliant iframe wrapper for any external content',
+		'keywords' => array(
+			'iframe',
+			'embed',
+			'external',
+			'gdpr',
+			'dsgvo',
+			'privacy'
+		),
+		'example' => array(
+			
+		),
+		'attributes' => array(
+			'url' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'title' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'thumbnailId' => array(
+				'type' => 'integer',
+				'default' => 0
+			),
+			'noticeText' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'noticeUrl' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'connections' => array(
+				'type' => 'object',
+				'default' => array(
+					'thumbnailId' => array(
+						'type' => 'image'
+					)
+				)
+			)
+		),
+		'supports' => array(
+			'align' => true,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => false
+			),
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'textdomain' => 'easy-architect',
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'viewScript' => 'file:./view.js',
+		'render' => 'file:./render.php'
+	),
 	'easy-image' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
@@ -599,7 +665,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-number',
-		'version' => '1.1.8',
+		'version' => '1.1.9',
 		'title' => 'Easy Number',
 		'category' => 'text',
 		'icon' => 'calculator',
@@ -717,6 +783,64 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
+		'render' => 'file:./render.php'
+	),
+	'easy-youtube-embed' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'easy-architect/easy-youtube-embed',
+		'version' => '0.9.0',
+		'title' => 'Easy YouTube Embed',
+		'category' => 'embed',
+		'icon' => 'video-alt2',
+		'description' => 'GDPR-compliant YouTube video with local thumbnail caching',
+		'keywords' => array(
+			'youtube',
+			'video',
+			'gdpr',
+			'dsgvo',
+			'privacy',
+			'embed'
+		),
+		'example' => array(
+			
+		),
+		'attributes' => array(
+			'videoId' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'startTime' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'related' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'noticeText' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'noticeUrl' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'supports' => array(
+			'align' => true,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => false
+			),
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'textdomain' => 'easy-architect',
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'viewScript' => 'file:./view.js',
 		'render' => 'file:./render.php'
 	),
 	'image-caption' => array(

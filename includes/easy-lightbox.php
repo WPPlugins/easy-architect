@@ -43,9 +43,9 @@ class EAAR_Easy_Lightbox {
             [
 				'fallbackImage' => EAAR_PLUGIN_URL . 'public/img/no-image-found.webp',
 				'ariaLabels' => [
-					'exit'  => __('Close lightbox', 'easy-lightbox'),
-					'left'  => __('Previous image', 'easy-lightbox'),
-					'right' => __('Next image', 'easy-lightbox'),
+					'exit'  => __('Close lightbox', 'easy-architect'),
+					'left'  => __('Previous image', 'easy-architect'),
+					'right' => __('Next image', 'easy-architect'),
 				]
 			] 
         );

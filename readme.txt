@@ -3,36 +3,38 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              custom post type, meta, custom fields, templates, block bindings
 Tested up to:      6.8
-Stable tag:        1.1.8
+Stable tag:        1.1.9
 Requires at least: 6.7
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-Visually build custom post types, meta fields, and dynamic templates—no code. Advanced block editor integration and dynamic icons.
+Visually build custom post types, meta fields, and dynamic templates—no code. Extended blocks for icons, galleries, embeds, and dynamic content.
 
 == Description ==
 
 **Easy Architect** lets you visually build custom post types, meta fields, and dynamic templates—right in the WordPress admin, no coding needed.
 Its intuitive interface makes it easy to organize content, connect meta fields to any block, and design flexible templates in the block editor.
-Advanced blocks like Easy Icon and Easy Date & Time provide unique controls for dynamic layouts and smart formatting.
+Advanced Rich block collection including icons, galleries, GDPR embeds, dates, glyphs, and accordions—each with advanced controls for dynamic content.
 Drag-and-drop meta field ordering, visual indicators, and automatic hiding of empty fields keep your templates clean and adaptable.
 Whether for a movie database, portfolio, or any custom content, Easy Architect gives you powerful, code-free control over your site’s structure and display.
 
 **Key Features:**
 * Visual creation and management of custom post types and meta fields
 * Dynamic template building with the block editor—no PHP required
-* Universal meta field connections: bind any block to meta fields, with real-time sync and visual indicators
-* Advanced Easy Icon block: morph icons with curvature, repeat, partial fill, and color controls
-* Easy Date & Time block: flexible formatting, relative time, and meta field binding
-* Drag & drop meta field ordering and intuitive admin UI
+* Universal meta field connections: bind many blocks to meta fields, with real-time sync and visual indicators
 * Enhanced Group block: hide groups if meta fields are empty for dynamic layouts
-* Full compatibility with WordPress core blocks and block bindings
+* Drag & drop meta field ordering and intuitive admin UI
+* Compatibility with WordPress core blocks and block bindings
+* Easy Icon block: morph icons with curvature, repeat, partial fill, and color controls
+* Easy Image block: aspect ratio, lightbox, overlay, captions, and meta connection
+* Easy Gallery block: responsive grid galleries from an Easy Image template with meta connection
+* Easy Date & Time block: flexible formatting, relative time, and meta field binding
+* Easy Glyph block: pick glyphs from any installed font (perfect for dashicons or material symbols)
+* Easy Accordion block: collapsible content with adjustable animation speed and timing
+* Easy YouTube Embed block: GDPR/DSGVO compliant with local thumbnail caching and start time support
+* Easy iFrame Embed block: GDPR/DSGVO compliant wrapper for any external content
 * Clean, minimal, and fast—feels like a native part of WordPress
-* NEW: Easy Glyph Block: Pick glyphs from any installed font. Very nice for symbol fonts like 'dashicons', or googles 'material symbols' font.
-* NEW: Easy Accordion Block: Add an Accordion to your site, with adjustable animation speed and timing functions.
-* NEW: Completely rewritten Easy Image with aspect ratio, lightbox, overlay, overlay captions, meta connection and more.
-* NEW: Easy Gallery Block: Create responsive grid galleries from an Easy Image template, optional with meta connection.
 
 == Workflow Example ==
 
@@ -47,7 +49,7 @@ Whether for a movie database, portfolio, or any custom content, Easy Architect g
 == Frequently Asked Questions ==
 
 = Can I use meta fields in the block editor? =
-Yes! All registered meta fields are available in the block editor and can be bound to core blocks or Easy blocks.
+Yes! All registered meta fields are available in the block editor and can be bound to core blocks like Paragraph/Heading or Easy blocks.
 
 = How does the curvature system work in Easy Icon? =
 The curvature slider morphs icons from geometric to organic shapes, giving you infinite design options from a single icon.
@@ -64,6 +66,10 @@ The curvature slider morphs icons from geometric to organic shapes, giving you i
 8. Easy Accordion Block with Easy Glyph Picker.
 
 == Changelog ==
+
+= 1.1.9 =
+* NEW: Easy YouTube Embed Block - GDPR/DSGVO compliant YouTube video embeds with local thumbnail caching.
+* NEW: Easy iFrame Embed Block - GDPR/DSGVO compliant embed for any external content.
 
 = 1.1.8 =
 * Optimized: Object position control now only displays when image preview is available.

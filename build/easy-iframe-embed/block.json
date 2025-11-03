@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "easy-architect/easy-iframe-embed",
+  "version": "0.9.0",
+  "title": "Easy iFrame Embed",
+  "category": "embed",
+  "icon": "embed-generic",
+  "description": "GDPR-compliant iframe wrapper for any external content",
+  "keywords": [
+    "iframe",
+    "embed",
+    "external",
+    "gdpr",
+    "dsgvo",
+    "privacy"
+  ],
+  "example": {},
+  "attributes": {
+    "url": {
+      "type": "string",
+      "default": ""
+    },
+    "title": {
+      "type": "string",
+      "default": ""
+    },
+    "thumbnailId": {
+      "type": "integer",
+      "default": 0
+    },
+    "noticeText": {
+      "type": "string",
+      "default": ""
+    },
+    "noticeUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "connections": {
+      "type": "object",
+      "default": {
+        "thumbnailId": {
+          "type": "image"
+        }
+      }
+    }
+  },
+  "supports": {
+    "align": true,
+    "spacing": {
+      "margin": true,
+      "padding": false
+    },
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "textdomain": "easy-architect",
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
+}
