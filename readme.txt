@@ -3,7 +3,7 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              custom post type, meta, custom fields, templates, block bindings
 Tested up to:      6.8
-Stable tag:        1.1.9
+Stable tag:        1.1.10
 Requires at least: 6.7
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
@@ -34,6 +34,7 @@ Whether for a movie database, portfolio, or any custom content, Easy Architect g
 * Easy Accordion block: collapsible content with adjustable animation speed and timing
 * Easy YouTube Embed block: GDPR/DSGVO compliant with local thumbnail caching and start time support
 * Easy iFrame Embed block: GDPR/DSGVO compliant wrapper for any external content
+* Easy Buttons container block with fixed positioning and Easy Button block featuring smart anchor link detection, smooth scroll behavior, and hover effects.
 * Clean, minimal, and fast—feels like a native part of WordPress
 
 == Workflow Example ==
@@ -66,6 +67,10 @@ The curvature slider morphs icons from geometric to organic shapes, giving you i
 8. Easy Accordion Block with Easy Glyph Picker.
 
 == Changelog ==
+
+= 1.1.10 =
+* NEW: Easy Buttons container block with fixed positioning and Easy Button block featuring smart anchor link detection, smooth scroll behavior, and hover effects.
+* Optimized: Easy YouTube Embed and Easy iFrame Embed blocks now feature preview toggle, color customization, standardized architecture, and improved thumbnail handling.
 
 = 1.1.9 =
 * NEW: Easy YouTube Embed Block - GDPR/DSGVO compliant YouTube video embeds with local thumbnail caching.

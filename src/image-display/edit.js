@@ -24,12 +24,12 @@ import {
     AspectRatioControl,
     ObjectPositionControl,
     LightboxOptionsControl
- } from './components';
+ } from '../utils';
 
 /**
  * Edit component for the ImageDisplay block
  */
-export default function Edit({ attributes, setAttributes, context, clientId, ...props }) {
+export default function Edit({ attributes, setAttributes, context, clientId }) {
     const {
         aspectRatio,
         objectPosition,

@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "easy-architect/easy-iframe-embed",
-  "version": "0.9.0",
+  "version": "1.1.10",
   "title": "Easy iFrame Embed",
   "category": "embed",
   "icon": "embed-generic",
@@ -37,6 +37,12 @@
       "type": "string",
       "default": ""
     },
+    "aspectRatio": {
+      "type": "object"
+    },
+    "objectPosition": {
+      "type": "object"
+    },
     "connections": {
       "type": "object",
       "default": {
@@ -47,7 +53,16 @@
     }
   },
   "supports": {
-    "align": true,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "color": {
+      "background": true,
+      "gradients": true,
+      "text": true,
+      "link": true
+    },
     "spacing": {
       "margin": true,
       "padding": false

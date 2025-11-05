@@ -1,13 +1,13 @@
 :root {
     /* Scale everything based on the smaller viewport dimension */
-    --eali-ui-scale: min(4vw, 4vh);
-    --eali-ui-button-size: max(calc(var(--eali-ui-scale) * 1.5), 35px); /* 6vw/vh max */
-    --eali-ui-button-padding: 2.5%;
-    --eali-dot-size: calc(var(--eali-ui-scale) * 0.6); /* 2.4vw/vh max */
-    --eali-dots-area-height: calc(var(--eali-dot-size) * 4);
-    --eali-font-size: calc(var(--eali-ui-scale) * 0.3);
-    --eali-ui-opacity: 0.35;
-    --eali-transition-duration: 500ms;
+    --eaar-ui-scale: min(4vw, 4vh);
+    --eaar-ui-button-size: max(calc(var(--eaar-ui-scale) * 1.5), 35px); /* 6vw/vh max */
+    --eaar-ui-button-padding: 2.5%;
+    --eaar-dot-size: calc(var(--eaar-ui-scale) * 0.6); /* 2.4vw/vh max */
+    --eaar-dots-area-height: calc(var(--eaar-dot-size) * 4);
+    --eaar-font-size: calc(var(--eaar-ui-scale) * 0.3);
+    --eaar-ui-opacity: 0.35;
+    --eaar-transition-duration: 500ms;
 }
 
 .eaar-lightbox-enabled {
@@ -63,7 +63,7 @@
 .easy-lightbox .slider {
     cursor: grab;
     display: grid;
-    height: 100%; /*calc(100% - var(--eali-dots-area-height));*/
+    height: 100%; /*calc(100% - var(--eaar-dots-area-height));*/
 	grid-template-rows: 1fr;
 	grid-auto-columns: 100%;
     grid-auto-flow: column;
@@ -113,8 +113,8 @@
 .easy-lightbox .slider-wrapper .slider .slide .image-wrap .loading {
     display: block;
     margin: 0 auto;
-    width: var(--eali-ui-button-size);
-    height: var(--eali-ui-button-size);
+    width: var(--eaar-ui-button-size);
+    height: var(--eaar-ui-button-size);
     background-image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiPgogICAgPGRlZnM+CiAgICAgICAgPGNpcmNsZSBpZD0iY2lyY2xlIiBjeD0iNTAiIGN5PSI1MCIgcj0iNTAiLz4KICAgICAgICA8Y2xpcFBhdGggaWQ9ImNsaXAiPjx1c2UgaHJlZj0iI2NpcmNsZSIgLz48L2NsaXBQYXRoPgogICAgICAgIDxwb2x5Z29uIGlkPSJibGFkZSIgcG9pbnRzPSI4Mi41LDEwMCAxNy41LDEwMCAxNy41LDMzLjMiIGZpbGw9IiNGRkYiIG9wYWNpdHk9IjAuNzUiPgogICAgICAgICAgICA8YW5pbWF0ZVRyYW5zZm9ybQogICAgICAgICAgICAgICAgYXR0cmlidXRlTmFtZT0idHJhbnNmb3JtIgogICAgICAgICAgICAgICAgdHlwZT0icm90YXRlIgogICAgICAgICAgICAgICAgYmVnaW49IjBzIgogICAgICAgICAgICAgICAgZHVyPSIycyIKICAgICAgICAgICAgICAgIGZyb209IjAgNTAgMTcuNSIKICAgICAgICAgICAgICAgIHRvPSIzNjAgMTcuNSA1MCIKICAgICAgICAgICAgICAgIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiAvPgogICAgICAgIDwvcG9seWdvbj4KICAgIDwvZGVmcz4KICAgIDxnIGNsaXAtcGF0aD0idXJsKCNjbGlwKSIgdHJhbnNmb3JtLW9yaWdpbj0iNTAlIDUwJSI+CiAgICAgICAgPHVzZSBocmVmPSIjYmxhZGUiIHRyYW5zZm9ybS1vcmlnaW49IjUwJSA1MCUiIHRyYW5zZm9ybT0icm90YXRlKDApIi8+CiAgICAgICAgPHVzZSBocmVmPSIjYmxhZGUiIHRyYW5zZm9ybS1vcmlnaW49IjUwJSA1MCUiIHRyYW5zZm9ybT0icm90YXRlKDYwKSIvPgogICAgICAgIDx1c2UgaHJlZj0iI2JsYWRlIiB0cmFuc2Zvcm0tb3JpZ2luPSI1MCUgNTAlIiB0cmFuc2Zvcm09InJvdGF0ZSgxMjApIi8+CiAgICAgICAgPHVzZSBocmVmPSIjYmxhZGUiIHRyYW5zZm9ybS1vcmlnaW49IjUwJSA1MCUiIHRyYW5zZm9ybT0icm90YXRlKDE4MCkiLz4KICAgICAgICA8dXNlIGhyZWY9IiNibGFkZSIgdHJhbnNmb3JtLW9yaWdpbj0iNTAlIDUwJSIgdHJhbnNmb3JtPSJyb3RhdGUoMjQwKSIvPgogICAgICAgIDx1c2UgaHJlZj0iI2JsYWRlIiB0cmFuc2Zvcm0tb3JpZ2luPSI1MCUgNTAlIiB0cmFuc2Zvcm09InJvdGF0ZSgzMDApIi8+CiAgICA8L2c+Cjwvc3ZnPg==);
 }
 
@@ -126,8 +126,8 @@
     animation: show 600ms ease 0ms forwards;
     opacity: 0;
     transform: scale(0);
-    font-size: var(--eali-font-size);
-    padding: calc(var(--eali-font-size)/2);
+    font-size: var(--eaar-font-size);
+    padding: calc(var(--eaar-font-size)/2);
     position: absolute;
     background-color: rgba(255, 255, 255, 0.8);
     color: black;
@@ -180,7 +180,7 @@
 @media (hover: none) and (pointer: coarse) {
     .easy-lightbox .slider-nav .dots .dot:hover,
     .easy-lightbox .slider-nav .buttons button:hover {
-        opacity: var(--eali-ui-opacity);
+        opacity: var(--eaar-ui-opacity);
         box-shadow: none;
     }
 }
@@ -190,11 +190,11 @@
     left: 0;
     right: 0;
     bottom: 0;
-    height: var(--eali-dots-area-height);
+    height: var(--eaar-dots-area-height);
 
     display: flex;
     align-items:center;
-    gap: calc(var(--eali-dot-size)/2);
+    gap: calc(var(--eaar-dot-size)/2);
     flex-wrap: nowrap;
 
     overflow-x: scroll;
@@ -207,13 +207,13 @@
 .easy-lightbox .slider-nav .dots::after {
     content: '';
     width: 50%;
-    height: var(--eali-dot-size);
+    height: var(--eaar-dot-size);
     flex-shrink: 0;
 }
 
 .easy-lightbox .slider-nav .dots .dot {
-    width: var(--eali-dot-size);
-    height: var(--eali-dot-size);
+    width: var(--eaar-dot-size);
+    height: var(--eaar-dot-size);
     flex-shrink: 0;
     scroll-snap-align: center;
 }
@@ -224,8 +224,8 @@
     border-radius: 50%;
     background-color: #fff;
     border: none;
-    opacity: var(--eali-ui-opacity);
-    transition: opacity ease var(--eali-transition-duration)
+    opacity: var(--eaar-ui-opacity);
+    transition: opacity ease var(--eaar-transition-duration)
 }
 
 .easy-lightbox .slider-nav .dots .dot.active {
@@ -241,25 +241,25 @@
 
 .easy-lightbox .slider-nav .buttons button {
     position: absolute;
-    width: var(--eali-ui-button-size);
-    height: var(--eali-ui-button-size);
+    width: var(--eaar-ui-button-size);
+    height: var(--eaar-ui-button-size);
 }
 
 .easy-lightbox .slider-nav .buttons .left {
     top: 50%;
-    left: var(--eali-ui-button-padding);
+    left: var(--eaar-ui-button-padding);
     transform: translateY(-50%);
 }
 
 .easy-lightbox .slider-nav .buttons .right {
     top: 50%;
-    right: var(--eali-ui-button-padding);
+    right: var(--eaar-ui-button-padding);
     transform: translateY(-50%);
 }
 
 .easy-lightbox .slider-nav .buttons .exit {
-    top: var(--eali-ui-button-padding);
-    right: var(--eali-ui-button-padding);
+    top: var(--eaar-ui-button-padding);
+    right: var(--eaar-ui-button-padding);
 }
 .easy-lightbox:fullscreen .slider-nav .buttons .exit {
     display:none;
@@ -268,8 +268,8 @@
 .easy-lightbox .slider-nav .buttons button::before {
     content:"";
     display: inline-block;
-    height: calc(var(--eali-ui-button-size) / 3);
-    width:  calc(var(--eali-ui-button-size) / 3);
+    height: calc(var(--eaar-ui-button-size) / 3);
+    width:  calc(var(--eaar-ui-button-size) / 3);
     background-position: center;
     background-repeat: no-repeat;
     margin-top: 6%;

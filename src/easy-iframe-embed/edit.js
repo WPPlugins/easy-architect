@@ -14,6 +14,7 @@ import {
     TextControl,
     ToolbarButton,
     ToolbarGroup,
+    __experimentalToolsPanel as ToolsPanel,
 } from '@wordpress/components';
 import { pencil } from '@wordpress/icons';
 import { createBlock } from '@wordpress/blocks';
@@ -25,7 +26,7 @@ import { renderToString } from '@wordpress/element';
 import { EmbedPlaceholder, EmbedPreview } from './components';
 import { EasyConnectionController } from '../meta/components';
 import { useImageData } from '../utils';
-
+import { AspectRatioControl, ObjectPositionControl } from '../utils';
 
 /**
  * Validate URL format
@@ -45,14 +46,22 @@ function isValidUrl(urlString) {
  */
 export default function Edit({ attributes, setAttributes, onReplace, connections, isSelected }) {
     
-    const { url, noticeText, noticeUrl } = attributes;
+    const { url, noticeText, noticeUrl, aspectRatio, objectPosition } = attributes;
     const { thumbnailId } = connections;
 
     const [editingUrl, setEditingUrl] = useState('');
     const [isEditingURL, setIsEditingURL] = useState(false);
     const [cannotEmbed, setCannotEmbed] = useState(false);
     
-    const blockProps = useBlockProps();
+    // Calculate aspect ratio string for inline style
+    const aspectRatioStyle = aspectRatio ? `${aspectRatio.w} / ${aspectRatio.h}` : '16 / 9';
+    
+    const blockProps = useBlockProps({
+        style: {
+            aspectRatio: aspectRatioStyle
+        }
+    });
+    
     const { imageData } = useImageData( thumbnailId.value );
 
     const handleSubmit = (event) => {
@@ -85,13 +94,28 @@ export default function Edit({ attributes, setAttributes, onReplace, connections
         );
     };
 
+    // Use 'medium' size (300px) for ObjectPositionControl
+    const mediumSize = imageData?.media_details?.sizes?.medium;
+    const mediumSrc = mediumSize?.source_url || imageData?.source_url;
+
+    const displayObjectPosition = (objectPosition)
+        ? `${objectPosition.x * 100}% ${objectPosition.y * 100}%`
+        : imageData?.meta?.eaar_object_position || '50% 50%';
+
+    const resetAll = () => {
+        setAttributes({
+            aspectRatio: undefined,
+            objectPosition: undefined,
+        });
+    }
+
     const showEditButton = url && !isEditingURL;
 
     return (
         <>
             {/* Block toolbar with Edit URL button */}
             {showEditButton && (
-                <BlockControls>
+                <BlockControls group="block">
                     <ToolbarGroup>
                         <ToolbarButton
                             className="components-toolbar__control"
@@ -139,27 +163,48 @@ export default function Edit({ attributes, setAttributes, onReplace, connections
                         placeholder="https://example.com/privacy-policy"
                     />
                 </PanelBody>
+
+                <ToolsPanel
+                    label={__('Utilities', 'easy-architect')}
+                    resetAll={resetAll}
+                    dropdownMenuProps={{ popoverProps: { placement: 'left-start', offset: 259 }}}
+                >
+                    <AspectRatioControl
+                        aspectRatio={aspectRatio}
+                        setAspectRatio={(value) => setAttributes({ aspectRatio: value })}
+                    />
+                    <ObjectPositionControl
+                        objectPosition={objectPosition}
+                        setObjectPosition={(value) => setAttributes({ objectPosition: value })}
+                        mediumSrc={mediumSrc}
+                    />
+                </ToolsPanel>
+
             </InspectorControls>
             
             {/* Main block content */}
-            <div {...blockProps}>
-                {(!url || isEditingURL) ? (
-                    <EmbedPlaceholder
-                        value={editingUrl}
-                        onChange={setEditingUrl}
-                        onSubmit={handleSubmit}
-                        cannotEmbed={cannotEmbed}
-                        onTryAgain={handleTryAgain}
-                        onConvertToLink={handleConvertToLink}
-                    />
-                ) : (
-                    <EmbedPreview
-                        url={url}
-                        isSelected={isSelected}
-                        thumbnailImage={imageData}
-                    />
-                )}
-            </div>
+            <figure {...blockProps}>
+                <div className="easy-iframe-embed-inner">
+                    {(!url || isEditingURL) ? (
+                        <EmbedPlaceholder
+                            value={editingUrl}
+                            onChange={setEditingUrl}
+                            onSubmit={handleSubmit}
+                            cannotEmbed={cannotEmbed}
+                            onTryAgain={handleTryAgain}
+                            onConvertToLink={handleConvertToLink}
+                        />
+                    ) : (
+                        <EmbedPreview
+                            url={url}
+                            isSelected={isSelected}
+                            thumbnailImage={imageData}
+                            objectPosition={displayObjectPosition}
+                            noticeText={noticeText}    
+                        />
+                    )}
+                </div>
+            </figure>
         </>
     );
 }

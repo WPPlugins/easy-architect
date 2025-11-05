@@ -3,13 +3,13 @@ import { __ } from '@wordpress/i18n';
 import { BlockControls } from '@wordpress/block-editor';
 import { ToolbarGroup, ToolbarButton } from '@wordpress/components';
 
-export const TypographyBlockControls = ({ 
+export default function TypographyBlockControls({ 
     style, 
     setAttributes, 
     showBold = true, 
     showItalic = true,
     group = "inline" 
-}) => {
+}) {
     // Helper to get current typography values
     const getCurrentTypography = () => ({
         fontWeight: style?.typography?.fontWeight || '400',

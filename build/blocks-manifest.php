@@ -1,6 +1,110 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'button' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'easy-architect/button',
+		'version' => '1.1.10',
+		'title' => 'Button',
+		'category' => 'design',
+		'icon' => 'button',
+		'description' => 'A customizable button with optional scroll-to functionality',
+		'keywords' => array(
+			'button',
+			'link',
+			'scroll',
+			'navigate'
+		),
+		'attributes' => array(
+			'url' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'linkTarget' => array(
+				'type' => 'string'
+			),
+			'rel' => array(
+				'type' => 'string'
+			),
+			'enableScroll' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'scrollBehavior' => array(
+				'type' => 'string',
+				'default' => 'smooth'
+			),
+			'hoverEffect' => array(
+				'type' => 'string',
+				'default' => 'none'
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'anchor' => true,
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			),
+			'color' => array(
+				'gradients' => true,
+				'link' => true,
+				'__experimentalDefaultControls' => array(
+					'background' => true,
+					'text' => true
+				)
+			),
+			'shadow' => true,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'blockGap' => true,
+				'__experimentalDefaultControls' => array(
+					'padding' => true,
+					'margin' => false,
+					'blockGap' => true
+				)
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalTextDecoration' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalWritingMode' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true,
+					'fontAppearance' => true,
+					'fontFamily' => true
+				)
+			),
+			'layout' => array(
+				'allowEditing' => true,
+				'default' => array(
+					'type' => 'flex',
+					'justifyContent' => 'center',
+					'flexWrap' => 'nowrap',
+					'orientation' => 'horizontal'
+				)
+			)
+		),
+		'textdomain' => 'easy-architect',
+		'parent' => array(
+			'easy-architect/easy-buttons'
+		),
+		'example' => array(
+			
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => 'file:./style-index.css',
+		'viewScript' => 'file:./view.js'
+	),
 	'easy-accordion' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
@@ -78,6 +182,82 @@ return array(
 			),
 			'interactivity' => false,
 			'lock' => false
+		),
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css',
+		'viewScript' => 'file:./view.js'
+	),
+	'easy-buttons' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'easy-architect/easy-buttons',
+		'version' => '1.1.10',
+		'title' => 'Easy Buttons',
+		'category' => 'design',
+		'icon' => 'menu',
+		'description' => 'A container for buttons with positioning options',
+		'keywords' => array(
+			'buttons',
+			'navigation',
+			'scroll',
+			'bar'
+		),
+		'attributes' => array(
+			'showAfter' => array(
+				'type' => 'number',
+				'default' => 0
+			)
+		),
+		'styles' => array(
+			array(
+				'name' => 'standard',
+				'label' => 'Standard',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'fixed-bottom',
+				'label' => 'Fixed Bottom'
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'color' => array(
+				'background' => true,
+				'gradients' => true,
+				'__experimentalDefaultControls' => array(
+					'background' => true
+				)
+			),
+			'spacing' => array(
+				'margin' => false,
+				'padding' => true,
+				'blockGap' => true,
+				'__experimentalDefaultControls' => array(
+					'padding' => true,
+					'blockGap' => true
+				)
+			),
+			'layout' => array(
+				'allowEditing' => true,
+				'default' => array(
+					'type' => 'flex',
+					'justifyContent' => 'center',
+					'flexWrap' => 'wrap',
+					'orientation' => 'horizontal'
+				)
+			)
+		),
+		'allowedBlocks' => array(
+			'easy-architect/button'
+		),
+		'textdomain' => 'easy-architect',
+		'example' => array(
+			
 		),
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
@@ -518,7 +698,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-iframe-embed',
-		'version' => '0.9.0',
+		'version' => '1.1.10',
 		'title' => 'Easy iFrame Embed',
 		'category' => 'embed',
 		'icon' => 'embed-generic',
@@ -555,6 +735,12 @@ return array(
 				'type' => 'string',
 				'default' => ''
 			),
+			'aspectRatio' => array(
+				'type' => 'object'
+			),
+			'objectPosition' => array(
+				'type' => 'object'
+			),
 			'connections' => array(
 				'type' => 'object',
 				'default' => array(
@@ -565,7 +751,16 @@ return array(
 			)
 		),
 		'supports' => array(
-			'align' => true,
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'color' => array(
+				'background' => true,
+				'gradients' => true,
+				'text' => true,
+				'link' => true
+			),
 			'spacing' => array(
 				'margin' => true,
 				'padding' => false
@@ -789,7 +984,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-youtube-embed',
-		'version' => '0.9.0',
+		'version' => '1.1.10',
 		'title' => 'Easy YouTube Embed',
 		'category' => 'embed',
 		'icon' => 'video-alt2',
@@ -828,7 +1023,15 @@ return array(
 			)
 		),
 		'supports' => array(
-			'align' => true,
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'color' => array(
+				'text' => true,
+				'link' => true,
+				'background' => false
+			),
 			'spacing' => array(
 				'margin' => true,
 				'padding' => false
@@ -947,7 +1150,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/image-display',
-		'version' => '1.1.8',
+		'version' => '1.1.10',
 		'title' => 'Image',
 		'category' => 'media',
 		'description' => 'Add an image to your Easy Image.',

@@ -115,7 +115,11 @@ export default function Edit({ attributes, setAttributes, onReplace, isSelected 
     const [isEditingURL, setIsEditingURL] = useState(false);
     const [cannotEmbed, setCannotEmbed] = useState(false);
     
-    const blockProps = useBlockProps();
+    const blockProps = useBlockProps({
+        style: {
+            aspectRatio: '16 / 9'
+        }
+    });
 
     /**
      * Handle URL submission - parse and validate YouTube URL
@@ -163,7 +167,7 @@ export default function Edit({ attributes, setAttributes, onReplace, isSelected 
     return (
         <>
             {videoId && !isEditingURL && (
-                <BlockControls>
+                <BlockControls group="block">
                     <ToolbarGroup>
                         <ToolbarButton
                             className="components-toolbar__control"
@@ -246,6 +250,7 @@ export default function Edit({ attributes, setAttributes, onReplace, isSelected 
                         videoId={videoId}
                         startTime={startTime}
                         related={related}
+                        noticeText={noticeText}
                         isSelected={isSelected}
                     />
                 )}

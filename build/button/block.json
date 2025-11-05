@@ -1,0 +1,102 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "easy-architect/button",
+  "version": "1.1.10",
+  "title": "Button",
+  "category": "design",
+  "icon": "button",
+  "description": "A customizable button with optional scroll-to functionality",
+  "keywords": [
+    "button",
+    "link",
+    "scroll",
+    "navigate"
+  ],
+  "attributes": {
+    "url": {
+      "type": "string",
+      "default": ""
+    },
+    "linkTarget": {
+      "type": "string"
+    },
+    "rel": {
+      "type": "string"
+    },
+    "enableScroll": {
+      "type": "boolean",
+      "default": false
+    },
+    "scrollBehavior": {
+      "type": "string",
+      "default": "smooth"
+    },
+    "hoverEffect": {
+      "type": "string",
+      "default": "none"
+    }
+  },
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "color": {
+      "gradients": true,
+      "link": true,
+      "__experimentalDefaultControls": {
+        "background": true,
+        "text": true
+      }
+    },
+    "shadow": true,
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "blockGap": true,
+      "__experimentalDefaultControls": {
+        "padding": true,
+        "margin": false,
+        "blockGap": true
+      }
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontFamily": true,
+      "__experimentalTextDecoration": true,
+      "__experimentalFontStyle": true,
+      "__experimentalFontWeight": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalTextTransform": true,
+      "__experimentalWritingMode": true,
+      "__experimentalDefaultControls": {
+        "fontSize": true,
+        "fontAppearance": true,
+        "fontFamily": true
+      }
+    },
+    "layout": {
+      "allowEditing": true,
+      "default": {
+        "type": "flex",
+        "justifyContent": "center",
+        "flexWrap": "nowrap",
+        "orientation": "horizontal"
+      }
+    }
+  },
+  "textdomain": "easy-architect",
+  "parent": [
+    "easy-architect/easy-buttons"
+  ],
+  "example": {},
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js"
+}

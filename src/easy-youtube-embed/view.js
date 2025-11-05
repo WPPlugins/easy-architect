@@ -77,7 +77,7 @@
         const button = event.target.closest('.easy-youtube-embed-play-button');
         if (!button) return;
         
-        const wrapper = button.closest('.easy-youtube-embed-wrapper');
+        const wrapper = button.closest('.wp-block-easy-architect-easy-youtube-embed');
         if (wrapper) {
             event.preventDefault();
             loadVideo(wrapper);
@@ -97,7 +97,7 @@
         if (!button) return;
         
         event.preventDefault();
-        const wrapper = button.closest('.easy-youtube-embed-wrapper');
+        const wrapper = button.closest('.wp-block-easy-architect-easy-youtube-embed');
         if (wrapper) {
             loadVideo(wrapper);
         }

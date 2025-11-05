@@ -145,14 +145,14 @@ if ( $notice_url ) {
     $gdpr_notice = esc_html( $notice_text );
 }
 
-// Get block wrapper attributes (handles align, spacing, custom classes)
+// Get block wrapper attributes (handles align, spacing, custom classes, colors)
 $wrapper_attributes = get_block_wrapper_attributes( [
     'id' => esc_attr( $wrapper_id ),
-    'class' => 'easy-youtube-embed-wrapper',
     'data-video-id' => esc_attr( $video_id ),
     'data-player-id' => esc_attr( $player_id ),
     'data-rel' => esc_attr( $rel_param ),
     'data-start-time' => esc_attr( $start_time ),
+    'style' => 'aspect-ratio: 16 / 9;',
 ] );
 
 ?>

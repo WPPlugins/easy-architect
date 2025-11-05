@@ -11,7 +11,7 @@ import {
 import { decodeEntities } from '@wordpress/html-entities';
 
 // Internal Dependencies
-import { convertHtmlCaptionToDisplay } from '../../utils';
+import { convertHtmlCaptionToDisplay } from './';
 
 const SOURCE_OPTIONS = [
     { value: 'none', label: __('None', 'easy-architect')  },
