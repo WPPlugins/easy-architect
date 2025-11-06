@@ -5,7 +5,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/button',
-		'version' => '1.1.10',
+		'version' => '1.1.11',
 		'title' => 'Button',
 		'category' => 'design',
 		'icon' => 'button',
@@ -192,7 +192,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-buttons',
-		'version' => '1.1.10',
+		'version' => '1.1.11',
 		'title' => 'Easy Buttons',
 		'category' => 'design',
 		'icon' => 'menu',
@@ -1343,5 +1343,16 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css'
+	),
+	'visibility-hoc' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'easy-architect/visibility-hoc',
+		'version' => '1.0.0',
+		'title' => 'Easy Architect Visibility HOC',
+		'category' => 'plugin',
+		'description' => 'Responsive visibility controls for all blocks.',
+		'textdomain' => 'easy-architect',
+		'editorScript' => 'file:./index.js'
 	)
 );

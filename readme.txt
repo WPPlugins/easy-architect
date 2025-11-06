@@ -3,7 +3,7 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              custom post type, meta, custom fields, templates, block bindings
 Tested up to:      6.8
-Stable tag:        1.1.10
+Stable tag:        1.1.11
 Requires at least: 6.7
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
@@ -35,6 +35,7 @@ Whether for a movie database, portfolio, or any custom content, Easy Architect g
 * Easy YouTube Embed block: GDPR/DSGVO compliant with local thumbnail caching and start time support
 * Easy iFrame Embed block: GDPR/DSGVO compliant wrapper for any external content
 * Easy Buttons container block with fixed positioning and Easy Button block featuring smart anchor link detection, smooth scroll behavior, and hover effects.
+* Responsive visibility controls: show/hide any block on mobile, tablet, or desktop with intuitive toggle buttons
 * Clean, minimal, and fast—feels like a native part of WordPress
 
 == Workflow Example ==
@@ -67,6 +68,10 @@ The curvature slider morphs icons from geometric to organic shapes, giving you i
 8. Easy Accordion Block with Easy Glyph Picker.
 
 == Changelog ==
+
+= 1.1.11 =
+* NEW: Responsive visibility controls for all blocks - toggle visibility across mobile, tablet, and desktop breakpoints directly in the Advanced panel.
+* Optimized: Easy Buttons fixed positioning initial opacity.
 
 = 1.1.10 =
 * NEW: Easy Buttons container block with fixed positioning and Easy Button block featuring smart anchor link detection, smooth scroll behavior, and hover effects.

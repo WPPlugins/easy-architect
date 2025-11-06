@@ -8,6 +8,8 @@ import { PanelBody, RangeControl, Button } from '@wordpress/components';
 import { dispatch } from '@wordpress/data';
 import { plus } from '@wordpress/icons';
 
+import './editor.scss';
+
 const TEMPLATE = [
     [
         'easy-architect/button',

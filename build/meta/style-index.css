@@ -1,1 +1,1 @@
-.is-meta-empty-hide:has(.easy-architect-meta:empty){display:none}
+.is-meta-empty-hide:has(.easy-architect-meta:empty){display:none}@media(max-width:599px){.ea-hide-mobile{display:none!important}}@media(min-width:600px)and (max-width:960px){.ea-hide-tablet{display:none!important}}@media(min-width:961px){.ea-hide-desktop{display:none!important}}
