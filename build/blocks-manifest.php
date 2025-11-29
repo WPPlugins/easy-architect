@@ -698,7 +698,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-iframe-embed',
-		'version' => '1.1.10',
+		'version' => '1.1.12',
 		'title' => 'Easy iFrame Embed',
 		'category' => 'embed',
 		'icon' => 'embed-generic',
@@ -741,6 +741,10 @@ return array(
 			'objectPosition' => array(
 				'type' => 'object'
 			),
+			'fontSize' => array(
+				'type' => 'string',
+				'default' => 'medium'
+			),
 			'connections' => array(
 				'type' => 'object',
 				'default' => array(
@@ -764,6 +768,21 @@ return array(
 			'spacing' => array(
 				'margin' => true,
 				'padding' => false
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalTextDecoration' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalWritingMode' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true,
+					'fontAppearance' => true
+				)
 			),
 			'interactivity' => array(
 				'clientNavigation' => true
@@ -984,7 +1003,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-youtube-embed',
-		'version' => '1.1.10',
+		'version' => '1.1.12',
 		'title' => 'Easy YouTube Embed',
 		'category' => 'embed',
 		'icon' => 'video-alt2',
@@ -1020,6 +1039,10 @@ return array(
 			'noticeUrl' => array(
 				'type' => 'string',
 				'default' => ''
+			),
+			'fontSize' => array(
+				'type' => 'string',
+				'default' => 'medium'
 			)
 		),
 		'supports' => array(
@@ -1035,6 +1058,21 @@ return array(
 			'spacing' => array(
 				'margin' => true,
 				'padding' => false
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalTextDecoration' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalWritingMode' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true,
+					'fontAppearance' => true
+				)
 			),
 			'interactivity' => array(
 				'clientNavigation' => true
