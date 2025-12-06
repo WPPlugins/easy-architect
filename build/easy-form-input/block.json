@@ -1,0 +1,130 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "easy-architect/easy-form-input",
+  "version": "1.0.0",
+  "title": "Input",
+  "category": "widgets",
+  "icon": "button",
+  "description": "Add an input to your Easy Form.",
+  "example": {},
+  "parent": [
+    "easy-architect/easy-form-field",
+    "easy-architect/easy-form"
+  ],
+  "usesContext": [
+    "fieldId",
+    "label",
+    "isInputGroup",
+    "inputBlocks"
+  ],
+  "attributes": {
+    "inputType": {
+      "type": "string",
+      "default": "text"
+    },
+    "fieldId": {
+      "type": "string",
+      "default": ""
+    },
+    "inputId": {
+      "type": "string",
+      "default": ""
+    },
+    "label": {
+      "type": "string"
+    },
+    "isInputGroup": {
+      "type": "boolean"
+    },
+    "value": {
+      "type": [
+        "string",
+        "array"
+      ]
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "accept": {
+      "type": "string"
+    },
+    "min": {
+      "type": "string"
+    },
+    "max": {
+      "type": "string"
+    },
+    "step": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "string"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "multiple": {
+      "type": "boolean"
+    },
+    "checked": {
+      "type": "boolean"
+    },
+    "options": {
+      "type": "array"
+    },
+    "visibilityId": {
+      "type": "string"
+    },
+    "visibilityValue": {
+      "type": "string"
+    }
+  },
+  "supports": {
+    "className": false,
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true
+    },
+    "color": {
+      "gradients": true,
+      "link": true,
+      "__experimentalDefaultControls": {
+        "background": true,
+        "text": true
+      }
+    },
+    "html": false,
+    "shadow": true,
+    "spacing": {
+      "margin": true,
+      "padding": true,
+      "__experimentalDefaultControls": {
+        "margin": false,
+        "padding": true
+      }
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontFamily": true,
+      "__experimentalTextDecoration": true,
+      "__experimentalFontStyle": true,
+      "__experimentalFontWeight": true,
+      "__experimentalLetterSpacing": true,
+      "__experimentalTextTransform": true,
+      "__experimentalWritingMode": true,
+      "__experimentalDefaultControls": {
+        "fontSize": true
+      }
+    },
+    "interactivity": {
+      "clientNavigation": true
+    }
+  },
+  "textdomain": "easy-architect",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css"
+}

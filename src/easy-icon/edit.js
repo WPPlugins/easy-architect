@@ -1,5 +1,5 @@
 /* --- WordPress Core Imports --- */
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { useRef, useEffect, useState } from '@wordpress/element';
 import { useBlockProps, InspectorControls, BlockControls, PanelColorSettings } from '@wordpress/block-editor';
 import { useSelect } from '@wordpress/data';

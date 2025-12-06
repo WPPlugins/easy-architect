@@ -21,7 +21,7 @@ export default function EasyImageControl({
 }) {
     // Get the current imageObj from the editor store
     const { imageObj } = useSelect((select) => ({
-        imageObj: select('core').getMedia(value),
+        imageObj: select('core').getEntityRecord('postType', 'attachment', value),
     }), [value]);
 
     // Always set a new id to refresh bound easy images

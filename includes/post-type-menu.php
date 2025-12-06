@@ -212,47 +212,44 @@ class EAAR_Post_Type_Menu {
      * @return integer
      */
     function process_form_submit() {
-        // Unslash all $_POST values at once
-        $_POST = array_map('wp_unslash', $_POST);
-
         // Only process if the correct action is set
-        if ( ! isset($_POST['eaar_action']) || $_POST['eaar_action'] !== 'add_post_type' ) {
+        if (EAAR_Helpers::post('eaar_action') !== 'add_post_type') {
             return;
         }
 
         // Permission check
-        if ( ! current_user_can( 'manage_options' ) ) {
+        if (!current_user_can('manage_options')) {
             $this->_message = [
                 'code' => 'permission_error',
-                'message' => __( 'You do not have sufficient permissions to access this page.', 'easy-architect' )                
+                'message' => __('You do not have sufficient permissions to access this page.', 'easy-architect')                
             ];
             return;
         }
 
         // Nonce check for security
-        if ( ! ( isset($_POST[ 'eaar_wpnonce' ]) && wp_verify_nonce( sanitize_text_field( $_POST[ 'eaar_wpnonce' ] ), 'eaar_add_post_type' ) ) ) {
+        if (!wp_verify_nonce(EAAR_Helpers::post('eaar_wpnonce'), 'eaar_add_post_type')) {
             $this->_message = [
                 'code' => 'nonce_error',
-                'message' => __( 'Nonce verification failed. Please try again.', 'easy-architect' )                
+                'message' => __('Nonce verification failed. Please try again.', 'easy-architect')                
             ];
             return;
         }
 
         // Validate required fields
-        $name = isset( $_POST[ 'post-type-name' ]) ? sanitize_text_field( $_POST[ 'post-type-name' ] ) : '';
+        $name = EAAR_Helpers::post('post-type-name');
         if (empty($name) || strlen($name) > 20) {
             $this->_message = [
                 'code' => 'name_error',
-                'message' => __( 'Post Type Name is required. (Max: 20 Chars)', 'easy-architect' )                
+                'message' => __('Post Type Name is required. (Max: 20 Chars)', 'easy-architect')                
             ];
             return;
         }
 
-        $singular_name = isset( $_POST[ 'post-type-singular-name' ] ) ? sanitize_text_field( $_POST[ 'post-type-singular-name' ] ) : '';
+        $singular_name = EAAR_Helpers::post('post-type-singular-name');
         if (empty($singular_name) || strlen($singular_name) > 20) {
             $this->_message = [
                 'code' => 'singular_name_error',
-                'message' => __( 'Post Type Singular Name is required. (Max: 20 Chars)', 'easy-architect' )                
+                'message' => __('Post Type Singular Name is required. (Max: 20 Chars)', 'easy-architect')                
             ];
             return;
         }
@@ -262,13 +259,13 @@ class EAAR_Post_Type_Menu {
         if ($post_type_slug === false) {
              $this->_message = [
                 'code' => 'slug_error',
-                'message' => __( 'Invalid Post Type.', 'easy-architect' )                
+                'message' => __('Invalid Post Type.', 'easy-architect')                
             ];
             return;
         }
 
-        $description = !empty( $_POST[ 'post-type-description' ]) ? sanitize_textarea_field( $_POST[ 'post-type-description' ] ) : null;
-        $menu_icon = !empty( $_POST[ 'post-type-menu-icon' ]) ? sanitize_text_field( $_POST[ 'post-type-menu-icon' ] ) : null;
+        $description = EAAR_Helpers::post('post-type-description', 'textarea', null);
+        $menu_icon = EAAR_Helpers::post('post-type-menu-icon', 'text', null);
 
         // Insert the new post type into the database
         $response = $this->_eaardb->insert_post_type(
@@ -282,13 +279,13 @@ class EAAR_Post_Type_Menu {
         if (is_numeric($response)) {
             $this->_message = [
                 'code' => 'insert_success',
-                'message' => __( 'Post Type added.', 'easy-architect' ),
+                'message' => __('Post Type added.', 'easy-architect'),
                 'type' => 'success'              
             ];
         } else {
             $this->_message = [
                 'code' => 'insert_error',
-                'message' => __( 'Failed to insert Post Type.', 'easy-architect' )                
+                'message' => __('Failed to insert Post Type.', 'easy-architect')                
             ];
         }
     }

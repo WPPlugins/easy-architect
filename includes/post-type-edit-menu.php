@@ -147,7 +147,8 @@ class EAAR_Post_Type_Edit_Menu {
     public function on_load_post_type_edit_page(): void {
         $this->add_message();
 
-        $post_type_id = isset($_GET['post_type_id']) ? intval($_GET['post_type_id']) : null;
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- post_type_id is used for read-only display, not data modification
+        $post_type_id = EAAR_Helpers::get('post_type_id', 'int');
         if ($post_type_id) {
             $this->_post_type_item = $this->_eaardb->get_post_type_by_id($post_type_id);
             if ( ! $this->_post_type_item ) {
@@ -372,6 +373,7 @@ class EAAR_Post_Type_Edit_Menu {
             'revisions'     => __('Revisions', 'easy-architect'),
             'page-attributes' => __('Page Attributes', 'easy-architect'),
             'post-formats'  => __('Post Formats', 'easy-architect'),
+            'notes'         => __('Notes', 'easy-architect'),
         ];
         if (!is_array($selected_supports)) {
             $selected_supports = array_map('trim', explode(',', $selected_supports));
@@ -554,55 +556,54 @@ class EAAR_Post_Type_Edit_Menu {
      * @since 1.0.0
      */
     public function process_form_submit(): void {
-        // Unslash all $_POST values at once
-        $_POST = array_map('wp_unslash', $_POST);
-
-        if (
-            !isset($_POST['action']) ||
-            $_POST['action'] !== 'eaar_edit_post_type' ||
-            !isset($_POST['post_type_id'])
-        ) {
+        // Check if this is our form submission
+        if (EAAR_Helpers::post('action') !== 'eaar_edit_post_type') {
             return;
         }
 
-        if ( ! current_user_can( 'manage_options' ) ) {
+        // Permission check
+        if (!current_user_can('manage_options')) {
             $this->_message = [
                 'code' => 'permission_error',
-                'message' => __( 'You do not have sufficient permissions to access this page.', 'easy-architect' )                
+                'message' => __('You do not have sufficient permissions to access this page.', 'easy-architect')                
             ];
             return;
         }
 
-        if (
-            !isset($_POST['eaar_wpnonce']) ||
-            !wp_verify_nonce(sanitize_text_field($_POST['eaar_wpnonce']), 'eaar_edit_post_type')
-        ) {
+        // Nonce verification
+        if (!wp_verify_nonce(EAAR_Helpers::post('eaar_wpnonce'), 'eaar_edit_post_type')) {
             $this->_message = [
                 'code' => 'nonce_error',
-                'message' => __( 'Nonce verification failed. Please try again.', 'easy-architect' )                
+                'message' => __('Nonce verification failed. Please try again.', 'easy-architect')                
             ];
             return;
         }
 
-        $post_type_id = intval($_POST['post_type_id']);
+        $post_type_id = EAAR_Helpers::post('post_type_id', 'int');
 
         // Sanitize and collect all fields
         $fields = [
-            'name'              => isset($_POST['name']) ? sanitize_text_field($_POST['name']) : '',
-            'singular_name'     => isset($_POST['singular_name']) ? sanitize_text_field($_POST['singular_name']) : '',
-            'description'       => isset($_POST['description']) ? sanitize_textarea_field($_POST['description']) : '',
-            'menu_position'     => isset($_POST['menu_position']) && $_POST['menu_position'] !== '' ? intval($_POST['menu_position']) : null,
-            'menu_icon'         => isset($_POST['menu_icon']) ? sanitize_text_field($_POST['menu_icon']) : null,
-            'supports' => isset($_POST['supports']) 
-                ? maybe_serialize(array_map('sanitize_text_field', (array)$_POST['supports'])) 
-                : maybe_serialize(['title']),
-            'capabilities' => isset($_POST['capabilities']) 
-                ? maybe_serialize(array_filter(array_map('sanitize_text_field', (array)$_POST['capabilities']), function($v) { return $v !== ''; })) 
-                : maybe_serialize([]),
+            'name'              => EAAR_Helpers::post('name'),
+            'singular_name'     => EAAR_Helpers::post('singular_name'),
+            'description'       => EAAR_Helpers::post('description', 'textarea'),
+            'menu_position'     => EAAR_Helpers::post('menu_position', 'int', null),
+            'menu_icon'         => EAAR_Helpers::post('menu_icon', 'text', null),
         ];
 
-        $rewrite_slug = isset($_POST['rewrite_slug']) ? sanitize_title($_POST['rewrite_slug']) : '';
-        $post_type_slug = isset($_POST['post_type_slug']) ? sanitize_key($_POST['post_type_slug']) : '';
+        // Handle supports array
+        $supports = EAAR_Helpers::post('supports', 'array', ['title']);
+        $fields['supports'] = maybe_serialize($supports);
+
+        // Handle capabilities array
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce already verified above
+        $capabilities = isset($_POST['capabilities']) && is_array($_POST['capabilities'])
+            ? array_filter(array_map('sanitize_text_field', wp_unslash($_POST['capabilities'])), function($v) { return $v !== ''; })
+            : [];
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
+        $fields['capabilities'] = maybe_serialize($capabilities);
+
+        $rewrite_slug = EAAR_Helpers::post('rewrite_slug');
+        $post_type_slug = EAAR_Helpers::post('post_type_slug', 'key');
 
         // Validate the rewrite slug using the static helper
         if ($rewrite_slug !== '' && $rewrite_slug !== $post_type_slug) {
@@ -620,14 +621,14 @@ class EAAR_Post_Type_Edit_Menu {
             $fields['flush_rewrite_rules'] = 0;
         }
 
-        // Checkbox/boolean fields (right column)
+        // Checkbox/boolean fields
         $bool_fields = [
             'public', 'hierarchical', 'exclude_from_search', 'publicly_queryable', 'show_ui',
             'show_in_menu', 'show_in_nav_menus', 'show_in_admin_bar', 'show_in_rest',
             'has_archive', 'query_var', 'can_export', 'delete_with_user'
         ];
         foreach ($bool_fields as $field) {
-            $fields[$field] = !empty($_POST[$field]) ? 1 : 0;
+            $fields[$field] = EAAR_Helpers::post($field, 'bool', false) ? 1 : 0;
         }
 
         $success = $this->_eaardb->update_post_type($post_type_id, $fields);
@@ -635,13 +636,13 @@ class EAAR_Post_Type_Edit_Menu {
         if ($success) {
             $this->_message = [
                 'code' => 'update_success',
-                'message' => __( 'Settings saved.', 'easy-architect' ),
+                'message' => __('Settings saved.', 'easy-architect'),
                 'type' => 'success'              
             ];
         } else {
             $this->_message = [
                 'code' => 'update_error',
-                'message' => __( 'Failed to update Post Type.', 'easy-architect' )                
+                'message' => __('Failed to update Post Type.', 'easy-architect')                
             ];
         }
     }

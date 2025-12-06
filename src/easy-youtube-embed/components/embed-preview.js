@@ -1,7 +1,7 @@
 /**
  * WordPress dependencies
  */
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 import { SandBox } from '@wordpress/components';
 import { useState, useEffect } from '@wordpress/element';
 import { BlockControls } from '@wordpress/block-editor';

@@ -100,7 +100,8 @@ class EAAR_Meta_List_Table extends WP_List_Table {
         $primary  = 'label';
         $this->_column_headers = [$columns, $hidden, $sortable, $primary];
 
-        $search = isset($_POST['s']) ? sanitize_text_field(wp_unslash($_POST['s'])) : '';
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Search parameter is safe for filtering display data
+        $search = EAAR_Helpers::post('s');
 
         $total_items = $this->_eaardb->get_meta_total_items($this->_post_type_slug, $search);
 
@@ -159,6 +160,7 @@ class EAAR_Meta_List_Table extends WP_List_Table {
      */
     public function column_label($item) {
         $nonce = wp_create_nonce('eaar_row_action');
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Reading request parameters to build URL, not processing form data
         $args = [
             'page'     => isset($_REQUEST['page']) ? sanitize_text_field(wp_unslash($_REQUEST['page'])) : '',
             'meta_id'  => esc_attr($item['meta_id']),
@@ -167,6 +169,7 @@ class EAAR_Meta_List_Table extends WP_List_Table {
         if (isset($_REQUEST['post_type'])) {
             $args['post_type'] = sanitize_text_field(wp_unslash($_REQUEST['post_type']));
         }
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
 
         $actions = [
             'delete' => sprintf(

@@ -1,0 +1,11 @@
+.wp-block-easy-architect-easy-form {
+	& input, textarea, select, button {
+		cursor: initial;
+	}
+
+	& .block-list-appender {
+		flex: 1 1 100%;
+		min-width: 100%;
+		max-width: 100%;
+	}
+}

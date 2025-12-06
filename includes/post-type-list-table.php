@@ -104,7 +104,8 @@ class EAAR_Post_Type_List_Table extends WP_List_Table {
         $primary  = 'name';
         $this->_column_headers = [$columns, $hidden, $sortable, $primary];
 
-        $search = isset($_POST['s']) ? sanitize_text_field(wp_unslash($_POST['s'])) : '';
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Search parameter is safe for filtering display data
+        $search = EAAR_Helpers::post('s');
 
         $total_items = $this->_eaardb->get_post_type_total_items($search);
 
@@ -118,14 +119,17 @@ class EAAR_Post_Type_List_Table extends WP_List_Table {
             'total_pages' => ceil($total_items / $per_page)
         ]);
 
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reading GET parameters for table sorting, validated against allowlist
         $allowed_orderby = ['name', 'post_type_slug', 'count'];
-        $orderby = !empty($_GET['orderby']) ? $_GET['orderby'] : 'post_type_id';
+        $orderby = EAAR_Helpers::get('orderby');
         if (!in_array($orderby, $allowed_orderby, true)) {
             $orderby = 'post_type_id';
         }
-        $order = (!empty($_GET['order']) && in_array(strtolower($_GET['order']), ['asc', 'desc'], true))
-            ? strtolower($_GET['order'])
-            : 'asc';
+        
+        $order = EAAR_Helpers::get('order');
+        if (!in_array(strtolower($order), ['asc', 'desc'], true)) {
+            $order = 'asc';
+        }
 
         $this->items = $this->_eaardb->get_post_types_for_settings(
             $orderby,
@@ -173,8 +177,12 @@ class EAAR_Post_Type_List_Table extends WP_List_Table {
      */
     public function column_name($item) {
         $nonce = wp_create_nonce('eaar_row_action');
+        
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reading request parameter to build URL, not processing form data
+        $page = EAAR_Helpers::get('page');
+        
         $args = [
-            'page'         => isset($_REQUEST['page']) ? sanitize_text_field(wp_unslash($_REQUEST['page'])) : '',
+            'page'         => $page,
             'post_type_id' => esc_attr($item['post_type_id']),
             '_wpnonce'     => $nonce
         ];
@@ -206,8 +214,9 @@ class EAAR_Post_Type_List_Table extends WP_List_Table {
      * @return void
      */
     function process_actions(): void {
-        $action = sanitize_text_field($_GET['action'] ?? '');
-        $item_id = isset($_GET['post_type_id']) ? intval($_GET['post_type_id']) : 0;
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce verified below before processing
+        $action = EAAR_Helpers::get('action');
+        $item_id = EAAR_Helpers::get('post_type_id', 'int');
 
         // Only process edit action for post types (delete is handled by modal)
         if ($action !== 'edit' || !$item_id) {
@@ -215,13 +224,8 @@ class EAAR_Post_Type_List_Table extends WP_List_Table {
         }
 
         // Verify nonce for security
-        if (
-            !isset($_GET['_wpnonce']) ||
-            !wp_verify_nonce(
-                sanitize_text_field($_GET['_wpnonce']),
-                'eaar_row_action'
-            )
-        ) {
+        $nonce = EAAR_Helpers::get('_wpnonce');
+        if (!$nonce || !wp_verify_nonce($nonce, 'eaar_row_action')) {
             wp_die(esc_html__('Security check failed!', 'easy-architect'));
         }
 
@@ -231,7 +235,7 @@ class EAAR_Post_Type_List_Table extends WP_List_Table {
             'post_type_id' => $item_id
         ], admin_url('admin.php'));
 
-        wp_redirect($url);
+        wp_safe_redirect($url);
         exit;
     }
 

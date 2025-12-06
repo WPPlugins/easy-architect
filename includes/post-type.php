@@ -92,7 +92,7 @@ class EAAR_Post_Type {
             $labels = $this->generate_labels_from_core( $item->singular_name, $item->name );
 
             // Unserialize array fields if needed
-            $supports     = !empty($item->supports)     ? maybe_unserialize($item->supports)     : array();
+            $supports     = $this->normalize_supports($item->supports);
             $taxonomies   = !empty($item->taxonomies)   ? maybe_unserialize($item->taxonomies)   : array();
             $capabilities = !empty($item->capabilities) ? maybe_unserialize($item->capabilities) : array();
             $rewrite_slug = !empty($item->rewrite_slug) ? $item->rewrite_slug : $item->post_type_slug;
@@ -100,7 +100,7 @@ class EAAR_Post_Type {
             $args = array(
                 'labels'                => $labels,
                 'description'           => $item->description,
-                'public'                => $item->public,
+                'public'                => $item->public === "1" ? true : false,
                 'hierarchical'          => $item->hierarchical === "1" ? true : false,
                 'exclude_from_search'   => $item->exclude_from_search === "1" ? true : false,
                 'publicly_queryable'    => $item->publicly_queryable === "1" ? true : false,
@@ -168,6 +168,29 @@ class EAAR_Post_Type {
     }
 
     /**
+     * Normalize the supports array for custom post type registration.
+     *
+     * Converts the serialized supports value to an array and handles special cases,
+     * such as when both 'editor' and 'notes' are selected, to ensure correct
+     * registration format for WordPress.
+     *
+     * @since 1.2.0
+     * @param string $raw_supports The serialized supports value from the database.
+     * @return array The normalized supports array for register_post_type().
+     */
+    private function normalize_supports(string $raw_supports): array {
+        $supports = maybe_unserialize($raw_supports);
+        if (!is_array($supports)) {
+            return [];
+        }
+        if (in_array('editor', $supports) && in_array('notes', $supports)) {
+            $supports = array_diff($supports, ['notes']);
+            $supports['editor'] = ['notes' => true];
+        }
+        return $supports;
+    }
+
+    /**
      * Generate custom post type labels based on the current locale's "post" labels,
      * replacing the core singular/plural with the user's input.
      *
@@ -178,7 +201,7 @@ class EAAR_Post_Type {
      */
     public function generate_labels_from_core( string $user_singular, string $user_plural ): array {
         // Get the translated labels for the built-in "post" post type
-        $core_labels = get_post_type_labels( get_post_type_object( 'post' ) );
+        $core_labels = get_post_type_object( 'post' )->labels;
 
         // Find the core singular and plural
         $core_singular = $core_labels->singular_name;
@@ -220,8 +243,8 @@ class EAAR_Post_Type {
      * @return void
      */
     public function load_meta_data_for_list_table(): void {
-        // Get post_type from the URL query parameter
-        $post_type = isset($_GET['post_type']) ? sanitize_key(wp_unslash($_GET['post_type'])) : 'post';
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- post_type parameter only used to filter displayed columns, not for data modification
+        $post_type = EAAR_Helpers::get('post_type', 'key', 'post');
         
         if (!(in_array($post_type, $this->_custom_post_type_slugs) || $post_type === 'post')) {
             return;
@@ -326,13 +349,16 @@ class EAAR_Post_Type {
                 continue;
             }
 
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Taxonomy filter parameter only used to filter displayed posts, not for data modification
+            $selected_term = EAAR_Helpers::get($tax_obj->name, 'text', '0');
+
             $args = array(
                 'show_option_all' => $tax_obj->labels->all_items,
                 'taxonomy' => $tax_obj->name,
                 'name' => $tax_obj->name,
                 'value_field' => 'slug',
                 'orderby' => 'name',
-                'selected' => isset($_REQUEST[$tax_obj->name]) ? sanitize_text_field(wp_unslash($_REQUEST[$tax_obj->name])) : '0',
+                'selected' => $selected_term,
                 'hierarchical' => $tax_obj->hierarchical,
                 'show_count' => true,
                 'hide_empty' => true,

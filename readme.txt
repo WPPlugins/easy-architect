@@ -3,7 +3,7 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              custom post type, meta, custom fields, templates, block bindings
 Tested up to:      6.9
-Stable tag:        1.1.12
+Stable tag:        1.2.0
 Requires at least: 6.7
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
@@ -26,14 +26,15 @@ Whether for a movie database, portfolio, or any custom content, Easy Architect g
 * Enhanced Group block: hide groups if meta fields are empty for dynamic layouts
 * Drag & drop meta field ordering and intuitive admin UI
 * Compatibility with WordPress core blocks and block bindings
-* Easy Icon block: morph icons with curvature, repeat, partial fill, and color controls
-* Easy Image block: aspect ratio, lightbox, overlay, captions, and meta connection
+* Easy Form Block: Build contact forms instantly with full layout flexibility, conditional fields, and built-in spam protection, all within the editor.
 * Easy Gallery block: responsive grid galleries from an Easy Image template with meta connection
-* Easy Date & Time block: flexible formatting, relative time, and meta field binding
+* Easy Image block: aspect ratio, lightbox, overlay, captions, and meta connection
 * Easy Glyph block: pick glyphs from any installed font (perfect for dashicons or material symbols)
 * Easy Accordion block: collapsible content with adjustable animation speed and timing
 * Easy YouTube Embed block: GDPR/DSGVO compliant with local thumbnail caching and start time support
 * Easy iFrame Embed block: GDPR/DSGVO compliant wrapper for any external content
+* Easy Icon block: morph icons with curvature, repeat, partial fill, and color controls
+* Easy Date & Time block: flexible formatting, relative time, and meta field binding
 * Easy Buttons container block with fixed positioning and Easy Button block featuring smart anchor link detection, smooth scroll behavior, and hover effects.
 * Responsive visibility controls: show/hide any block on mobile, tablet, or desktop with intuitive toggle buttons
 * Clean, minimal, and fast—feels like a native part of WordPress
@@ -68,6 +69,10 @@ The curvature slider morphs icons from geometric to organic shapes, giving you i
 8. Easy Accordion Block with Easy Glyph Picker.
 
 == Changelog ==
+
+= 1.2.0 =
+* NEW: Easy Form Block – build contact forms instantly with full layout flexibility, conditional fields, and built-in spam protection, all within the editor.
+* NEW: Added support for the Editor's "Notes" feature for custom post types (WordPress 6.9+)
 
 = 1.1.12 =
 * Optimized: Easy Embed Blocks work in flex layouts - and support typography.

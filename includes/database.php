@@ -53,6 +53,25 @@ class EAAR_Database {
     }
 
     /**
+     * Log database errors to WordPress debug log.
+     * 
+     * Only logs when WP_DEBUG_LOG is enabled to avoid phpcs warnings
+     * about error_log in production.
+     *
+     * @since 1.2.0
+     * @access private
+     * 
+     * @param string $message The error message to log.
+     * @return void
+     */
+    private function log_error( $message ): void {
+        if ( defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
+            // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Logging is intentional for debugging database issues
+            error_log( 'EAAR: ' . $message );
+        }
+    }
+
+    /**
      * Create all necessary database tables.
      *
      * Uses dbDelta for safe table creation and updates.
@@ -132,7 +151,7 @@ class EAAR_Database {
         );
         
         if ( $result === false ) {
-            error_log( 'EAAR: Failed to drop database tables: ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to drop database tables: ' . $this->_wpdb->last_error );
         }
     }
 
@@ -174,6 +193,7 @@ class EAAR_Database {
         $result = $this->_wpdb->insert(
             $this->_meta_table,
             array(
+                // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- meta_key is the primary field for our custom meta table, not wp_postmeta
                 'meta_key'        => $meta_key,
                 'post_type_slug'  => $post_type_slug,
                 'label'           => $label,
@@ -184,7 +204,7 @@ class EAAR_Database {
         );
 
         if ( $result === false ) {
-            error_log( 'EAAR: Failed to insert meta field: ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to insert meta field: ' . $this->_wpdb->last_error );
             return false;
         }
 
@@ -216,7 +236,7 @@ class EAAR_Database {
         );
         
         if ( $result === null ) {
-            error_log( 'EAAR: Database error in is_meta_valid: ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Database error in is_meta_valid: ' . $this->_wpdb->last_error );
             return false;
         }
         
@@ -240,7 +260,7 @@ class EAAR_Database {
         );
         
         if ( $result === null && ! empty( $this->_wpdb->last_error ) ) {
-            error_log( 'EAAR: Failed to get meta fields: ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to get meta fields: ' . $this->_wpdb->last_error );
         }
         
         return $result;
@@ -266,7 +286,7 @@ class EAAR_Database {
         );
         
         if ( $result === null ) {
-            error_log( 'EAAR: Failed to get meta fields by post type: ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to get meta fields by post type: ' . $this->_wpdb->last_error );
             return array();
         }
         
@@ -292,7 +312,7 @@ class EAAR_Database {
         );
         
         if ( $result === null && ! empty( $this->_wpdb->last_error ) ) {
-            error_log( 'EAAR: Failed to get meta field by ID: ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to get meta field by ID: ' . $this->_wpdb->last_error );
         }
         
         return $result;
@@ -354,7 +374,7 @@ class EAAR_Database {
         }
 
         if ( $result === null ) {
-            error_log( 'EAAR: Failed to get meta for settings: ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to get meta for settings: ' . $this->_wpdb->last_error );
             return array();
         }
 
@@ -393,7 +413,7 @@ class EAAR_Database {
         }
         
         if ( $result === null ) {
-            error_log( 'EAAR: Failed to get meta total items count: ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to get meta total items count: ' . $this->_wpdb->last_error );
             return 0;
         }
         
@@ -430,7 +450,7 @@ class EAAR_Database {
         );
 
         if ( $result === false ) {
-            error_log( 'EAAR: Failed to update meta ID ' . $meta_id . ': ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to update meta ID ' . $meta_id . ': ' . $this->_wpdb->last_error );
             return false;
         }
 
@@ -480,7 +500,7 @@ class EAAR_Database {
 
         if ( is_null( $meta_key ) ) {
             if ( ! empty( $this->_wpdb->last_error ) ) {
-                error_log( 'EAAR: Database error getting meta_key for deletion: ' . $this->_wpdb->last_error );
+                $this->log_error( 'EAAR: Database error getting meta_key for deletion: ' . $this->_wpdb->last_error );
             }
             return false;
         }
@@ -493,26 +513,26 @@ class EAAR_Database {
         );
 
         if ( $result === false ) {
-            error_log( 'EAAR: Failed to delete meta field ID ' . $meta_id . ': ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to delete meta field ID ' . $meta_id . ': ' . $this->_wpdb->last_error );
             return false;
         }
 
         // Handle user data deletion if requested
         if ( $delete_user_data ) {
             $user_data_result = $this->_wpdb->delete(
-                $this->_wpdb->prefix . 'postmeta',
-                array( 'meta_key' => $meta_key ),
+                $this->_wpdb->prefix . 'postmeta',  
+                array( 'meta_key' => $meta_key ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Deletion by meta_key is necessary when removing meta field definition
                 array( '%s' )
             );
             
             if ( $user_data_result === false ) {
-                error_log( 'EAAR: Failed to delete user data for meta_key ' . $meta_key . ': ' . $this->_wpdb->last_error );
+                $this->log_error( 'EAAR: Failed to delete user data for meta_key ' . $meta_key . ': ' . $this->_wpdb->last_error );
                 // Don't return false since the main meta field was deleted successfully
             }
             
-            error_log( "EAAR: Deleted meta field '$meta_key' and all user data" );
+            $this->log_error( "EAAR: Deleted meta field '$meta_key' and all user data" );
         } else {
-            error_log( "EAAR: Deleted meta field '$meta_key' but preserved user data" );
+            $this->log_error( "EAAR: Deleted meta field '$meta_key' but preserved user data" );
         }
 
         return true;
@@ -618,7 +638,7 @@ class EAAR_Database {
         );
 
         if ( $result === false ) {
-            error_log( 'EAAR: Failed to insert post type: ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to insert post type: ' . $this->_wpdb->last_error );
             return false;
         }
 
@@ -647,7 +667,7 @@ class EAAR_Database {
         );
         
         if ( $result === null ) {
-            error_log( 'EAAR: Database error in is_post_type_valid: ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Database error in is_post_type_valid: ' . $this->_wpdb->last_error );
             return false;
         }
         
@@ -671,7 +691,7 @@ class EAAR_Database {
         );
         
         if ( $result === null && ! empty( $this->_wpdb->last_error ) ) {
-            error_log( 'EAAR: Failed to get post types: ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to get post types: ' . $this->_wpdb->last_error );
         }
         
         return $result;
@@ -733,7 +753,7 @@ class EAAR_Database {
         }
 
         if ( $result === null ) {
-            error_log( 'EAAR: Failed to get post types for settings: ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to get post types for settings: ' . $this->_wpdb->last_error );
             return array();
         }
 
@@ -759,7 +779,7 @@ class EAAR_Database {
         );
         
         if ( $result === null && ! empty( $this->_wpdb->last_error ) ) {
-            error_log( 'EAAR: Failed to get post type by ID: ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to get post type by ID: ' . $this->_wpdb->last_error );
         }
         
         return $result;
@@ -794,7 +814,7 @@ class EAAR_Database {
         }
         
         if ( $result === null ) {
-            error_log( 'EAAR: Failed to get post type total items count: ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to get post type total items count: ' . $this->_wpdb->last_error );
             return 0;
         }
         
@@ -819,7 +839,7 @@ class EAAR_Database {
         );
         
         if ( $result === null ) {
-            error_log( 'EAAR: Failed to count posts by post type: ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to count posts by post type: ' . $this->_wpdb->last_error );
             return 0;
         }
         
@@ -874,7 +894,7 @@ class EAAR_Database {
         );
 
         if ( $result === false ) {
-            error_log( 'EAAR: Failed to update post type ID ' . $post_type_id . ': ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to update post type ID ' . $post_type_id . ': ' . $this->_wpdb->last_error );
             return false;
         }
 
@@ -901,7 +921,7 @@ class EAAR_Database {
         );
 
         if ( $result === false ) {
-            error_log( 'EAAR: Failed to update post type flush setting for ID ' . $post_type_id . ': ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to update post type flush setting for ID ' . $post_type_id . ': ' . $this->_wpdb->last_error );
         }
     }
 
@@ -929,7 +949,7 @@ class EAAR_Database {
 
         if ( is_null( $post_type_slug ) ) {
             if ( ! empty( $this->_wpdb->last_error ) ) {
-                error_log( 'EAAR: Database error getting post_type_slug for deletion: ' . $this->_wpdb->last_error );
+                $this->log_error( 'EAAR: Database error getting post_type_slug for deletion: ' . $this->_wpdb->last_error );
             }
             return false;
         }
@@ -942,7 +962,7 @@ class EAAR_Database {
         );
 
         if ( $result === false ) {
-            error_log( 'EAAR: Failed to delete post type ID ' . $post_type_id . ': ' . $this->_wpdb->last_error );
+            $this->log_error( 'EAAR: Failed to delete post type ID ' . $post_type_id . ': ' . $this->_wpdb->last_error );
             return false;
         }
 
@@ -974,11 +994,11 @@ class EAAR_Database {
             );
 
             if ( $deleted_meta_count === false ) {
-                error_log( 'EAAR: Failed to delete meta fields for post type ' . $post_type_slug . ': ' . $this->_wpdb->last_error );
+                $this->log_error( 'EAAR: Failed to delete meta fields for post type ' . $post_type_slug . ': ' . $this->_wpdb->last_error );
                 $deleted_meta_count = 0;
             }
 
-            error_log( "EAAR: Deleted post type '$post_type_slug' with $deleted_posts_count posts and $deleted_meta_count meta fields" );
+            $this->log_error( "EAAR: Deleted post type '$post_type_slug' with $deleted_posts_count posts and $deleted_meta_count meta fields" );
         } else {
             // Log what we're preserving
             $orphaned_posts = $this->_wpdb->get_var(
@@ -997,7 +1017,7 @@ class EAAR_Database {
                 )
             );
             
-            error_log( "EAAR: Deleted post type '$post_type_slug' but preserved $orphaned_posts posts and $orphaned_meta meta fields" );
+            $this->log_error( "EAAR: Deleted post type '$post_type_slug' but preserved $orphaned_posts posts and $orphaned_meta meta fields" );
         }
         
         return true;

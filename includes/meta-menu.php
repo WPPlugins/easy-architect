@@ -206,40 +206,40 @@ class EAAR_Meta_Menu {
      * @return void
      */
     function process_form_submit($post_type_slug): void {
-        $_POST = array_map('wp_unslash', $_POST);
-
-        if (
-            empty($_POST['eaar_action']) ||
-            $_POST['eaar_action'] !== 'add_meta' ||
-            ! current_user_can('manage_options')
-        ) {
-            if (!current_user_can('manage_options')) {
-                add_settings_error('eaar_meta', 'permission_error', __('You do not have sufficient permissions to access this page.', 'easy-architect'), 'error');
-            }
+        // Check if this is our form submission
+        if (EAAR_Helpers::post('eaar_action') !== 'add_meta') {
             return;
         }
 
-        if (
-            empty($_POST['eaar_wpnonce']) ||
-            !wp_verify_nonce(sanitize_text_field($_POST['eaar_wpnonce']), 'eaar_add_meta')
-        ) {
+        // Permission check
+        if (!current_user_can('manage_options')) {
+            add_settings_error('eaar_meta', 'permission_error', __('You do not have sufficient permissions to access this page.', 'easy-architect'), 'error');
+            return;
+        }
+
+        // Nonce verification
+        if (!wp_verify_nonce(EAAR_Helpers::post('eaar_wpnonce'), 'eaar_add_meta')) {
             add_settings_error('eaar_meta', 'nonce_error', __('Invalid nonce.', 'easy-architect'), 'error');
             return;
         }
 
-        $label = !empty($_POST['meta-label']) ? sanitize_text_field($_POST['meta-label']) : '';
+        // Validate label
+        $label = EAAR_Helpers::post('meta-label');
         if ($label === '') {
             add_settings_error('eaar_meta', 'label_empty', __('Meta label is required.', 'easy-architect'), 'error');
             return;
         }
 
+        // Validate and sanitize type
         $available_types = EAAR_Meta::get_available_types();
-        $type = !empty($_POST['meta-type']) && array_key_exists($_POST['meta-type'], $available_types)
-            ? sanitize_text_field($_POST['meta-type'])
-            : array_key_first($available_types);
+        $type = EAAR_Helpers::post('meta-type');
+        
+        if (!array_key_exists($type, $available_types)) {
+            $type = array_key_first($available_types);
+        }
 
         $meta_key = EAAR_Meta::sanitize_key($post_type_slug . ' ' . $label);
-        $description = !empty($_POST['meta-description']) ? sanitize_textarea_field($_POST['meta-description']) : null;
+        $description = EAAR_Helpers::post('meta-description', 'textarea', null);
 
         /** @var EAAR_Database $eaardb */
         global $eaardb;

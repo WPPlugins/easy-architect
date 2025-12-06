@@ -32,7 +32,7 @@ class EAAR_Easy_Icon {
     /**
      * Create the ratings table if it doesn't exist.
      */
-    public function create_database_tables(): void {
+    private function create_database_tables(): void {
         $charset_collate = $this->_wpdb->get_charset_collate();
 
         $sql = "CREATE TABLE $this->_easy_icon_table (
@@ -61,18 +61,19 @@ class EAAR_Easy_Icon {
      * @param int $instance_id
      * @return array ['average' => float, 'count' => int]
      */
-    public function get_rating($post_id, $instance_id) {
-        $table = $this->_easy_icon_table;
+    public static function get_rating($post_id, $instance_id) {
+        global $wpdb;
+        $table = $wpdb->prefix . 'easy_architect_easy_icon_rating';
         $post_id = intval($post_id);
         $instance_id = intval($instance_id);
 
-        $sql = $this->_wpdb->prepare(
+        $sql = $wpdb->prepare(
             "SELECT SUM(rating * count) AS total, SUM(count) AS total_count
             FROM $table
             WHERE post_id = %d AND instance_id = %d",
             $post_id, $instance_id
         );
-        $row = $this->_wpdb->get_row($sql);
+        $row = $wpdb->get_row($sql);
 
         $average = ($row->total_count > 0) ? ($row->total / $row->total_count) : 0;
         return [
@@ -88,7 +89,7 @@ class EAAR_Easy_Icon {
      * @param int $instance_id
      * @return int Number of rows deleted
      */
-    public function delete_ratings($post_id, $instance_id) {
+    private function delete_ratings($post_id, $instance_id) {
         $table = $this->_easy_icon_table;
         $post_id = intval($post_id);
         $instance_id = intval($instance_id);
@@ -107,9 +108,9 @@ class EAAR_Easy_Icon {
      * @param int|null $instance_id Optional. If set, only consolidate for this instance.
      * @return int Number of consolidated groups (not rows affected)
      */
-    public function consolidate_data_older_than_days($days, $post_id = null, $instance_id = null) {
+    private function consolidate_data_older_than_days($days, $post_id = null, $instance_id = null) {
         $table = $this->_easy_icon_table;
-        $date_limit = date('Y-m-d H:i:s', current_time('timestamp') - ( $days * DAY_IN_SECONDS ));
+        $date_limit = gmdate('Y-m-d H:i:s', current_time('timestamp') - ( $days * DAY_IN_SECONDS ));
 
         $where = "created_at < %s";
         $params = [$date_limit];
@@ -162,7 +163,7 @@ class EAAR_Easy_Icon {
      * @param array $data
      * @return int|false Rows updated or false on failure
      */
-    public function update_rating($id, $data) {
+    private function update_rating($id, $data) {
         $table = $this->_easy_icon_table;
         return $this->_wpdb->update($table, $data, ['id' => intval($id)]);
     }
@@ -175,7 +176,7 @@ class EAAR_Easy_Icon {
      * @param float $rating
      * @return int|false Inserted row ID on success, false on failure
      */
-    public function insert_rating($post_id, $instance_id, $rating) {
+    private function insert_rating($post_id, $instance_id, $rating) {
         $table = $this->_easy_icon_table;
         $remote_addr = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
         $ip_hash = md5($remote_addr);
@@ -228,7 +229,7 @@ class EAAR_Easy_Icon {
      * @param string $ip_hash
      * @return bool
      */
-    public function is_rating_valid($post_id, $instance_id, $ip_hash) {
+    private function is_rating_valid($post_id, $instance_id, $ip_hash) {
         $table = $this->_easy_icon_table;
         $recent = $this->_wpdb->get_var(
             $this->_wpdb->prepare(
@@ -245,7 +246,7 @@ class EAAR_Easy_Icon {
      *
      * @return int Next available instance_id (starting from 1)
      */
-    public function get_next_free_instance_id() {
+    private function get_next_free_instance_id() {
         $table = $this->_easy_icon_table;
         $sql = "SELECT MAX(instance_id) AS max_instance_id FROM $table";
         $max = $this->_wpdb->get_var($sql);
@@ -258,7 +259,7 @@ class EAAR_Easy_Icon {
      * @param int $instance_id
      * @return void
      */
-    public function reserve_instance_id($instance_id) {
+    private function reserve_instance_id($instance_id) {
         $table = $this->_easy_icon_table;
         $this->_wpdb->insert($table, [
             'post_id'     => 0, // Not set yet
@@ -339,7 +340,7 @@ class EAAR_Easy_Icon {
         $this->insert_rating($post_id, $instance_id, $new_rating);
 
         // Get updated stats
-        $stats = $this->get_rating($post_id, $instance_id);
+        $stats = self::get_rating($post_id, $instance_id);
 
         return rest_ensure_response([
             'success' => true,
@@ -358,7 +359,7 @@ class EAAR_Easy_Icon {
     public function handle_get_rating($request) {
         $post_id = intval($request['post_id']);
         $instance_id = intval($request['instance_id']);
-        $stats = $this->get_rating($post_id, $instance_id);
+        $stats = self::get_rating($post_id, $instance_id);
 
         return rest_ensure_response([
             'success' => true,

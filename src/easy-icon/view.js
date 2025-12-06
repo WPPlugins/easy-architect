@@ -1,4 +1,4 @@
-const { __ } = wp.i18n;
+const { __, sprintf } = wp.i18n;
 
 /**
  * RatingBlock class
@@ -259,7 +259,10 @@ class RatingBlock {
                 this.#showRateMeButton(response.message || __('Unknown error!', 'easy-architect'), 'sad', false);
             }
         })
-            .catch(() => {
+        .catch((error) => {
+            // Log for debugging - only visible in browser console
+            console.error('Easy Architect: Rating submission failed', error);
+            
             this.#animateToRating(this.#viewRatingValue, this.#ratingValue);
             this.#showRateMeButton(__('Unknown error!', 'easy-architect'), 'sad', false);
             this.#hasRated = false;

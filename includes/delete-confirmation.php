@@ -131,11 +131,13 @@ class EAAR_Delete_Confirmation {
      * @return void
      */
     private function verify_delete_request(): void {
-        if (!isset($_POST['nonce'])) {
+        $nonce = EAAR_Helpers::post('nonce');
+        
+        if (empty($nonce)) {
             throw new Exception('No security nonce provided');
         }
         
-        if (!wp_verify_nonce(sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'eaar_delete')) {
+        if (!wp_verify_nonce($nonce, 'eaar_delete')) {
             throw new Exception('Security verification failed');
         }
     }
@@ -150,23 +152,22 @@ class EAAR_Delete_Confirmation {
      * @return array Sanitized request data.
      */
     private function sanitize_delete_request(): array {
-        // Check required fields
-        if (!isset($_POST['item_type']) || !isset($_POST['item_ids'])) {
-            throw new Exception('Missing required fields');
-        }
+        $item_type = EAAR_Helpers::post('item_type');
         
-        $item_type = sanitize_text_field(wp_unslash($_POST['item_type']));
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce verified in verify_delete_request()
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized on next line
+        $raw_item_ids = isset($_POST['item_ids']) ? wp_unslash($_POST['item_ids']) : null;
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
         
         // Handle item_ids as either array or string from URLSearchParams
-        $raw_item_ids = wp_unslash($_POST['item_ids']);
         $item_ids = is_array($raw_item_ids) 
             ? array_map('intval', $raw_item_ids)
-            : [intval($raw_item_ids)];
+            : ($raw_item_ids ? [intval($raw_item_ids)] : []);
         
-        $keep_data = !empty($_POST['keep_data']);
+        $keep_data = EAAR_Helpers::post('keep_data', 'bool', false);
         
         // Validate data
-        if (empty($item_ids) || !in_array($item_type, ['meta', 'post_type'])) {
+        if (empty($item_type) || empty($item_ids) || !in_array($item_type, ['meta', 'post_type'], true)) {
             throw new Exception('Invalid request data provided');
         }
         

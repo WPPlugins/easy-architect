@@ -28,9 +28,9 @@ export default function EasyGalleryControl({
     
     // Get image objects from the editor store
     const { imageObjects } = useSelect((select) => {
-        const { getMedia } = select('core');
+        const { getEntityRecord } = select('core');
         return {
-            imageObjects: imageIds.map(id => getMedia(id)).filter(Boolean)
+            imageObjects: imageIds.map(id => getEntityRecord('postType', 'attachment', id)).filter(Boolean)
         };
     }, [imageIds]);
 

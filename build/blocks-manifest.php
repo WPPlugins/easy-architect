@@ -382,6 +382,426 @@ return array(
 		'style' => 'file:./style-index.css',
 		'render' => 'file:./render.php'
 	),
+	'easy-form' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'easy-architect/easy-form',
+		'version' => '1.0.0',
+		'title' => 'Easy Form',
+		'category' => 'widgets',
+		'icon' => 'feedback',
+		'description' => 'Add a Form Element.',
+		'example' => array(
+			
+		),
+		'attributes' => array(
+			'formId' => array(
+				'type' => 'string'
+			),
+			'name' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'email' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'collectSpam' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'spamEmail' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'supports' => array(
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'anchor' => true,
+			'ariaLabel' => true,
+			'html' => false,
+			'background' => array(
+				'backgroundImage' => true,
+				'backgroundSize' => true,
+				'__experimentalDefaultControls' => array(
+					'backgroundImage' => true
+				)
+			),
+			'color' => array(
+				'gradients' => true,
+				'heading' => true,
+				'button' => true,
+				'link' => true,
+				'__experimentalDefaultControls' => array(
+					'background' => true,
+					'text' => true
+				)
+			),
+			'shadow' => true,
+			'spacing' => array(
+				'margin' => array(
+					'top',
+					'bottom'
+				),
+				'padding' => true,
+				'blockGap' => true,
+				'__experimentalDefaultControls' => array(
+					'padding' => true,
+					'blockGap' => true
+				)
+			),
+			'dimensions' => array(
+				'minHeight' => true
+			),
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true,
+				'__experimentalDefaultControls' => array(
+					'color' => true,
+					'radius' => true,
+					'style' => true,
+					'width' => true
+				)
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalTextDecoration' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true
+				)
+			),
+			'layout' => array(
+				'default' => array(
+					'type' => 'flex',
+					'orientation' => 'vertical',
+					'justifyContent' => 'stretch',
+					'flexWrap' => 'nowrap'
+				),
+				'allowSizingOnChildren' => true,
+				'allowSwitching' => false
+			),
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'styles' => array(
+			array(
+				'name' => 'default',
+				'label' => 'Default',
+				'isDefault' => true
+			),
+			array(
+				'name' => 'display',
+				'label' => 'Display'
+			)
+		),
+		'textdomain' => 'easy-architect',
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css',
+		'viewScript' => 'file:./view.js',
+		'render' => 'file:./render.php'
+	),
+	'easy-form-field' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'easy-architect/easy-form-field',
+		'version' => '1.0.0',
+		'title' => 'Field',
+		'category' => 'widgets',
+		'icon' => 'excerpt-view',
+		'description' => 'Add a field with label and input to your Easy Form.',
+		'example' => array(
+			
+		),
+		'allowedBlocks' => array(
+			'easy-architect/easy-form-label',
+			'easy-architect/easy-form-input',
+			'core/paragraph',
+			'core/group'
+		),
+		'supports' => array(
+			'anchor' => true,
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			),
+			'color' => array(
+				'gradients' => true,
+				'link' => true,
+				'__experimentalDefaultControls' => array(
+					'background' => true,
+					'text' => true
+				)
+			),
+			'shadow' => true,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'blockGap' => true,
+				'__experimentalDefaultControls' => array(
+					'margin' => false,
+					'padding' => true,
+					'blockGap' => true
+				)
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalTextDecoration' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalWritingMode' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true
+				)
+			),
+			'layout' => array(
+				'default' => array(
+					'type' => 'flex',
+					'orientation' => 'vertical',
+					'justifyContent' => 'stretch',
+					'flexWrap' => 'nowrap'
+				),
+				'allowSizingOnChildren' => true,
+				'allowSwitching' => false
+			),
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'textdomain' => 'easy-architect',
+		'editorScript' => 'file:./index.js'
+	),
+	'easy-form-input' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'easy-architect/easy-form-input',
+		'version' => '1.0.0',
+		'title' => 'Input',
+		'category' => 'widgets',
+		'icon' => 'button',
+		'description' => 'Add an input to your Easy Form.',
+		'example' => array(
+			
+		),
+		'parent' => array(
+			'easy-architect/easy-form-field',
+			'easy-architect/easy-form'
+		),
+		'usesContext' => array(
+			'fieldId',
+			'label',
+			'isInputGroup',
+			'inputBlocks'
+		),
+		'attributes' => array(
+			'inputType' => array(
+				'type' => 'string',
+				'default' => 'text'
+			),
+			'fieldId' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'inputId' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'label' => array(
+				'type' => 'string'
+			),
+			'isInputGroup' => array(
+				'type' => 'boolean'
+			),
+			'value' => array(
+				'type' => array(
+					'string',
+					'array'
+				)
+			),
+			'placeholder' => array(
+				'type' => 'string'
+			),
+			'accept' => array(
+				'type' => 'string'
+			),
+			'min' => array(
+				'type' => 'string'
+			),
+			'max' => array(
+				'type' => 'string'
+			),
+			'step' => array(
+				'type' => 'string'
+			),
+			'rows' => array(
+				'type' => 'string'
+			),
+			'required' => array(
+				'type' => 'boolean'
+			),
+			'multiple' => array(
+				'type' => 'boolean'
+			),
+			'checked' => array(
+				'type' => 'boolean'
+			),
+			'options' => array(
+				'type' => 'array'
+			),
+			'visibilityId' => array(
+				'type' => 'string'
+			),
+			'visibilityValue' => array(
+				'type' => 'string'
+			)
+		),
+		'supports' => array(
+			'className' => false,
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			),
+			'color' => array(
+				'gradients' => true,
+				'link' => true,
+				'__experimentalDefaultControls' => array(
+					'background' => true,
+					'text' => true
+				)
+			),
+			'html' => false,
+			'shadow' => true,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'__experimentalDefaultControls' => array(
+					'margin' => false,
+					'padding' => true
+				)
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalTextDecoration' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalWritingMode' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true
+				)
+			),
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'textdomain' => 'easy-architect',
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css'
+	),
+	'easy-form-label' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'easy-architect/easy-form-label',
+		'version' => '1.0.0',
+		'title' => 'Label',
+		'category' => 'widgets',
+		'icon' => 'text',
+		'description' => 'Add a label to your Easy Form.',
+		'example' => array(
+			
+		),
+		'parent' => array(
+			'easy-architect/easy-form-field'
+		),
+		'usesContext' => array(
+			'fieldId',
+			'required',
+			'isInputGroup'
+		),
+		'attributes' => array(
+			'content' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'fieldId' => array(
+				'type' => 'string'
+			),
+			'isInputGroup' => array(
+				'type' => 'boolean'
+			),
+			'required' => array(
+				'type' => 'boolean'
+			)
+		),
+		'supports' => array(
+			'className' => false,
+			'__experimentalBorder' => array(
+				'color' => true,
+				'radius' => true,
+				'style' => true,
+				'width' => true
+			),
+			'color' => array(
+				'gradients' => true,
+				'link' => true,
+				'__experimentalDefaultControls' => array(
+					'background' => true,
+					'text' => true
+				)
+			),
+			'shadow' => true,
+			'spacing' => array(
+				'margin' => true,
+				'padding' => true,
+				'__experimentalDefaultControls' => array(
+					'margin' => false,
+					'padding' => true
+				)
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'__experimentalFontFamily' => true,
+				'__experimentalTextDecoration' => true,
+				'__experimentalFontStyle' => true,
+				'__experimentalFontWeight' => true,
+				'__experimentalLetterSpacing' => true,
+				'__experimentalTextTransform' => true,
+				'__experimentalWritingMode' => true,
+				'__experimentalDefaultControls' => array(
+					'fontSize' => true
+				)
+			),
+			'interactivity' => array(
+				'clientNavigation' => true
+			)
+		),
+		'textdomain' => 'easy-architect',
+		'editorScript' => 'file:./index.js'
+	),
 	'easy-gallery' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
