@@ -1702,7 +1702,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/overlay-container',
-		'version' => '1.1.5',
+		'version' => '1.2.1',
 		'title' => 'Overlay Container',
 		'category' => 'design',
 		'description' => 'Add an overlay to your Image.',
@@ -1717,6 +1717,14 @@ return array(
 		),
 		'allowedBlocks' => array(
 			'easy-architect/image-caption'
+		),
+		'attributes' => array(
+			'blendMode' => array(
+				'type' => 'string'
+			),
+			'opacity' => array(
+				'type' => 'number'
+			)
 		),
 		'example' => array(
 			'innerBlocks' => array(
@@ -1751,6 +1759,13 @@ return array(
 			)
 		),
 		'supports' => array(
+			'background' => array(
+				'backgroundImage' => true,
+				'backgroundSize' => true,
+				'__experimentalDefaultControls' => array(
+					'backgroundImage' => true
+				)
+			),
 			'color' => array(
 				'background' => true,
 				'gradients' => true
@@ -1795,9 +1810,6 @@ return array(
 				)
 			)
 		),
-		'attributes' => array(
-			
-		),
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css'
@@ -1806,7 +1818,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/visibility-hoc',
-		'version' => '1.0.0',
+		'version' => '1.2.1',
 		'title' => 'Easy Architect Visibility HOC',
 		'category' => 'plugin',
 		'description' => 'Responsive visibility controls for all blocks.',

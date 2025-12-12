@@ -2,7 +2,7 @@
     "$schema": "https://schemas.wp.org/trunk/block.json",
     "apiVersion": 3,
     "name": "easy-architect/overlay-container",
-    "version": "1.1.5",
+    "version": "1.2.1",
     "title": "Overlay Container",
     "category": "design",
     "description": "Add an overlay to your Image.",
@@ -10,6 +10,14 @@
     "textdomain": "easy-architect",
     "parent": ["easy-architect/image-display"], 
     "allowedBlocks": ["easy-architect/image-caption"],
+    "attributes": {
+        "blendMode": {
+            "type": "string"
+        },
+        "opacity": {
+            "type": "number"
+        }
+    },
     "example": {
         "innerBlocks": [
             {
@@ -43,6 +51,13 @@
         }
     ],
     "supports": {
+        "background": {
+			"backgroundImage": true,
+			"backgroundSize": true,
+			"__experimentalDefaultControls": {
+				"backgroundImage": true
+			}
+		},
         "color" : {
             "background": true,
             "gradients": true
@@ -87,7 +102,6 @@
             }
         }
     },
-    "attributes": {},
     "editorScript": "file:./index.js",
     "editorStyle": "file:./index.css",
     "style": "file:./style-index.css"
