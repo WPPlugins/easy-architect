@@ -16,7 +16,7 @@ import {
 import { useEffect } from '@wordpress/element';
 import { useInstanceId } from '@wordpress/compose';
 import { useSelect } from '@wordpress/data';
- import { store as coreStore } from '@wordpress/core-data';
+import { store as coreStore } from '@wordpress/core-data';
 import { isEmail } from '@wordpress/url';
 
 /** Internal Dependencies */

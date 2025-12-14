@@ -1698,6 +1698,18 @@ return array(
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css'
 	),
+	'object-position-hoc' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'easy-architect/object-position-hoc',
+		'version' => '1.2.2',
+		'title' => 'Easy Architect Object Position HOC',
+		'category' => 'plugin',
+		'description' => 'Attache object-position for all core/image blocks.',
+		'textdomain' => 'easy-architect',
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css'
+	),
 	'overlay-container' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,

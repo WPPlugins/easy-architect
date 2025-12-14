@@ -1,0 +1,13 @@
+[data-type="core/image"] img,
+[data-type="core/post-featured-image"] img {
+    object-position: var(--eaar-object-position, center center) !important;
+}
+
+
+// Featured Image panel preview (class names vary across WP versions)
+.edit-post-post-featured-image__container img,
+.editor-post-featured-image__image img,
+.block-editor-post-featured-image__container img,
+.editor-post-featured-image__preview-image {
+    object-position: var(--eaar-featured-object-position, center center) !important;
+}

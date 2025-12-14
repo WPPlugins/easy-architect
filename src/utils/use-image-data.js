@@ -1,4 +1,4 @@
-import { useState, useEffect } from '@wordpress/element';
+import { useState, useEffect, useRef } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 
 /**
@@ -9,6 +9,22 @@ export const useImageData = (imageId) => {
     const [imageData, setImageData] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState(null);
+    const [refreshKey, setRefreshKey] = useState(0);
+
+    // Listen for postMessage from media modal
+    useEffect(() => {
+        const handler = (event) => {
+            if (event.data?.type === 'eaar:attachment-updated') {
+                const updatedId = event.data.id;
+                if (Number(updatedId) === Number(imageId)) {
+                    setRefreshKey((k) => k + 1);
+                }
+            }
+        };
+        window.addEventListener('message', handler);
+        return () => window.removeEventListener('message', handler);
+    }, [imageId]);
+    // Re-fetch when global flag toggles (set by media-modal-object-position.js savePosition)
 
     useEffect(() => {
         if (!imageId || imageId <= 0) {
@@ -31,7 +47,7 @@ export const useImageData = (imageId) => {
                 setImageData(null);
                 setIsLoading(false);
             });
-    }, [imageId]);
+    }, [imageId, refreshKey]);
 
     return { imageData, isLoading, error };
 };

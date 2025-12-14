@@ -3,7 +3,7 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              custom post type, meta, custom fields, templates, block bindings
 Tested up to:      6.9
-Stable tag:        1.2.1
+Stable tag:        1.2.2
 Requires at least: 6.7
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
@@ -69,6 +69,9 @@ The curvature slider morphs icons from geometric to organic shapes, giving you i
 8. Easy Accordion Block with Easy Glyph Picker.
 
 == Changelog ==
+
+= 1.2.2 =
+* Enhanced: Media modal object position control now works on core/image and core/post-featured-image blocks with real-time editor updates.
 
 = 1.2.1 =
 * Enhanced: Image overlay now supports multiple blend modes (e.g., add, multiply) and opacity for more flexible styling.
