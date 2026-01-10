@@ -1,4 +1,5 @@
 export { useImageData } from './use-image-data';
+export { useTrigger } from './use-trigger';
 export { convertHtmlCaptionToDisplay } from './convert-html-caption-to-display';
 export { default as useInnerBlocks } from './use-inner-blocks';
 export { default as TypographyBlockControls } from './typography-block-controls';

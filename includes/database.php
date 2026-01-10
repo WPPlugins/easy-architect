@@ -94,6 +94,7 @@ class EAAR_Database {
                 `description` text DEFAULT NULL,
                 `type` varchar(20) NOT NULL DEFAULT 'text',
                 `position` int(10) unsigned NOT NULL,
+                `use_as_unpublish` tinyint(1) unsigned NOT NULL DEFAULT 0,
                 PRIMARY KEY (`meta_id`)
             ) $charset_collate;",
             
@@ -421,40 +422,24 @@ class EAAR_Database {
     }
 
     /**
-     * Update existing meta in the database.
-     *
-     * Updates all meta settings and sanitizes input data.
-     *
-     * @since 1.0.0
-     *
-     * @param int   $meta_id      The meta ID to update.
-     * @param array $fields       Array of field values to update.
-     * @return bool               True on success, false on failure.
+     * Get unpublish-enabled meta fields for a specific post type.
+     * 
+     * @since 1.2.3
+     * @param string $post_type_slug The post type slug.
+     * @return array Array of meta field objects.
      */
-    public function update_meta( $meta_id, $fields ): bool {
-
-        // Sanitize and prepare data for update
-        $data = array(
-            'label'         => sanitize_text_field( $fields['name'] ),
-            'description'   => sanitize_textarea_field( $fields['description'] ),
-            'type'          => sanitize_text_field( $fields['type'] ),
-            'position'      => intval( $fields['position'] )
+    public function get_meta_with_unpublish_by_post_type($post_type_slug): array {
+        $result = $this->_wpdb->get_results(
+            $this->_wpdb->prepare(
+                "SELECT * FROM %i WHERE post_type_slug = %s AND type = %s AND use_as_unpublish = %d",
+                $this->_meta_table,
+                $post_type_slug,
+                'datetime',
+                1
+            )
         );
-
-        $result = $this->_wpdb->update(
-            $this->_meta_table,
-            $data,
-            array( 'meta_id' => $meta_id ),
-            null,
-            array( '%d' )
-        );
-
-        if ( $result === false ) {
-            $this->log_error( 'EAAR: Failed to update meta ID ' . $meta_id . ': ' . $this->_wpdb->last_error );
-            return false;
-        }
-
-        return true;
+        
+        return $result ?? [];
     }
 
     /**
@@ -470,6 +455,25 @@ class EAAR_Database {
         return $this->_wpdb->update(
             $this->_meta_table,
             ['position' => intval($position)],
+            ['meta_id' => intval($meta_id)],
+            ['%d'],
+            ['%d']
+        );
+    }
+
+    /**
+     * Updates the use_as_unpublish setting for a meta field.
+     * 
+     * @since 1.2.3
+     *
+     * @param int  $meta_id The meta ID to update.
+     * @param bool $value   The new value (true/false or 1/0).
+     * @return int|false    The number of rows updated, or false on error.
+     */
+    public function update_meta_unpublish($meta_id, $value = false) :int|false {
+        return $this->_wpdb->update(
+            $this->_meta_table,
+            ['use_as_unpublish' => intval($value)],
             ['meta_id' => intval($meta_id)],
             ['%d'],
             ['%d']

@@ -2,7 +2,6 @@ import { __ } from '@wordpress/i18n';
 import {
     useBlockProps,
     useInnerBlocksProps,
-    InnerBlocks,
     BlockContextProvider,
     InspectorControls
 } from '@wordpress/block-editor';

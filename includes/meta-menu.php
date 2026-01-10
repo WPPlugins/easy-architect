@@ -114,7 +114,7 @@ class EAAR_Meta_Menu {
         $this->screen_options($wp_post_type_obj);
 
         $this->_list_table = new EAAR_Meta_List_Table($post_type_slug);
-        //$this->_list_table->process_actions();  // Handled by the form submit
+        $this->_list_table->process_actions();  // Only for toggle_unpublish action
         //$this->_list_table->process_bulk_actions(); // Handled by the form submit
     }
 

@@ -3,7 +3,7 @@ Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              custom post type, meta, custom fields, templates, block bindings
 Tested up to:      6.9
-Stable tag:        1.2.2
+Stable tag:        1.2.3
 Requires at least: 6.7
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
@@ -69,6 +69,12 @@ The curvature slider morphs icons from geometric to organic shapes, giving you i
 8. Easy Accordion Block with Easy Glyph Picker.
 
 == Changelog ==
+
+= 1.2.3 =
+* NEW: Auto-unpublish feature for datetime meta fields - automatically change post status to draft at a specified date and time.
+* Enhanced: Datetime meta fields can now be configured to trigger automatic unpublishing via toggle in meta field settings.
+* Enhanced: Scheduled unpublish events work seamlessly with cache plugins using WordPress cron system.
+* Enhanced: Auto-unpublish respects site timezone settings for accurate scheduling.
 
 = 1.2.2 =
 * Enhanced: Media modal object position control now works on core/image and core/post-featured-image blocks with real-time editor updates.

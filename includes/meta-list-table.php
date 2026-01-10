@@ -179,6 +179,15 @@ class EAAR_Meta_List_Table extends WP_List_Table {
             )
         ];
 
+        if ($item['type'] === 'datetime') {
+            $label = $item['use_as_unpublish'] === '0' ? __('Enable auto-unpublish', 'easy-architect') : __('Disable auto-unpublish', 'easy-architect');
+            $actions['auto_unpublish'] = sprintf(
+                '<a href="%s">%s</a>',
+                esc_url('edit.php?' . build_query(array_merge($args, ['action' => 'toggle_unpublish']))),
+                esc_html($label)
+            );
+        }
+
         return sprintf(
             '%1$s %2$s',
             esc_html($item['label']),
@@ -194,7 +203,13 @@ class EAAR_Meta_List_Table extends WP_List_Table {
      * @return string The translated type label.
      */
     public function column_type($item) {
-        return esc_html(EAAR_Meta::get_label_for_type($item['type']));
+        $type_label = EAAR_Meta::get_label_for_type($item['type']);
+        
+        if ($item['type'] === 'datetime' && $item['use_as_unpublish'] === '1') {
+            return esc_html($type_label . ' / ' . __('unpublish', 'easy-architect'));
+        }
+        
+        return esc_html($type_label);
     }
 
     public function single_row($item) {
@@ -205,6 +220,48 @@ class EAAR_Meta_List_Table extends WP_List_Table {
         );
         $this->single_row_columns($item);
         echo '</tr>';
+    }
+
+    /**
+     * Process single row actions (toggle_unpublish - delete is handled by AJAX modal).
+     * 
+     * @since 1.2.3
+     * @return void
+     */
+    function process_actions(): void {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce verified below before processing
+        $action = EAAR_Helpers::get('action');
+        $meta_id = EAAR_Helpers::get('meta_id', 'int');
+
+        if ($action !== 'toggle_unpublish' || !$meta_id) {
+            return;
+        }
+
+        // Verify nonce
+        $nonce = EAAR_Helpers::get('_wpnonce');
+        if (!$nonce || !wp_verify_nonce($nonce, 'eaar_row_action')) {
+            wp_die(esc_html__('Security check failed!', 'easy-architect'));
+        }
+
+        // Get current meta field to verify it's datetime and get current value
+        $meta = $this->_eaardb->get_meta_by_id($meta_id);
+        if (!$meta || $meta->type !== 'datetime') {
+            wp_die(esc_html__('Invalid meta field!', 'easy-architect'));
+        }
+
+        // Toggle the value
+        $new_value = $meta->use_as_unpublish === '1' ? 0 : 1;
+        $this->_eaardb->update_meta_unpublish($meta_id, $new_value);
+        
+        // Handle scheduling based on the new state
+        global $eaar_unpublish;
+        if ($new_value === 1) {
+            // Enabling: Schedule all existing posts with this meta field
+            EAAR_Unpublish::schedule_existing_posts($meta->meta_key, $meta->post_type_slug);
+        } else {
+            // Disabling: Clear all scheduled events for this meta field
+            EAAR_Unpublish::clear_scheduled_posts($meta->meta_key, $meta->post_type_slug);
+        }
     }
 
     /**

@@ -17,7 +17,7 @@ export default function Edit({ attributes, setAttributes, context, clientId }) {
     const {
         inputType, value, placeholder,
         min, max, step, rows, required, multiple, checked,
-        options = [], visibilityId, visibilityValue
+        options = [], visibilityId
     } = attributes;
 
     const [index, setIndex] = useState();
