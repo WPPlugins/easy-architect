@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Easy Architect
  * Description:       Visually build custom post types, meta fields, and dynamic templates—no code. Extended blocks for icons, galleries, embeds, and dynamic content.
- * Version:           1.2.3
+ * Version:           1.2.4
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            Jürgen Müller
@@ -17,7 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-define('EAAR_VERSION', '1.2.3');
+define('EAAR_VERSION', '1.2.4');
+define('EAAR_DB_VERSION', '1.2.4');
 define('EAAR_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('EAAR_PLUGIN_DIR', plugin_dir_path(__FILE__));
 
@@ -41,6 +42,7 @@ class Easy_Architect {
      */
     function __construct() {
         add_action( 'init', [$this, 'init'] );
+        add_action( 'plugins_loaded', [$this, 'check_database_update'] );
         add_action( 'wp_enqueue_scripts', [$this, 'enqueue_scripts'] );
         add_action( 'admin_enqueue_scripts', [$this, 'admin_enqueue_scripts'] );
         add_filter( 'plugin_action_links_' . plugin_basename(__FILE__), [$this, 'plugin_action_links'] );
@@ -215,6 +217,23 @@ class Easy_Architect {
     }
 
     /**
+     * Check if database needs to be updated.
+     * 
+     * Runs on every admin page load to check if schema updates are needed.
+     *
+     * @since 1.2.4
+     * @return void
+     */
+    function check_database_update() {
+        $current_db_version = get_option('eaar_db_version', '0');
+        
+        if (version_compare($current_db_version, EAAR_DB_VERSION, '<')) {
+            $this->_eaardb->create_database_tables();
+            update_option('eaar_db_version', EAAR_DB_VERSION);
+        }
+    }
+
+    /**
      * Plugin activation hook: Create database tables and register uninstall hook.
      *
      * Called when the plugin is activated. Creates necessary database tables
@@ -225,6 +244,7 @@ class Easy_Architect {
      */
     function activation() {
         $this->_eaardb->create_database_tables();
+        update_option('eaar_db_version', EAAR_DB_VERSION);
         register_uninstall_hook(__FILE__, array('Easy_Architect', 'uninstall'));
     }
 
@@ -247,6 +267,7 @@ class Easy_Architect {
         }
         
         $eaardb->drop_database_tables();
+        delete_option('eaar_db_version');
     }
 
     /**
