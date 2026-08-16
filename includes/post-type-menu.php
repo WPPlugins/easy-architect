@@ -209,7 +209,7 @@ class EAAR_Post_Type_Menu {
      * Process the form submission for adding a new post type.
      * This function validates the input, checks permissions, and inserts the new post type into the database.
      *
-     * @return void
+     * @return integer
      */
     function process_form_submit() {
         // Only process if the correct action is set
@@ -324,17 +324,17 @@ class EAAR_Post_Type_Menu {
     /**
      * This Filter is needed to save screen option values
      *
-     * @param mixed $screen_option
-     * @param string $option
-     * @param int $value
+     * @param [type] $status
+     * @param [type] $option
+     * @param [type] $value
      * @return mixed
      */
-    function set_screen_option($screen_option, $option, $value) {
+    function set_screen_option($status, $option, $value) {
         // Only handle our custom screen option
         if ($option === 'eaar_post_types_per_page') {
             return $value;
         }
-        return $screen_option;
+        return $status;
     }
 
     /**

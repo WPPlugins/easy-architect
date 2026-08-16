@@ -1,12 +1,1 @@
-<?php return array(
-	'dependencies' => array(
-		'react-jsx-runtime',
-		'wp-block-editor',
-		'wp-blocks',
-		'wp-components',
-		'wp-data',
-		'wp-i18n',
-		'wp-primitives'
-	),
-	'version' => '2bb655446024ff6098a2'
-);
+<?php return array('dependencies' => array('react-jsx-runtime', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-data', 'wp-i18n', 'wp-primitives'), 'version' => '093cf2a8baf00cfedc74');

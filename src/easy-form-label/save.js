@@ -2,27 +2,28 @@ import { __ } from '@wordpress/i18n';
 import { useBlockProps } from '@wordpress/block-editor';
 import { cleanForSlug } from '@wordpress/url';
 
-export default function save( { attributes } ) {
-	const { content, fieldId, isInputGroup, required } = attributes;
+export default function save({ attributes }) {
 
-	const labelText = content || __( 'Label', 'easy-architect' );
-	const finalLabel = required ? `${ labelText } *` : labelText;
+    const { content, fieldId, isInputGroup, required } = attributes;
 
-	const blockProps = useBlockProps.save( {
-		...( isInputGroup ? {} : { htmlFor: fieldId } ),
-	} );
+    const labelText = content || __('Label', 'easy-architect');
+    const finalLabel = required ? `${labelText} *` : labelText;
 
-	const Tag = isInputGroup ? 'legend' : 'label';
+    const blockProps = useBlockProps.save({
+        ...(isInputGroup ? {} : { htmlFor: fieldId }),
+    });
 
-	return (
-		<>
-			<Tag { ...blockProps }>{ finalLabel }</Tag>
-			{ /* Hidden descriptive label */ }
-			<input
-				type="hidden"
-				name={ `${ cleanForSlug( content ) }__label` }
-				value={ labelText }
-			/>
-		</>
-	);
+    const Tag = isInputGroup ? 'legend' : 'label';
+
+    return (
+        <>
+            <Tag {...blockProps}>{finalLabel}</Tag>
+            {/* Hidden descriptive label */}
+            <input
+                type="hidden"
+                name={`${cleanForSlug(content)}__label`}
+                value={labelText}
+            />
+        </>
+    );
 }

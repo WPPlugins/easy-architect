@@ -6,28 +6,28 @@ import { addFilter } from '@wordpress/hooks';
  *
  * @param {Object} settings Block settings.
  * @param {string} name Block name.
- * @return {Object} Modified block settings.
+ * @returns {Object} Modified block settings.
  */
-function enhanceGroupBlock( settings, name ) {
-	if ( name !== 'core/group' ) {
-		return settings;
-	}
+function enhanceGroupBlock(settings, name) {
+    if (name !== 'core/group') {
+        return settings;
+    }
 
-	return {
-		...settings,
-		attributes: {
-			...settings.attributes,
-			isMetaEmptyHide: {
-				type: 'boolean',
-				default: false,
-			},
-		},
-	};
+    return {
+        ...settings,
+        attributes: {
+            ...settings.attributes,
+            isMetaEmptyHide: {
+                type: "boolean",
+                default: false
+            }
+        },
+    };
 }
 
 // Add the attribute to the group block registration.
 addFilter(
-	'blocks.registerBlockType',
-	'easy-architect/enhance-group-block',
-	enhanceGroupBlock
+    'blocks.registerBlockType',
+    'easy-architect/enhance-group-block',
+    enhanceGroupBlock
 );

@@ -12,227 +12,170 @@ const wasmBase64 = `AGFzbQEAAAABWQ1gAX8Bf2ACf38AYAN/f38Bf2ACf38Bf2AAAGAEf39/fwBg
  * Ensures only one WASM module is loaded and shared across all instances
  */
 class WasmModuleManager {
-	constructor() {
-		this.modulePromise = null;
-		this.module = null;
-	}
+    constructor() {
+        this.modulePromise = null;
+        this.module = null;
+    }
 
-	async getModule() {
-		if ( this.module ) {
-			return this.module;
-		}
+    async getModule() {
+        if (this.module) {
+            return this.module;
+        }
 
-		if ( ! this.modulePromise ) {
-			this.modulePromise = this.loadModule();
-		}
+        if (!this.modulePromise) {
+            this.modulePromise = this.loadModule();
+        }
 
-		try {
-			this.module = await this.modulePromise;
-			return this.module;
-		} catch ( error ) {
-			// Reset promise on error so we can retry
-			this.modulePromise = null;
-			throw error;
-		}
-	}
+        try {
+            this.module = await this.modulePromise;
+            return this.module;
+        } catch (error) {
+            // Reset promise on error so we can retry
+            this.modulePromise = null;
+            throw error;
+        }
+    }
 
-	async loadModule() {
-		//console.log('Loading WASM module for WOFF2 decompression...');
+    async loadModule() {
+        //console.log('Loading WASM module for WOFF2 decompression...');
+        
+        // Decode base64 to binary
+        const wasmBinary = Uint8Array.from(atob(wasmBase64), c => c.charCodeAt(0));
+        
+        let wasmMemory;
+        let HEAPU8, HEAP8, HEAP32, HEAPU32;
+        
+        const updateMemoryViews = () => {
+            const b = wasmMemory.buffer;
+            HEAP8 = new Int8Array(b);
+            HEAPU8 = new Uint8Array(b);
+            HEAP32 = new Int32Array(b);
+            HEAPU32 = new Uint32Array(b);
+        };
+        
+        const growMemory = (size) => {
+            const oldHeapSize = wasmMemory.buffer.byteLength;
+            const pages = ((size - oldHeapSize + 65535) / 65536) | 0;
+            try {
+                wasmMemory.grow(pages);
+                updateMemoryViews();
+                return 1;
+            } catch (e) {
+                return 0;
+            }
+        };
+        
+        const alignMemory = (size, alignment) => Math.ceil(size / alignment) * alignment;
+        const getHeapMax = () => 2147483648;
+        
+        // WASM import functions (matching the old file)
+        const UTF8Decoder = typeof TextDecoder != "undefined" ? new TextDecoder() : undefined;
 
-		// Decode base64 to binary
-		const wasmBinary = Uint8Array.from( atob( wasmBase64 ), ( c ) =>
-			c.charCodeAt( 0 )
-		);
+        const findStringEnd = (heapOrArray, idx, maxBytesToRead, ignoreNul) => {
+            var maxIdx = idx + maxBytesToRead;
+            if (ignoreNul) return maxIdx;
+            while (heapOrArray[idx] && !(idx >= maxIdx)) ++idx;
+            return idx;
+        };
 
-		let wasmMemory;
-		let HEAPU8, HEAP8, HEAP32, HEAPU32;
+        const UTF8ArrayToString = (heapOrArray, idx = 0, maxBytesToRead, ignoreNul) => {
+            var endPtr = findStringEnd(heapOrArray, idx, maxBytesToRead, ignoreNul);
+            if (endPtr - idx > 16 && heapOrArray.buffer && UTF8Decoder) {
+                return UTF8Decoder.decode(heapOrArray.subarray(idx, endPtr));
+            }
+            var str = "";
+            while (idx < endPtr) {
+                var u0 = heapOrArray[idx++];
+                if (!(u0 & 128)) {
+                    str += String.fromCharCode(u0);
+                    continue;
+                }
+                var u1 = heapOrArray[idx++] & 63;
+                if ((u0 & 224) == 192) {
+                    str += String.fromCharCode(((u0 & 31) << 6) | u1);
+                    continue;
+                }
+                var u2 = heapOrArray[idx++] & 63;
+                if ((u0 & 240) == 224) {
+                    u0 = ((u0 & 15) << 12) | (u1 << 6) | u2;
+                } else {
+                    u0 = ((u0 & 7) << 18) | (u1 << 12) | (u2 << 6) | (heapOrArray[idx++] & 63);
+                }
+                if (u0 < 65536) {
+                    str += String.fromCharCode(u0);
+                } else {
+                    var ch = u0 - 65536;
+                    str += String.fromCharCode(55296 | (ch >> 10), 56320 | (ch & 1023));
+                }
+            }
+            return str;
+        };
 
-		const updateMemoryViews = () => {
-			const b = wasmMemory.buffer;
-			HEAP8 = new Int8Array( b );
-			HEAPU8 = new Uint8Array( b );
-			HEAP32 = new Int32Array( b );
-			HEAPU32 = new Uint32Array( b );
-		};
+        const UTF8ToString = (ptr, maxBytesToRead, ignoreNul) =>
+            ptr ? UTF8ArrayToString(HEAPU8, ptr, maxBytesToRead, ignoreNul) : "";
 
-		const growMemory = ( size ) => {
-			const oldHeapSize = wasmMemory.buffer.byteLength;
-			const pages = ( ( size - oldHeapSize + 65535 ) / 65536 ) | 0;
-			try {
-				wasmMemory.grow( pages );
-				updateMemoryViews();
-				return 1;
-			} catch ( e ) {
-				return 0;
-			}
-		};
+        const abort = (what) => {
+            what = "Aborted(" + what + ")";
+            console.error(what);
+            what += ". Build with -sASSERTIONS for more info.";
+            throw new WebAssembly.RuntimeError(what);
+        };
+        
+        const wasmImports = {
+            d: (condition, filename, line, func) => // ___assert_fail
+                abort(
+                    `Assertion failed: ${UTF8ToString(condition, undefined, undefined)}, at: ` +
+                    [
+                        filename ? UTF8ToString(filename, undefined, undefined) : "unknown filename",
+                        line,
+                        func ? UTF8ToString(func, undefined, undefined) : "unknown function",
+                    ]
+                ),
+            a: (ptr, type, destructor) => { // ___cxa_throw
+                throw ptr;
+            },
+            b: () => abort(""), // __abort_js
+            c: (requestedSize) => { // _emscripten_resize_heap
+                const oldSize = HEAPU8.length;
+                requestedSize >>>= 0;
+                const maxHeapSize = getHeapMax();
+                if (requestedSize > maxHeapSize) {
+                    return false;
+                }
+                for (let cutDown = 1; cutDown <= 4; cutDown *= 2) {
+                    let overGrownHeapSize = oldSize * (1 + 0.2 / cutDown);
+                    overGrownHeapSize = Math.min(overGrownHeapSize, requestedSize + 100663296);
+                    const newSize = Math.min(maxHeapSize, alignMemory(Math.max(requestedSize, overGrownHeapSize), 65536));
+                    const replacement = growMemory(newSize);
+                    if (replacement) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+        };
+        
+        // Import object for WASM
+        const importObject = { a: wasmImports };
+        
+        // Instantiate WASM
+        const { instance } = await WebAssembly.instantiate(wasmBinary, importObject);
+        
+        // Get memory and set up views
+        wasmMemory = instance.exports.e; // memory export
+        updateMemoryViews();
+        
+        const module = {
+            HEAPU8,
+            memory: wasmMemory,
+            _malloc: instance.exports.h,        // malloc export
+            _free: instance.exports.i,          // free export  
+            _woff2_decompress: instance.exports.g // woff2_decompress export
+        };
 
-		const alignMemory = ( size, alignment ) =>
-			Math.ceil( size / alignment ) * alignment;
-		const getHeapMax = () => 2147483648;
-
-		// WASM import functions (matching the old file)
-		const UTF8Decoder =
-			typeof TextDecoder != 'undefined' ? new TextDecoder() : undefined;
-
-		const findStringEnd = (
-			heapOrArray,
-			idx,
-			maxBytesToRead,
-			ignoreNul
-		) => {
-			var maxIdx = idx + maxBytesToRead;
-			if ( ignoreNul ) return maxIdx;
-			while ( heapOrArray[ idx ] && ! ( idx >= maxIdx ) ) ++idx;
-			return idx;
-		};
-
-		const UTF8ArrayToString = (
-			heapOrArray,
-			idx = 0,
-			maxBytesToRead,
-			ignoreNul
-		) => {
-			var endPtr = findStringEnd(
-				heapOrArray,
-				idx,
-				maxBytesToRead,
-				ignoreNul
-			);
-			if ( endPtr - idx > 16 && heapOrArray.buffer && UTF8Decoder ) {
-				return UTF8Decoder.decode(
-					heapOrArray.subarray( idx, endPtr )
-				);
-			}
-			var str = '';
-			while ( idx < endPtr ) {
-				var u0 = heapOrArray[ idx++ ];
-				if ( ! ( u0 & 128 ) ) {
-					str += String.fromCharCode( u0 );
-					continue;
-				}
-				var u1 = heapOrArray[ idx++ ] & 63;
-				if ( ( u0 & 224 ) == 192 ) {
-					str += String.fromCharCode( ( ( u0 & 31 ) << 6 ) | u1 );
-					continue;
-				}
-				var u2 = heapOrArray[ idx++ ] & 63;
-				if ( ( u0 & 240 ) == 224 ) {
-					u0 = ( ( u0 & 15 ) << 12 ) | ( u1 << 6 ) | u2;
-				} else {
-					u0 =
-						( ( u0 & 7 ) << 18 ) |
-						( u1 << 12 ) |
-						( u2 << 6 ) |
-						( heapOrArray[ idx++ ] & 63 );
-				}
-				if ( u0 < 65536 ) {
-					str += String.fromCharCode( u0 );
-				} else {
-					var ch = u0 - 65536;
-					str += String.fromCharCode(
-						55296 | ( ch >> 10 ),
-						56320 | ( ch & 1023 )
-					);
-				}
-			}
-			return str;
-		};
-
-		const UTF8ToString = ( ptr, maxBytesToRead, ignoreNul ) =>
-			ptr
-				? UTF8ArrayToString( HEAPU8, ptr, maxBytesToRead, ignoreNul )
-				: '';
-
-		const abort = ( what ) => {
-			what = 'Aborted(' + what + ')';
-			console.error( what );
-			what += '. Build with -sASSERTIONS for more info.';
-			throw new WebAssembly.RuntimeError( what );
-		};
-
-		const wasmImports = {
-			d: (
-				condition,
-				filename,
-				line,
-				func // ___assert_fail
-			) =>
-				abort(
-					`Assertion failed: ${ UTF8ToString(
-						condition,
-						undefined,
-						undefined
-					) }, at: ` +
-						[
-							filename
-								? UTF8ToString( filename, undefined, undefined )
-								: 'unknown filename',
-							line,
-							func
-								? UTF8ToString( func, undefined, undefined )
-								: 'unknown function',
-						]
-				),
-			a: ( ptr, type, destructor ) => {
-				// ___cxa_throw
-				throw ptr;
-			},
-			b: () => abort( '' ), // __abort_js
-			c: ( requestedSize ) => {
-				// _emscripten_resize_heap
-				const oldSize = HEAPU8.length;
-				requestedSize >>>= 0;
-				const maxHeapSize = getHeapMax();
-				if ( requestedSize > maxHeapSize ) {
-					return false;
-				}
-				for ( let cutDown = 1; cutDown <= 4; cutDown *= 2 ) {
-					let overGrownHeapSize = oldSize * ( 1 + 0.2 / cutDown );
-					overGrownHeapSize = Math.min(
-						overGrownHeapSize,
-						requestedSize + 100663296
-					);
-					const newSize = Math.min(
-						maxHeapSize,
-						alignMemory(
-							Math.max( requestedSize, overGrownHeapSize ),
-							65536
-						)
-					);
-					const replacement = growMemory( newSize );
-					if ( replacement ) {
-						return true;
-					}
-				}
-				return false;
-			},
-		};
-
-		// Import object for WASM
-		const importObject = { a: wasmImports };
-
-		// Instantiate WASM
-		const { instance } = await WebAssembly.instantiate(
-			wasmBinary,
-			importObject
-		);
-
-		// Get memory and set up views
-		wasmMemory = instance.exports.e; // memory export
-		updateMemoryViews();
-
-		const module = {
-			HEAPU8,
-			memory: wasmMemory,
-			_malloc: instance.exports.h, // malloc export
-			_free: instance.exports.i, // free export
-			_woff2_decompress: instance.exports.g, // woff2_decompress export
-		};
-
-		//console.log('WASM module loaded successfully and ready for sharing');
-		return module;
-	}
+        //console.log('WASM module loaded successfully and ready for sharing');
+        return module;
+    }
 }
 
 // Create singleton instance
@@ -242,43 +185,38 @@ const wasmManager = new WasmModuleManager();
  * Decompress a WOFF2 font to raw SFNT (TTF/OTF) bytes.
  * Uses shared WASM module instance for optimal performance.
  * @param {Uint8Array} input - The WOFF2 font binary.
- * @return {Promise<Uint8Array>} - The decompressed SFNT data.
+ * @returns {Promise<Uint8Array>} - The decompressed SFNT data.
  */
-export async function decompressWoff2( input ) {
-	try {
-		const module = await wasmManager.getModule();
-		const { HEAPU8, _malloc, _free, _woff2_decompress } = module;
+export async function decompressWoff2(input) {
+    try {
+        const module = await wasmManager.getModule();
+        const { HEAPU8, _malloc, _free, _woff2_decompress } = module;
 
-		// Allocate input buffer
-		const inPtr = _malloc( input.length );
-		HEAPU8.set( input, inPtr );
+        // Allocate input buffer
+        const inPtr = _malloc(input.length);
+        HEAPU8.set(input, inPtr);
 
-		// Allocate output buffer (4x input size for safety)
-		const outLen = input.length * 4;
-		const outPtr = _malloc( outLen );
+        // Allocate output buffer (4x input size for safety)
+        const outLen = input.length * 4;
+        const outPtr = _malloc(outLen);
 
-		// Call WASM decompression function
-		const resultLen = _woff2_decompress(
-			inPtr,
-			input.length,
-			outPtr,
-			outLen
-		);
+        // Call WASM decompression function
+        const resultLen = _woff2_decompress(inPtr, input.length, outPtr, outLen);
 
-		if ( resultLen <= 0 ) {
-			_free( inPtr );
-			_free( outPtr );
-			throw new Error( 'WOFF2 decompression failed' );
-		}
+        if (resultLen <= 0) {
+            _free(inPtr);
+            _free(outPtr);
+            throw new Error('WOFF2 decompression failed');
+        }
 
-		// Copy result and free memory
-		const sfnt = HEAPU8.slice( outPtr, outPtr + resultLen );
-		_free( inPtr );
-		_free( outPtr );
+        // Copy result and free memory
+        const sfnt = HEAPU8.slice(outPtr, outPtr + resultLen);
+        _free(inPtr);
+        _free(outPtr);
 
-		return sfnt;
-	} catch ( error ) {
-		console.error( 'WOFF2 decompression error:', error );
-		throw error;
-	}
+        return sfnt;
+    } catch (error) {
+        console.error('WOFF2 decompression error:', error);
+        throw error;
+    }
 }

@@ -1,21 +1,23 @@
 {
-	"$schema": "https://schemas.wp.org/trunk/block.json",
-	"apiVersion": 3,
-	"name": "easy-architect/image-display",
-	"version": "1.1.10",
-	"title": "Image",
-	"category": "media",
-	"description": "Add an image to your Easy Image.",
-	"keywords": [ "img", "photo", "picture" ],
-	"textdomain": "easy-architect",
-	"icon": "format-image",
-	"parent": [ "easy-architect/easy-image" ],
-	"allowedBlocks": [ "easy-architect/overlay-container" ],
-	"usesContext": [ "imageId" ],
-	"attributes": {
-		"aspectRatio": {
-			"type": "object"
-		},
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "easy-architect/image-display",
+    "version": "1.1.10",
+    "title": "Image",
+    "category": "media",
+    "description": "Add an image to your Easy Image.",
+    "keywords": [ "img", "photo", "picture" ],
+    "textdomain": "easy-architect",
+    "icon": "format-image",
+    "parent": ["easy-architect/easy-image"],
+	"allowedBlocks": ["easy-architect/overlay-container"],
+    "usesContext": [
+		"imageId"
+	],
+    "attributes": {
+        "aspectRatio": {
+            "type": "object"
+        },
 		"objectPosition": {
 			"type": "object"
 		},
@@ -25,9 +27,9 @@
 		"lightboxOptions": {
 			"type": "object"
 		}
-	},
-	"supports": {
-		"align": [ "wide", "full" ],
+    },
+    "supports": {
+        "align": ["wide", "full"],
 		"anchor": true,
 		"ariaLabel": true,
 		"filter": {
@@ -59,7 +61,7 @@
 				"duotone": ".wp-block-easy-architect-image-display img"
 			}
 		}
-	},
-	"editorScript": "file:./index.js",
+    },
+    "editorScript": "file:./index.js",
 	"render": "file:./render.php"
 }

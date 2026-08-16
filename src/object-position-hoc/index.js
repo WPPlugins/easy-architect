@@ -18,38 +18,36 @@ import './editor.scss';
  * Allows storing the resolved attachment ID on the block for downstream HOCs.
  *
  * @since 1.2.2
- *
  * @param {Object} settings Block type settings.
- * @param {string} name     The unique name of the block (e.g., 'core/image').
- * @return {Object}         Enhanced settings with eaarImageId attribute.
+ * @returns {Object} Enhanced settings with eaarImageId attribute.
  */
 function addEAARImageSupportAttributes( settings, name ) {
-	if ( name === 'core/image' ) {
-		settings.attributes = {
-			...settings.attributes,
-			eaarUseObjectPosition: {
-				type: 'boolean',
-				default: true,
-			},
-		};
-	}
+    if ( name === 'core/image' ) {
+        settings.attributes = {
+            ...settings.attributes,
+            eaarUseObjectPosition: {
+                type: 'boolean',
+                default: true,
+            },
+        };
+    }
 
-	if ( name === 'core/post-featured-image' ) {
-		settings.attributes = {
-			...settings.attributes,
-			eaarImageId: {
-				type: 'number',
-			},
-		};
-	}
+    if ( name === 'core/post-featured-image' ) {
+        settings.attributes = {
+            ...settings.attributes,
+            eaarImageId: {
+                type: 'number',
+            },
+        };
+    }
 
-	return settings;
+    return settings;
 }
 
 addFilter(
-	'blocks.registerBlockType',
-	'easy-architect/add-eaar-object-position-support',
-	addEAARImageSupportAttributes
+    'blocks.registerBlockType',
+    'easy-architect/add-eaar-object-position-support',
+    addEAARImageSupportAttributes
 );
 
 /**
@@ -59,40 +57,42 @@ addFilter(
  *
  * @since 1.2.2
  * @param {Object} BlockEdit The original BlockEdit component.
- * @return {Function} Enhanced BlockEdit component that resolves and stores attachment ID.
+ * @returns {Function} Enhanced BlockEdit component that resolves and stores attachment ID.
  */
-const withEAARResolveImageId = createHigherOrderComponent( ( BlockEdit ) => {
-	return ( props ) => {
-		const { name, attributes, setAttributes, context } = props;
-		if ( name !== 'core/post-featured-image' ) {
-			return <BlockEdit { ...props } />;
-		}
+const withEAARResolveImageId = createHigherOrderComponent(
+    (BlockEdit) => {
+        return (props) => {
+            const { name, attributes, setAttributes, context } = props;
+            if ( name !== 'core/post-featured-image' ) {
+                return <BlockEdit {...props} />;
+            }
 
-		let attachmentId;
-		const postId = context?.postId;
-		const postType = context?.postType || 'post';
+            let attachmentId;
+            const postId   = context?.postId;
+            const postType = context?.postType || 'post';
 
-		if ( postId ) {
-			const entity = select( 'core' ).getEditedEntityRecord(
-				'postType',
-				postType,
-				postId
-			);
-			attachmentId = entity?.featured_media;
-		}
+            if ( postId ) {
+                const entity = select('core').getEditedEntityRecord( 'postType', postType, postId );
+                attachmentId = entity?.featured_media;
+            }
 
-		// Only update if changed (VERY important)
-		if ( attachmentId && attributes.eaarImageId !== attachmentId ) {
-			setAttributes( { eaarImageId: attachmentId } );
-		}
-		return <BlockEdit { ...props } />;
-	};
-}, 'withEAARResolveImageId' );
+            // Only update if changed (VERY important)
+            if (
+                attachmentId &&
+                attributes.eaarImageId !== attachmentId
+            ) {
+                setAttributes({ eaarImageId: attachmentId });
+            }
+            return <BlockEdit {...props} />;
+        };
+    },
+    'withEAARResolveImageId'
+);
 
 addFilter(
-	'editor.BlockEdit',
-	'easy-architect/resolve-eaar-image-id',
-	withEAARResolveImageId
+    'editor.BlockEdit',
+    'easy-architect/resolve-eaar-image-id',
+    withEAARResolveImageId
 );
 
 /**
@@ -105,75 +105,56 @@ addFilter(
  * Writes to the eaarUseObjectPosition attribute (boolean) and leaves other blocks untouched.
  *
  * @since 1.2.2
- *
- * @param {Function} BlockEdit Base BlockEdit component.
- * @return {Function}          Enhanced BlockEdit with InspectorControls toggle.
+ * @param {WPComponent} BlockEdit Base BlockEdit component.
+ * @return {WPComponent} Enhanced BlockEdit with InspectorControls toggle.
  */
-const withOptInOutControls = createHigherOrderComponent( ( BlockEdit ) => {
-	return ( props ) => {
-		const { attributes, setAttributes, name } = props;
+const withOptInOutControls = createHigherOrderComponent((BlockEdit) => {
+    return (props) => {
+        const { attributes, setAttributes, name } = props;
+        
+        if ( name !== 'core/image' ) {
+            return <BlockEdit {...props} />;
+        }
+        const { eaarUseObjectPosition } = attributes;
 
-		if ( name !== 'core/image' ) {
-			return <BlockEdit { ...props } />;
-		}
-		const { eaarUseObjectPosition } = attributes;
+        return (
+            <>
+                <BlockEdit {...props} />
+                <InspectorControls group="advanced">
+                    <BaseControl
+                        label={__('Object Position', 'easy-architect')}
+                        help={__('Use the object position set on the media item for this block.', 'easy-architect')}
+                        __nextHasNoMarginBottom
+                    >
+                        <Flex gap={2} justify="flex-start">
+                            <Button
+                                icon={eaarUseObjectPosition ? link : linkOff}
+                                label={
+                                    eaarUseObjectPosition
+                                        ? __('Disable object position', 'easy-architect')
+                                        : __('Enable object position', 'easy-architect')
+                                }
+                                showTooltip
+                                variant={eaarUseObjectPosition ? 'primary' : 'secondary'}
+                                onClick={() =>
+                                    setAttributes({
+                                        eaarUseObjectPosition: !eaarUseObjectPosition,
+                                    })
+                                }
+                            />
+                        </Flex>
+                    </BaseControl>
 
-		return (
-			<>
-				<BlockEdit { ...props } />
-				<InspectorControls group="advanced">
-					<BaseControl
-						id="eaar-object-position-opt-in-out-control"
-						label={ __( 'Object Position', 'easy-architect' ) }
-						help={ __(
-							'Use the object position set on the media item for this block.',
-							'easy-architect'
-						) }
-						__nextHasNoMarginBottom
-					>
-						<Flex
-							gap={ 2 }
-							justify="flex-start"
-							aria-labelledby="eaar-object-position-opt-in-out-control"
-						>
-							<Button
-								icon={ eaarUseObjectPosition ? link : linkOff }
-								label={
-									eaarUseObjectPosition
-										? __(
-												'Disable object position',
-												'easy-architect'
-										  )
-										: __(
-												'Enable object position',
-												'easy-architect'
-										  )
-								}
-								showTooltip
-								variant={
-									eaarUseObjectPosition
-										? 'primary'
-										: 'secondary'
-								}
-								onClick={ () =>
-									setAttributes( {
-										eaarUseObjectPosition:
-											! eaarUseObjectPosition,
-									} )
-								}
-							/>
-						</Flex>
-					</BaseControl>
-				</InspectorControls>
-			</>
-		);
-	};
-}, 'withOptInOutControls' );
+                </InspectorControls>
+            </>
+        );
+    };
+}, 'withOptInOutControls');
 
 addFilter(
-	'editor.BlockEdit',
-	'easy-architect/with-opt-in-out-controls',
-	withOptInOutControls
+    'editor.BlockEdit',
+    'easy-architect/with-opt-in-out-controls',
+    withOptInOutControls
 );
 
 /**
@@ -184,60 +165,58 @@ addFilter(
  *
  * @since 1.2.2
  * @param {Object} BlockListBlock The original BlockListBlock component.
- * @return {Function} Enhanced BlockListBlock component with CSS variable applied.
+ * @returns {Function} Enhanced BlockListBlock component with CSS variable applied.
  */
 const withEAARObjectPositionVar = createHigherOrderComponent(
-	( BlockListBlock ) => {
-		return ( props ) => {
-			const { name, attributes } = props;
-			const supportedBlocks = [
-				'core/image',
-				'core/post-featured-image',
-			];
+    (BlockListBlock) => {
+        return (props) => {
+            const { name, attributes } = props;
+            const supportedBlocks = [
+                'core/image',
+                'core/post-featured-image',
+            ];
 
-			if ( ! supportedBlocks.includes( name ) ) {
-				return <BlockListBlock { ...props } />;
-			}
+            if ( ! supportedBlocks.includes( name ) ) {
+                return <BlockListBlock {...props} />;
+            }
+            
+            const attachmentId = name === 'core/image' ? attributes?.id : attributes?.eaarImageId
+            if ( ! attachmentId ) {
+                return <BlockListBlock {...props} />;
+            }
 
-			const attachmentId =
-				name === 'core/image'
-					? attributes?.id
-					: attributes?.eaarImageId;
-			if ( ! attachmentId ) {
-				return <BlockListBlock { ...props } />;
-			}
+            const { eaarUseObjectPosition = true } = attributes;
+            if ( ! eaarUseObjectPosition ) {
+                return <BlockListBlock {...props} />;
+            }
+            
+            const { imageData } = useImageData( attachmentId );
+            const objectPosition =
+                imageData?.meta?.eaar_object_position || 'center center';
 
-			const { eaarUseObjectPosition = true } = attributes;
-			if ( ! eaarUseObjectPosition ) {
-				return <BlockListBlock { ...props } />;
-			}
-
-			const { imageData } = useImageData( attachmentId );
-			const objectPosition =
-				imageData?.meta?.eaar_object_position || 'center center';
-
-			return (
-				<BlockListBlock
-					{ ...props }
-					wrapperProps={ {
-						...props.wrapperProps,
-						style: {
-							...props.wrapperProps?.style,
-							'--eaar-object-position': objectPosition,
-						},
-					} }
-				/>
-			);
-		};
-	},
-	'withEAARObjectPositionVar'
+            return (
+                <BlockListBlock
+                    {...props}
+                    wrapperProps={{
+                        ...props.wrapperProps,
+                        style: {
+                            ...props.wrapperProps?.style,
+                            '--eaar-object-position': objectPosition,
+                        },
+                    }}
+                />
+            );
+        };
+    },
+    'withEAARObjectPositionVar'
 );
 
 addFilter(
-	'editor.BlockListBlock',
-	'easy-architect/with-eaar-object-position-var',
-	withEAARObjectPositionVar
+    'editor.BlockListBlock',
+    'easy-architect/with-eaar-object-position-var',
+    withEAARObjectPositionVar
 );
+
 
 /**
  * Plugin component: Sets object-position CSS variable for the post Featured Image panel.
@@ -246,35 +225,27 @@ addFilter(
  * CSS variable to the document body, allowing editor styles to target the featured image preview.
  *
  * @since 1.2.2
- * @return {null} Render prop (no JSX output, only side effects).
+ * @returns {null} Render prop (no JSX output, only side effects).
  */
 const FeaturedImageObjectPositionVar = () => {
-	const featuredId = useSelect(
-		( select ) =>
-			select( 'core/editor' ).getEditedPostAttribute( 'featured_media' ),
-		[]
-	);
+    const featuredId = useSelect(
+        (select) => select('core/editor').getEditedPostAttribute('featured_media'),
+        []
+    );
 
-	const { imageData } = useImageData( featuredId );
-	const objectPosition =
-		imageData?.meta?.eaar_object_position || 'center center';
+    const { imageData } = useImageData(featuredId);
+    const objectPosition = imageData?.meta?.eaar_object_position || 'center center';
 
-	useEffect( () => {
-		const root = document.body;
-		if ( ! root ) {
-			return;
-		}
-		root.style.setProperty(
-			'--eaar-featured-object-position',
-			objectPosition
-		);
-		return () =>
-			root.style.removeProperty( '--eaar-featured-object-position' );
-	}, [ objectPosition ] );
+    useEffect(() => {
+        const root = document.body;
+        if (!root) return;
+        root.style.setProperty('--eaar-featured-object-position', objectPosition);
+        return () => root.style.removeProperty('--eaar-featured-object-position');
+    }, [objectPosition]);
 
-	return null;
+    return null;
 };
 
-registerPlugin( 'easy-architect-featured-object-position', {
-	render: FeaturedImageObjectPositionVar,
-} );
+registerPlugin('easy-architect-featured-object-position', {
+    render: FeaturedImageObjectPositionVar,
+});

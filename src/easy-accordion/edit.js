@@ -3,23 +3,25 @@
  */
 import { __ } from '@wordpress/i18n';
 import {
-	useBlockProps,
-	useInnerBlocksProps,
-	InspectorControls,
+    useBlockProps,
+    useInnerBlocksProps,
+    InspectorControls,
 } from '@wordpress/block-editor';
 import { useRef, useEffect } from '@wordpress/element';
 import { useSelect, select } from '@wordpress/data';
-import { store as blockEditorStore } from '@wordpress/block-editor';
 import { PanelBody, RangeControl, SelectControl } from '@wordpress/components';
+import { TEMPLATE } from './template';
+
 
 const TRANSITION_TIMING_SELECT_OPTIONS = [
-	{ label: 'ease', value: 'ease' },
-	{ label: 'ease-in', value: 'ease-in' },
-	{ label: 'ease-out', value: 'ease-out' },
-	{ label: 'ease-in-out', value: 'ease-in-out' },
-	{ label: 'linear', value: 'linear' },
-	{ label: 'bounce', value: 'cubic-bezier(0.3, 0.8, 0.3, 1.3)' },
+    { label: 'ease', value: 'ease' },
+    { label: 'ease-in', value: 'ease-in' },
+    { label: 'ease-out', value: 'ease-out' },
+    { label: 'ease-in-out', value: 'ease-in-out' },
+    { label: 'linear', value: 'linear' },
+    { label: 'bounce', value: 'cubic-bezier(0.3, 0.8, 0.3, 1.3)' },
 ];
+
 
 /**
  * Edit component for the Easy Accordion block.
@@ -28,270 +30,269 @@ const TRANSITION_TIMING_SELECT_OPTIONS = [
  * tracks the active accordion index, and keeps inner block
  * states synced in the editor.
  */
-export default function Edit( { clientId, attributes, setAttributes } ) {
-	const { animationSpeed, transitionTiming, activeIndex } = attributes;
+export default function Edit({ clientId, attributes, setAttributes }) {
+    const {
+        animationSpeed,
+        transitionTiming,
+        activeIndex
+    } = attributes;
 
-	const containerRef = useRef( null );
-	const activeIndexRef = useRef( activeIndex );
+    const containerRef = useRef(null);
+    const activeIndexRef = useRef(activeIndex);
 
-	/**
-	 * Retrieve inner blocks.
-	 */
-	const accordions = useSelect(
-		( select ) => select( 'core/block-editor' ).getBlocks( clientId ),
-		[]
-	);
 
-	/**
-	 * Utility to get all accordion DOM elements inside the container.
-	 */
-	const getAccordions = () => {
-		const container = containerRef.current;
-		const accordionEls = accordions.map( ( block ) => {
-			return container.querySelector(
-				`[data-block="${ block.clientId }"]`
-			);
-		} );
-		return accordionEls;
-	};
+    /**
+     * Retrieve inner blocks.
+     */
+    const accordions = useSelect(
+        (select) => select('core/block-editor').getBlocks(clientId),
+        []
+    );
 
-	// --- Panel + Toggle Controls -----------------------------
+    /**
+     * Utility to get all accordion DOM elements inside the container.
+     */
+    const getAccordions = () => {
+        const container = containerRef.current;
+        const accordionEls = accordions.map(block => {
+            return container.querySelector(`[data-block="${block.clientId}"]`);
+        });
+        return accordionEls;
+    };
 
-	const openPanel = ( accordion ) => {
-		const panel = accordion.querySelector( '.panel' );
-		if ( ! panel ) return;
-		panel.style.transition = `margin-top ${ animationSpeed }ms ${ transitionTiming }`;
-		panel.style.marginTop = '0';
-	};
+    // --- Panel + Toggle Controls -----------------------------
 
-	const closePanel = ( accordion ) => {
-		const panel = accordion.querySelector( '.panel' );
-		if ( ! panel ) return;
-		const height = panel.getBoundingClientRect().height;
-		panel.style.transition = `margin-top ${ animationSpeed }ms ${ transitionTiming }`;
-		panel.style.marginTop = `-${ height - 1 }px`;
-	};
+    const openPanel = (accordion) => {
+        const panel = accordion.querySelector('.panel');
+        if (!panel) return;
+        panel.style.transition = `margin-top ${animationSpeed}ms ${transitionTiming}`;
+        panel.style.marginTop = '0';
+    };
 
-	const openToggle = ( accordion ) => {
-		const toggle = accordion.querySelector( '.toggle' );
-		if ( ! toggle ) return;
-		toggle.style.transition = `transform ${ animationSpeed }ms ${ transitionTiming }`;
-		toggle.style.transform = 'rotate(90deg)';
-	};
+    const closePanel = (accordion) => {
+        const panel = accordion.querySelector('.panel');
+        if (!panel) return;
+        const height = panel.getBoundingClientRect().height;
+        panel.style.transition = `margin-top ${animationSpeed}ms ${transitionTiming}`;
+        panel.style.marginTop = `-${height - 1}px`;
+    };
 
-	const closeToggle = ( accordion ) => {
-		const toggle = accordion.querySelector( '.toggle' );
-		if ( ! toggle ) return;
-		toggle.style.transition = `transform ${ animationSpeed }ms ${ transitionTiming }`;
-		toggle.style.transform = 'rotate(0)';
-	};
+    const openToggle = (accordion) => {
+        const toggle = accordion.querySelector('.toggle');
+        if (!toggle) return;
+        toggle.style.transition = `transform ${animationSpeed}ms ${transitionTiming}`;
+        toggle.style.transform = 'rotate(90deg)';
+    };
 
-	/**
-	 * Combined open/close helpers
-	 */
-	const openAccordion = ( accordion ) => {
-		openPanel( accordion );
-		openToggle( accordion );
-	};
+    const closeToggle = (accordion) => {
+        const toggle = accordion.querySelector('.toggle');
+        if (!toggle) return;
+        toggle.style.transition = `transform ${animationSpeed}ms ${transitionTiming}`;
+        toggle.style.transform = 'rotate(0)';
+    };
 
-	const closeAccordion = ( accordion ) => {
-		closePanel( accordion );
-		closeToggle( accordion );
-	};
+    /**
+     * Combined open/close helpers
+     */
+    const openAccordion = (accordion) => {
+        openPanel(accordion);
+        openToggle(accordion);
+    };
 
-	// --- Sync helpers (non-animated) --------------------------
+    const closeAccordion = (accordion) => {
+        closePanel(accordion);
+        closeToggle(accordion);
+    };
 
-	/**
-	 * Instantly set toggle to "open" visual state without animation.
-	 */
-	const syncToggle = ( toggle ) => {
-		if ( ! toggle ) return;
-		toggle.style.transition = 'none';
-		toggle.style.transform = 'rotate(90deg)';
-	};
+    // --- Sync helpers (non-animated) --------------------------
 
-	/**
-	 * Instantly collapse a panel to its hidden position.
-	 */
-	const syncPanel = ( panel ) => {
-		if ( ! panel ) return;
-		const height = panel.getBoundingClientRect().height;
-		panel.style.transition = 'none';
-		panel.style.marginTop = `-${ height - 1 }px`;
-	};
+    /**
+     * Instantly set toggle to "open" visual state without animation.
+     */
+    const syncToggle = (toggle) => {
+        if (!toggle) return;
+        toggle.style.transition = 'none';
+        toggle.style.transform = 'rotate(90deg)';
+    };
 
-	/**
-	 * Sync an accordion’s open/closed state visually
-	 * without triggering transitions.
-	 */
-	const syncAccordion = ( accordion, index ) => {
-		const isOpen = index === activeIndex;
-		if ( isOpen ) {
-			const toggle = accordion.querySelector( '.toggle' );
-			syncToggle( toggle );
-		} else {
-			const panel = accordion.querySelector( '.panel' );
-			syncPanel( panel );
-		}
-	};
+    /**
+     * Instantly collapse a panel to its hidden position.
+     */
+    const syncPanel = (panel) => {
+        if (!panel) return;
+        const height = panel.getBoundingClientRect().height;
+        panel.style.transition = 'none';
+        panel.style.marginTop = `-${height - 1}px`;
+    };
 
-	// --- ResizeObserver ---------------------------------------
+    /**
+     * Sync an accordion’s open/closed state visually
+     * without triggering transitions.
+     */
+    const syncAccordion = (accordion, index) => {
+        const isOpen = index === activeIndex;
+        if (isOpen) {
+            const toggle = accordion.querySelector('.toggle');
+            syncToggle(toggle);
+        } else {
+            const panel = accordion.querySelector('.panel');
+            syncPanel(panel);
+        }
+    };
 
-	/**
-	 * On first mount and when accordion order changes,
-	 * sync their visual state and attach ResizeObservers
-	 * so closed panels stay consistent when resized.
-	 */
-	useEffect( () => {
-		const accordions = getAccordions();
-		const observers = [];
+    // --- ResizeObserver ---------------------------------------
 
-		accordions.forEach( ( accordion, index ) => {
-			syncAccordion( accordion, index );
+    /**
+     * On first mount and when accordion order changes,
+     * sync their visual state and attach ResizeObservers
+     * so closed panels stay consistent when resized.
+     */
+    useEffect(() => {
+        const accordions = getAccordions();
+        const observers = [];
 
-			const panel = accordion.querySelector( '.panel' );
-			if ( ! panel ) return;
+        accordions.forEach((accordion, index) => {
+            syncAccordion(accordion, index);
 
-			const observer = new ResizeObserver( () => {
-				// Only sync closed panels
-				if ( index !== activeIndexRef.current ) {
-					syncPanel( panel );
-				}
-			} );
+            const panel = accordion.querySelector('.panel');
+            if (!panel) return;
 
-			observer.observe( panel );
-			observers.push( observer );
-		} );
+            const observer = new ResizeObserver(() => {
+                // Only sync closed panels
+                if (index !== activeIndexRef.current) {
+                    syncPanel(panel);
+                }
+            });
 
-		return () => observers.forEach( ( obs ) => obs.disconnect() );
-	}, [ containerRef.current, accordions ] );
+            observer.observe(panel);
+            observers.push(observer);
+        });
 
-	// --- Selection Helpers ------------------------------------
+        return () => observers.forEach((obs) => obs.disconnect());
+    }, [containerRef.current, accordions]);
 
-	const isHeader = ( attributes ) => {
-		return (
-			attributes?.className?.split( ' ' ).includes( 'header' ) || false
-		);
-	};
+    // --- Selection Helpers ------------------------------------
 
-	const isPanel = ( attributes ) => {
-		return attributes?.className?.split( ' ' ).includes( 'panel' ) || false;
-	};
+    const isHeader = (attributes) => {
+        return attributes?.className?.split(' '). includes('header') || false;
+    };
 
-	const isAccordion = ( attributes ) => {
-		return attributes?.metadata?.eaarType === 'accordion';
-	};
+    const isPanel = (attributes) => {
+        return attributes?.className?.split(' '). includes('panel') || false;
+    }
 
-	// --- Click Handling ---------------------------------------
+    const isAccordion = (attributes) => {
+        return attributes?.metadata?.eaarType === 'accordion';
+    };
 
-	/**
-	 * When a user clicks within the accordion editor area:
-	 * - Determine if the click occurred in a header block.
-	 * - If so, toggle that accordion open/closed.
-	 * - Ensure only one accordion can be open at a time.
-	 */
-	const handleClick = ( event ) => {
-		// If click is outside the editor return (cos firering also on ui elements)
-		if (
-			! event.target.closest( '.wp-block-easy-architect-easy-accordion' )
-		) {
-			return;
-		}
+    // --- Click Handling ---------------------------------------
 
-		const editor = select( blockEditorStore );
-		const selectedBlock = editor.getSelectedBlockClientId();
-		if ( ! selectedBlock ) return;
+    /**
+     * When a user clicks within the accordion editor area:
+     * - Determine if the click occurred in a header block.
+     * - If so, toggle that accordion open/closed.
+     * - Ensure only one accordion can be open at a time.
+     */
+    const handleClick = (event) => {
 
-		// Walk up the hierarchy from the selected block to the root
-		const parents = editor.getBlockParents( selectedBlock, true );
-		const hierarchy = [ selectedBlock ].concat( parents );
+        // If click is outside the editor return (cos firering also on ui elements)
+        if (!event.target.closest('.wp-block-easy-architect-easy-accordion')) {
+            return;
+        }
 
-		let header = false;
-		let index = -1;
+        const store = select('core/block-editor');
+        const selectedBlock = store.getSelectedBlockClientId();
+        if (!selectedBlock) return;
 
-		for ( const id of hierarchy ) {
-			if ( id === clientId ) break;
+        // Walk up the hierarchy from the selected block to the root
+        const parents = store.getBlockParents(selectedBlock, true);
+        const hierarchy = [selectedBlock].concat(parents);
 
-			const attributes = editor.getBlockAttributes( id );
-			if ( ! attributes ) continue;
+        let header = false;
+        let index = -1;
 
-			if ( isPanel( attributes ) ) return;
+        for (const id of hierarchy) {
+            if (id === clientId) break;
 
-			if ( ! header && isHeader( attributes ) ) {
-				header = true;
-			} else if ( isAccordion( attributes ) ) {
-				index = editor.getBlockIndex( id );
-			}
-		}
+            const attributes = store.getBlockAttributes(id);
+            if (!attributes) continue;
 
-		if ( ! header || index === -1 ) return;
+            if (isPanel(attributes)) return;
 
-		const accordions = getAccordions();
-		const isSame = index === activeIndex;
-		const nextIndex = isSame ? null : index;
+            if (!header && isHeader(attributes)) {
+                header = true;
+            } else if (isAccordion(attributes)) {
+                index = store.getBlockIndex(id);
+            }
+        }
 
-		// Close previously open accordion if it exists
-		if ( activeIndex !== null && accordions[ activeIndex ] ) {
-			closeAccordion( accordions[ activeIndex ] );
-		}
+        if (!header || index === -1) return;
 
-		// Open the new one if it's not the same
-		if ( ! isSame && accordions[ index ] ) {
-			openAccordion( accordions[ index ] );
-		}
+        const accordions = getAccordions();
+        const isSame = index === activeIndex;
+        const nextIndex = isSame ? null : index;
 
-		// Update attributes + ref
-		setAttributes( { activeIndex: nextIndex } );
-		activeIndexRef.current = nextIndex;
-	};
+        // Close previously open accordion if it exists
+        if (activeIndex !== null && accordions[activeIndex]) {
+            closeAccordion(accordions[activeIndex]);
+        }
 
-	// --- Render -----------------------------------------------
+        // Open the new one if it's not the same
+        if (!isSame && accordions[index]) {
+            openAccordion(accordions[index]);
+        }
 
-	const blockProps = useBlockProps();
-	const { children, ...innerBlocksProps } = useInnerBlocksProps(
-		{ ref: containerRef },          // element props
-		{ renderAppender: false }       // InnerBlocks options
-	);
+        // Update attributes + ref
+        setAttributes({ activeIndex: nextIndex });
+        activeIndexRef.current = nextIndex;
+    };
 
-	return (
-		<>
-			<InspectorControls>
-				<PanelBody
-					title={ __( 'Accordion Settings', 'easy-architect' ) }
-				>
-					<RangeControl
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-						label={ __( 'Animation speed (ms)', 'easy-architect' ) }
-						value={ animationSpeed }
-						onChange={ ( value ) =>
-							setAttributes( { animationSpeed: value } )
-						}
-						min={ 100 }
-						max={ 2000 }
-						step={ 50 }
-					/>
-					<SelectControl
-						label={ __(
-							'Transition timing function',
-							'easy-architect'
-						) }
-						value={ transitionTiming }
-						options={ TRANSITION_TIMING_SELECT_OPTIONS }
-						onChange={ ( transitionTiming ) =>
-							setAttributes( { transitionTiming } )
-						}
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-					/>
-				</PanelBody>
-			</InspectorControls>
+    // --- Render -----------------------------------------------
 
-			<div { ...blockProps }>
-				<div { ...innerBlocksProps } onClick={ handleClick }>
-					{ children }
-				</div>
-			</div>
-		</>
-	);
+    const blockProps = useBlockProps();
+
+    const { children, ...innerBlocksProps } = useInnerBlocksProps(
+        {
+            ref: containerRef,
+        },
+        {
+            template: TEMPLATE,
+            renderAppender: false,
+        }
+    );
+
+    return (
+        <>
+            <InspectorControls>
+                <PanelBody title={__('Accordion Settings', 'easy-architect')}>
+                    <RangeControl
+                        __next40pxDefaultSize
+                        __nextHasNoMarginBottom
+                        label={__('Animation speed (ms)', 'easy-architect')}
+                        value={animationSpeed}
+                        onChange={(value) =>
+                            setAttributes({ animationSpeed: value })
+                        }
+                        min={100}
+                        max={2000}
+                        step={50}
+                    />
+                    <SelectControl
+                        label={ __('Transition timing function', 'easy-architect') }
+                        value={ transitionTiming }
+                        options={ TRANSITION_TIMING_SELECT_OPTIONS }
+                        onChange={(transitionTiming) => setAttributes({ transitionTiming })}
+                        __next40pxDefaultSize
+                        __nextHasNoMarginBottom
+                    />
+                </PanelBody>
+            </InspectorControls>
+
+            <div {...blockProps}>
+                <div {...innerBlocksProps} onClick={handleClick}>
+                    {children}
+                </div>
+            </div>
+        </>
+    );
 }

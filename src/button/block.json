@@ -9,46 +9,46 @@
 	"description": "A customizable button with optional scroll-to functionality",
 	"keywords": [ "button", "link", "scroll", "navigate" ],
 	"attributes": {
-		"url": {
-			"type": "string",
-			"default": ""
-		},
-		"linkTarget": {
-			"type": "string"
-		},
-		"rel": {
-			"type": "string"
-		},
-		"enableScroll": {
-			"type": "boolean",
-			"default": false
-		},
-		"scrollBehavior": {
-			"type": "string",
-			"default": "smooth"
-		},
-		"hoverEffect": {
-			"type": "string",
-			"default": "none"
-		}
-	},
+        "url": {
+            "type": "string",
+            "default": ""
+        },
+        "linkTarget": {
+            "type": "string"
+        },
+        "rel": {
+            "type": "string"
+        },
+        "enableScroll": {
+            "type": "boolean",
+            "default": false
+        },
+        "scrollBehavior": {
+            "type": "string",
+            "default": "smooth"
+        },
+        "hoverEffect": {
+            "type": "string",
+            "default": "none"
+        }
+    },
 	"supports": {
 		"html": false,
 		"anchor": true,
 		"__experimentalBorder": {
-			"color": true,
-			"radius": true,
-			"style": true,
-			"width": true
-		},
+            "color": true,
+            "radius": true,
+            "style": true,
+            "width": true
+        },
 		"color": {
-			"gradients": true,
-			"link": true,
-			"__experimentalDefaultControls": {
-				"background": true,
-				"text": true
-			}
-		},
+            "gradients": true,
+            "link": true,
+            "__experimentalDefaultControls": {
+                "background": true,
+                "text": true
+            }
+        },
 		"shadow": true,
 		"spacing": {
 			"margin": true,
@@ -61,21 +61,21 @@
 			}
 		},
 		"typography": {
-			"fontSize": true,
-			"lineHeight": true,
-			"__experimentalFontFamily": true,
-			"__experimentalTextDecoration": true,
-			"__experimentalFontStyle": true,
-			"__experimentalFontWeight": true,
-			"__experimentalLetterSpacing": true,
-			"__experimentalTextTransform": true,
-			"__experimentalWritingMode": true,
-			"__experimentalDefaultControls": {
-				"fontSize": true,
-				"fontAppearance": true,
-				"fontFamily": true
-			}
-		},
+            "fontSize": true,
+            "lineHeight": true,
+            "__experimentalFontFamily": true,
+            "__experimentalTextDecoration": true,
+            "__experimentalFontStyle": true,
+            "__experimentalFontWeight": true,
+            "__experimentalLetterSpacing": true,
+            "__experimentalTextTransform": true,
+            "__experimentalWritingMode": true,
+            "__experimentalDefaultControls": {
+                "fontSize": true,
+                "fontAppearance": true,
+                "fontFamily": true
+            }
+        },
 		"layout": {
 			"allowEditing": true,
 			"default": {
@@ -87,7 +87,7 @@
 		}
 	},
 	"textdomain": "easy-architect",
-	"parent": [ "easy-architect/easy-buttons" ],
+	"parent": ["easy-architect/easy-buttons"],
 	"example": {},
 	"editorScript": "file:./index.js",
 	"style": "file:./style-index.css",

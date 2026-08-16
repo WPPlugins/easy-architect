@@ -7,32 +7,32 @@
 	"category": "embed",
 	"icon": "embed-generic",
 	"description": "GDPR-compliant iframe wrapper for any external content",
-	"keywords": [ "iframe", "embed", "external", "gdpr", "dsgvo", "privacy" ],
+	"keywords": ["iframe", "embed", "external", "gdpr", "dsgvo", "privacy"],
 	"example": {},
 	"attributes": {
-		"url": {
-			"type": "string",
-			"default": ""
-		},
-		"title": {
-			"type": "string",
-			"default": ""
-		},
-		"thumbnailId": {
-			"type": "integer",
-			"default": 0
-		},
-		"noticeText": {
-			"type": "string",
-			"default": ""
-		},
-		"noticeUrl": {
-			"type": "string",
-			"default": ""
-		},
-		"aspectRatio": {
-			"type": "object"
-		},
+        "url": {
+            "type": "string",
+            "default": ""
+        },
+        "title": {
+            "type": "string",
+            "default": ""
+        },
+        "thumbnailId": {
+            "type": "integer",
+            "default": 0
+        },
+        "noticeText": {
+            "type": "string",
+            "default": ""
+        },
+        "noticeUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "aspectRatio": {
+            "type": "object"
+        },
 		"objectPosition": {
 			"type": "object"
 		},
@@ -41,16 +41,16 @@
 			"default": "medium"
 		},
 		"connections": {
-			"type": "object",
-			"default": {
-				"thumbnailId": {
-					"type": "image"
-				}
-			}
-		}
-	},
+            "type": "object",
+            "default": {
+                "thumbnailId": { 
+                    "type": "image" 
+                }
+            }
+        }
+    },
 	"supports": {
-		"align": [ "wide", "full" ],
+		"align": ["wide", "full"],
 		"color": {
 			"background": true,
 			"gradients": true,
@@ -62,20 +62,20 @@
 			"padding": false
 		},
 		"typography": {
-			"fontSize": true,
-			"lineHeight": true,
-			"__experimentalFontFamily": true,
-			"__experimentalTextDecoration": true,
-			"__experimentalFontStyle": true,
-			"__experimentalFontWeight": true,
-			"__experimentalLetterSpacing": true,
-			"__experimentalTextTransform": true,
-			"__experimentalWritingMode": true,
-			"__experimentalDefaultControls": {
-				"fontSize": true,
-				"fontAppearance": true
-			}
-		},
+            "fontSize": true,
+            "lineHeight": true,
+            "__experimentalFontFamily": true,
+            "__experimentalTextDecoration": true,
+            "__experimentalFontStyle": true,
+            "__experimentalFontWeight": true,
+            "__experimentalLetterSpacing": true,
+            "__experimentalTextTransform": true,
+            "__experimentalWritingMode": true,
+            "__experimentalDefaultControls": {
+                "fontSize": true,
+                "fontAppearance": true
+            }
+        },
 		"interactivity": {
 			"clientNavigation": true
 		}

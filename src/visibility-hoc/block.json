@@ -1,11 +1,11 @@
 {
-	"$schema": "https://schemas.wp.org/trunk/block.json",
-	"apiVersion": 3,
-	"name": "easy-architect/visibility-hoc",
-	"version": "1.2.1",
-	"title": "Easy Architect Visibility HOC",
-	"category": "plugin",
-	"description": "Responsive visibility controls for all blocks.",
-	"textdomain": "easy-architect",
-	"editorScript": "file:./index.js"
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "easy-architect/visibility-hoc",
+    "version": "1.2.1",
+    "title": "Easy Architect Visibility HOC",
+    "category": "plugin",
+    "description": "Responsive visibility controls for all blocks.",
+    "textdomain": "easy-architect",
+    "editorScript": "file:./index.js"
 }

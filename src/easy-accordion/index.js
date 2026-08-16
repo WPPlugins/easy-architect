@@ -5,10 +5,8 @@ import './style.scss';
 import Edit from './edit';
 import save from './save';
 import metadata from './block.json';
-import { TEMPLATE } from './template';
 
 registerBlockType( metadata.name, {
-	edit: Edit,
-	save,
-	template: TEMPLATE,
-} );
+    edit: Edit,
+    save
+});

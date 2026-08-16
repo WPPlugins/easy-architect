@@ -806,7 +806,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'easy-architect/easy-gallery',
-		'version' => '1.2.6',
+		'version' => '1.1.5',
 		'title' => 'Easy Gallery',
 		'category' => 'media',
 		'description' => 'Insert a Gallery to make a visual statement. Optionally connect to gallery meta fields.',
