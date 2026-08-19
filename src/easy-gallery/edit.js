@@ -46,7 +46,6 @@ export default function Edit({ attributes, setAttributes, connections, clientId 
     const blocks = useSelect((select) => select(blockEditorStore).getBlocks(clientId));
     const { insertBlock } = useDispatch(blockEditorStore);
     const [activeBlockIndex, setActiveBlockIndex] = useState(0);
-    
     const blockProps = useBlockProps({
         renderAppender: false
     });

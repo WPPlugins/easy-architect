@@ -41,9 +41,9 @@ function ConditionalMetaPlugin() {
  */
 function isPostTypeSupportsCustomFields() {
     const postType = select('core/editor').getCurrentPostType();
-    if (postType === 'page') {
+    /* if (postType === 'page') {
         return false;
-    }
+    } */
 
     const postTypeObject = select('core').getPostType(postType);
     if (!postTypeObject) {

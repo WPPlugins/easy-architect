@@ -25,7 +25,6 @@ export default function EasyGalleryControl({
     // Normalize value to always be an array for consistent handling
     const imageIds = Array.isArray(value) ? value : (value ? [value] : []);
     const isGallery = imageIds.length > 1;
-    
     // Get image objects from the editor store
     const { imageObjects } = useSelect((select) => {
         const { getEntityRecord } = select('core');
@@ -35,10 +34,10 @@ export default function EasyGalleryControl({
     }, [imageIds]);
 
     const handleOnSelect = (media) => {
-        if (disabled) return; // Prevent action when disabled
-        
-        // Always handle as array - let the consuming component decide what to do
-        const newIds = Array.isArray(media) ? media.map(m => m.id) : [media.id];
+        if (disabled) return;
+        const newIds = (Array.isArray(media) ? media : [media])
+            .filter(m => m?.id > 0)
+            .map(m => m.id);
         onChange(newIds);
     };
 
