@@ -91,11 +91,11 @@
 		},
 		"layout": {
 			"default": {
-                "type": "flex",
+				"type": "flex",
 				"orientation": "vertical",
 				"justifyContent": "stretch",
 				"flexWrap": "nowrap"
-            },
+			},
 			"allowSizingOnChildren": true,
 			"allowSwitching": false
 		},
@@ -104,16 +104,16 @@
 		}
 	},
 	"styles": [
-        {
-            "name": "default",
-            "label": "Default",
-            "isDefault": true
-        },
-        {
-            "name": "display",
-            "label": "Display"
-        }
-    ],
+		{
+			"name": "default",
+			"label": "Default",
+			"isDefault": true
+		},
+		{
+			"name": "display",
+			"label": "Display"
+		}
+	],
 	"textdomain": "easy-architect",
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",

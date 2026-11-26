@@ -19,15 +19,15 @@ type UseTriggerOptions = {
  * Attaches event listeners to a root element and triggers actions when events
  * occur on elements matching the selector. Uses event delegation for performance.
  *
- * @param ref - React ref to the root element
- * @param selector - CSS selector for target elements (uses closest())
- * @param action - Callback function receiving { event, target, root }
- * @param events - Array of event names to listen for (default: ['click'])
- * @param options - Configuration options
- * @param options.preventDefault - Prevent default event behavior (default: true)
- * @param options.stopPropagation - Stop event bubbling (default: false)
- * @param options.capture - Use capture phase (default: true)
- * @param options.keys - Filter keydown events by specific keys (e.g., ['Enter', 'ArrowLeft'])
+ * @param ref                     React ref to the root element
+ * @param selector                CSS selector for target elements (uses closest())
+ * @param action                  Callback function receiving { event, target, root }
+ * @param events                  Array of event names to listen for (default: ['click'])
+ * @param options                 Configuration options
+ * @param options.preventDefault  Prevent default event behavior (default: true)
+ * @param options.stopPropagation Stop event bubbling (default: false)
+ * @param options.capture         Use capture phase (default: true)
+ * @param options.keys            Filter keydown events by specific keys (e.g., ['Enter', 'ArrowLeft'])
  *
  * @example
  * // Click handler
@@ -47,8 +47,8 @@ type UseTriggerOptions = {
 export function useTrigger(
 	ref: { current: HTMLElement | null },
 	selector: string,
-	action: (ctx: TriggerContext) => void,
-	events: Array<keyof HTMLElementEventMap> = ['click'],
+	action: ( ctx: TriggerContext ) => void,
+	events: Array< keyof HTMLElementEventMap > = [ 'click' ],
 	options: UseTriggerOptions = {}
 ) {
 	const {
@@ -58,38 +58,57 @@ export function useTrigger(
 		keys,
 	} = options;
 
-	const keysDep = Array.isArray(keys) ? keys.join('|') : keys ?? '';
+	const keysDep = Array.isArray( keys ) ? keys.join( '|' ) : keys ?? '';
 
-	useEffect(() => {
+	useEffect( () => {
 		const root = ref?.current;
 
-		if (!root || !selector || typeof action !== 'function') return;
+		if ( ! root || ! selector || typeof action !== 'function' ) {
+			return;
+		}
 
-		const cleanups: Array<() => void> = [];
+		const cleanups: Array< () => void > = [];
 
-		const handler = (e: Event & { key?: string }) => {
-			const target = (e.target as Element | null)?.closest(selector);
-			if (!target) return;
-
-			// Only apply key filtering to keyboard events
-			if (keys && e.type === 'keydown') {
-				const list = Array.isArray(keys) ? keys : [keys];
-				if (!list.includes(e.key ?? '')) return;
+		const handler = ( e: Event & { key?: string } ) => {
+			const target = ( e.target as Element | null )?.closest( selector );
+			if ( ! target ) {
+				return;
 			}
 
-			if (preventDefault) e.preventDefault();
-			if (stopPropagation) e.stopPropagation();
+			// Only apply key filtering to keyboard events
+			if ( keys && e.type === 'keydown' ) {
+				const list = Array.isArray( keys ) ? keys : [ keys ];
+				if ( ! list.includes( e.key ?? '' ) ) {
+					return;
+				}
+			}
 
-			action({ event: e, target, root });
+			if ( preventDefault ) {
+				e.preventDefault();
+			}
+			if ( stopPropagation ) {
+				e.stopPropagation();
+			}
+
+			action( { event: e, target, root } );
 		};
 
-		events.forEach((eventName) => {
-			root.addEventListener(eventName, handler, capture);
-			cleanups.push(() =>
-				root.removeEventListener(eventName, handler, capture)
+		events.forEach( ( eventName ) => {
+			root.addEventListener( eventName, handler, capture );
+			cleanups.push( () =>
+				root.removeEventListener( eventName, handler, capture )
 			);
-		});
+		} );
 
-		return () => cleanups.forEach((fn) => fn());
-	}, [ref, selector, action, events.join('|'), preventDefault, stopPropagation, capture, keysDep]);
+		return () => cleanups.forEach( ( fn ) => fn() );
+	}, [
+		ref,
+		selector,
+		action,
+		events.join( '|' ),
+		preventDefault,
+		stopPropagation,
+		capture,
+		keysDep,
+	] );
 }

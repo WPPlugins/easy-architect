@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Easy Architect
  * Description:       Visually build custom post types, meta fields, and dynamic templates—no code. Extended blocks for icons, galleries, embeds, and dynamic content.
- * Version:           1.2.6
- * Requires at least: 6.8
+ * Version:           1.2.7
+ * Requires at least: 7.1
  * Requires PHP:      7.4
  * Author:            Jürgen Müller
  * License:           GPL-2.0-or-later
@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-define('EAAR_VERSION', '1.2.6');
-define('EAAR_DB_VERSION', '1.2.6');
+define('EAAR_VERSION', '1.2.7');
+define('EAAR_DB_VERSION', '1.2.7');
 define('EAAR_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('EAAR_PLUGIN_DIR', plugin_dir_path(__FILE__));
 

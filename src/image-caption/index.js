@@ -6,6 +6,6 @@ import Edit from './edit';
 import './style.scss';
 
 registerBlockType( metadata.name, {
-    ...metadata,
-    edit: Edit
-});
+	...metadata,
+	edit: Edit,
+} );
