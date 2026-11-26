@@ -290,17 +290,18 @@ class EAAR_Meta_Menu {
      */
     function get_post_type_slugs(): array {
         $wp_post_types = get_post_types([], 'names');
+        $allowed_capability_types = ['post', 'page'];
         $filtered = [];
 
         foreach ($wp_post_types as $slug) {
             $obj = get_post_type_object($slug);
             
-            if (!$obj || !isset($obj->capability_type) || $obj->capability_type !== 'post') {
+            if (!$obj || !isset($obj->capability_type) || !in_array($obj->capability_type, $allowed_capability_types)) {
                 continue;
             }
             
-            // Only include built-in 'post' type or custom post types
-            if (!($obj->_builtin === false || $slug === 'post')) {
+            // Only include built-in 'post/page' type or custom post types
+            if (!($obj->_builtin === false || $slug === 'post' || $slug === 'page')) {
                 continue;
             }
             

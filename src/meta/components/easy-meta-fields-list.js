@@ -8,10 +8,10 @@ import { STORE_KEY } from '../store/meta-fields-store';
 
 /**
  * Meta Fields List for Sidebar Plugin
- * 
+ *
  * Renders all registered meta fields for the current post type as editable controls.
  * Each field is automatically displayed with the appropriate control component based on its type.
- * 
+ *
  * Features:
  * - Automatic field discovery from meta fields store
  * - Universal control rendering via EasyMetaController
@@ -19,13 +19,13 @@ import { STORE_KEY } from '../store/meta-fields-store';
  * - Connection status indicators for each field
  * - Type-aware control selection (text, number, datetime, etc.)
  * - Optional help text from field descriptions
- * 
+ *
  * Integration:
  * - Used in sidebar plugin to show all available meta fields
  * - Connects to WordPress post meta via useEntityProp
  * - Fetches field definitions from STORE_KEY
  * - Displays connection status when fields are used by blocks
- * 
+ *
  * Usage:
  * ```javascript
  * // In sidebar plugin
@@ -35,51 +35,56 @@ import { STORE_KEY } from '../store/meta-fields-store';
  * ```
  */
 export default function EasyMetaFieldsList() {
-    /* === WORDPRESS DATA === */
-    
-    // Get current post type for field filtering
-    const postType = useSelect(
-        (select) => select('core/editor').getCurrentPostType(),
-        []
-    );
-    
-    // Get all registered meta fields for this post type
-    const metaFields = useSelect(
-        (select) => select(STORE_KEY).getMetaFields(postType),
-        [postType]
-    );
+	/* === WORDPRESS DATA === */
 
-    /* === META VALUE MANAGEMENT === */
-    
-    // WordPress entity prop for real-time meta synchronization
-    const [meta, setMeta] = useEntityProp('postType', postType, 'meta');
+	// Get current post type for field filtering
+	const postType = useSelect(
+		( select ) => select( 'core/editor' ).getCurrentPostType(),
+		[]
+	);
 
-    /* === RENDER === */
-    
-    // Early return if no meta fields registered
-    if (!metaFields?.length) {
-        return (
-            <div className="easy-meta-fields-list easy-meta-fields-list--empty">
-                <p className="easy-meta-fields-list__empty-message">
-                    {__('No meta fields registered for this post type.', 'easy-architect')}
-                </p>
-            </div>
-        );
-    }
+	// Get all registered meta fields for this post type
+	const metaFields = useSelect(
+		( select ) => select( STORE_KEY ).getMetaFields( postType ),
+		[ postType ]
+	);
 
-    return (
-        <div className="easy-meta-fields-list">
-            {metaFields.map(field => (
-                <EasyMetaController 
-                    key={field.meta_key}
-                    metaKeyController={field.meta_key}
-                    label={field.label || field.meta_key}
-                    type={field.type}
-                    value={meta[field.meta_key]}
-                    onChange={(newValue) => setMeta({ ...meta, [field.meta_key]: newValue })}
-                    {...(field.description && { help: field.description })}
-                />
-            ))}
-        </div>
-    );
+	/* === META VALUE MANAGEMENT === */
+
+	// WordPress entity prop for real-time meta synchronization
+	const [ meta, setMeta ] = useEntityProp( 'postType', postType, 'meta' );
+
+	/* === RENDER === */
+
+	// Early return if no meta fields registered
+	if ( ! metaFields?.length ) {
+		return (
+			<div className="easy-meta-fields-list easy-meta-fields-list--empty">
+				<p className="easy-meta-fields-list__empty-message">
+					{ __(
+						'No meta fields registered for this post type.',
+						'easy-architect'
+					) }
+				</p>
+			</div>
+		);
+	}
+
+	return (
+		<div className="easy-meta-fields-list">
+			{ metaFields.map( ( field ) => (
+				<EasyMetaController
+					key={ field.meta_key }
+					metaKeyController={ field.meta_key }
+					label={ field.label || field.meta_key }
+					type={ field.type }
+					value={ meta[ field.meta_key ] }
+					onChange={ ( newValue ) =>
+						setMeta( { ...meta, [ field.meta_key ]: newValue } )
+					}
+					{ ...( field.description && { help: field.description } ) }
+				/>
+			) ) }
+		</div>
+	);
 }

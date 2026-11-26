@@ -8,7 +8,12 @@
 	"icon": "excerpt-view",
 	"description": "Add a field with label and input to your Easy Form.",
 	"example": {},
-	"allowedBlocks": ["easy-architect/easy-form-label", "easy-architect/easy-form-input", "core/paragraph", "core/group"],
+	"allowedBlocks": [
+		"easy-architect/easy-form-label",
+		"easy-architect/easy-form-input",
+		"core/paragraph",
+		"core/group"
+	],
 	"supports": {
 		"anchor": true,
 		"__experimentalBorder": {
@@ -25,15 +30,15 @@
 				"text": true
 			}
 		},
-        "shadow": true,
+		"shadow": true,
 		"spacing": {
 			"margin": true,
 			"padding": true,
-            "blockGap": true,
+			"blockGap": true,
 			"__experimentalDefaultControls": {
 				"margin": false,
 				"padding": true,
-                "blockGap": true
+				"blockGap": true
 			}
 		},
 		"typography": {
@@ -50,13 +55,13 @@
 				"fontSize": true
 			}
 		},
-        "layout": {
+		"layout": {
 			"default": {
-                "type": "flex",
+				"type": "flex",
 				"orientation": "vertical",
 				"justifyContent": "stretch",
 				"flexWrap": "nowrap"
-            },
+			},
 			"allowSizingOnChildren": true,
 			"allowSwitching": false
 		},

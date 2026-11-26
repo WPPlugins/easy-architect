@@ -8,23 +8,23 @@
 	"icon": "text",
 	"description": "Add a label to your Easy Form.",
 	"example": {},
-    "parent": ["easy-architect/easy-form-field"],
-    "usesContext": [ "fieldId", "required", "isInputGroup" ],
-    "attributes": {
+	"parent": [ "easy-architect/easy-form-field" ],
+	"usesContext": [ "fieldId", "required", "isInputGroup" ],
+	"attributes": {
 		"content": {
 			"type": "string",
-            "default": ""
+			"default": ""
 		},
-        "fieldId": {
-            "type": "string"
-        },
+		"fieldId": {
+			"type": "string"
+		},
 		"isInputGroup": {
 			"type": "boolean"
 		},
 		"required": {
 			"type": "boolean"
 		}
-    },
+	},
 	"supports": {
 		"className": false,
 		"__experimentalBorder": {
@@ -41,7 +41,7 @@
 				"text": true
 			}
 		},
-        "shadow": true,
+		"shadow": true,
 		"spacing": {
 			"margin": true,
 			"padding": true,

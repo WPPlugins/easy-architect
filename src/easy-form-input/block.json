@@ -8,13 +8,13 @@
 	"icon": "button",
 	"description": "Add an input to your Easy Form.",
 	"example": {},
-	"parent": ["easy-architect/easy-form-field", "easy-architect/easy-form"],
+	"parent": [ "easy-architect/easy-form-field", "easy-architect/easy-form" ],
 	"usesContext": [ "fieldId", "label", "isInputGroup", "inputBlocks" ],
-    "attributes": {
-        "inputType": {
-            "type": "string",
-            "default": "text"
-        },
+	"attributes": {
+		"inputType": {
+			"type": "string",
+			"default": "text"
+		},
 		"fieldId": {
 			"type": "string",
 			"default": ""
@@ -68,7 +68,7 @@
 		"visibilityValue": {
 			"type": "string"
 		}
-    },
+	},
 	"supports": {
 		"className": false,
 		"__experimentalBorder": {
@@ -86,7 +86,7 @@
 			}
 		},
 		"html": false,
-        "shadow": true,
+		"shadow": true,
 		"spacing": {
 			"margin": true,
 			"padding": true,

@@ -7,36 +7,36 @@
 	"category": "embed",
 	"icon": "video-alt2",
 	"description": "GDPR-compliant YouTube video with local thumbnail caching",
-	"keywords": ["youtube", "video", "gdpr", "dsgvo", "privacy", "embed"],
+	"keywords": [ "youtube", "video", "gdpr", "dsgvo", "privacy", "embed" ],
 	"example": {},
 	"attributes": {
-        "videoId": {
-            "type": "string",
-            "default": ""
-        },
+		"videoId": {
+			"type": "string",
+			"default": ""
+		},
 		"startTime": {
 			"type": "number",
 			"default": 0
 		},
-        "related": {
-            "type": "boolean",
-            "default": false
-        },
-        "noticeText": {
-            "type": "string",
-            "default": ""
-        },
-        "noticeUrl": {
-            "type": "string",
-            "default": ""
-        },
+		"related": {
+			"type": "boolean",
+			"default": false
+		},
+		"noticeText": {
+			"type": "string",
+			"default": ""
+		},
+		"noticeUrl": {
+			"type": "string",
+			"default": ""
+		},
 		"fontSize": {
 			"type": "string",
 			"default": "medium"
 		}
-    },
+	},
 	"supports": {
-		"align": ["wide", "full"],
+		"align": [ "wide", "full" ],
 		"color": {
 			"text": true,
 			"link": true,
@@ -47,20 +47,20 @@
 			"padding": false
 		},
 		"typography": {
-            "fontSize": true,
-            "lineHeight": true,
-            "__experimentalFontFamily": true,
-            "__experimentalTextDecoration": true,
-            "__experimentalFontStyle": true,
-            "__experimentalFontWeight": true,
-            "__experimentalLetterSpacing": true,
-            "__experimentalTextTransform": true,
-            "__experimentalWritingMode": true,
-            "__experimentalDefaultControls": {
-                "fontSize": true,
-                "fontAppearance": true
-            }
-        },
+			"fontSize": true,
+			"lineHeight": true,
+			"__experimentalFontFamily": true,
+			"__experimentalTextDecoration": true,
+			"__experimentalFontStyle": true,
+			"__experimentalFontWeight": true,
+			"__experimentalLetterSpacing": true,
+			"__experimentalTextTransform": true,
+			"__experimentalWritingMode": true,
+			"__experimentalDefaultControls": {
+				"fontSize": true,
+				"fontAppearance": true
+			}
+		},
 		"interactivity": {
 			"clientNavigation": true
 		}

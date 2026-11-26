@@ -7,7 +7,7 @@ import save from './save';
 import metadata from './block.json';
 
 registerBlockType( metadata.name, {
-    ...metadata,
-    edit: Edit,
-    save
-});
+	...metadata,
+	edit: Edit,
+	save,
+} );

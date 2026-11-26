@@ -2,9 +2,9 @@
 Contributors:      juergen74
 Donate link:       https://www.paypal.com/donate?hosted_button_id=SQH5ZTLK3RY7Q
 Tags:              custom post type, meta, custom fields, templates, block bindings
-Tested up to:      6.9
-Stable tag:        1.2.4
-Requires at least: 6.7
+Tested up to:      7.2
+Stable tag:        1.2.7
+Requires at least: 7.1
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -23,6 +23,7 @@ Whether for a movie database, portfolio, or any custom content, Easy Architect g
 * Visual creation and management of custom post types and meta fields
 * Dynamic template building with the block editor—no PHP required
 * Universal meta field connections: bind many blocks to meta fields, with real-time sync and visual indicators
+* Auto-unpublish feature for datetime meta fields - automatically change post status to draft at a specified date and time.
 * Enhanced Group block: hide groups if meta fields are empty for dynamic layouts
 * Drag & drop meta field ordering and intuitive admin UI
 * Compatibility with WordPress core blocks and block bindings
@@ -69,6 +70,18 @@ The curvature slider morphs icons from geometric to organic shapes, giving you i
 8. Easy Accordion Block with Easy Glyph Picker.
 
 == Changelog ==
+
+= 1.2.7 =
+* Improved compatibility with WordPress 7.2.
+* Updated core dependencies for better security and performance.
+* Fixed minor UI issues in the [Name of Block] block.
+
+= 1.2.6 =
+* Fixed: Easy Gallery no longer returns image ID 0 for newly uploaded images.
+
+= 1.2.5 =
+* Fixed: Easy Form template email field now uses email input type by default.
+* Fixed: Easy iFrame Embed now properly loads the content on click: "Load Content" 
 
 = 1.2.4 =
 * Quickfix: Plugin updates now properly apply database changes automatically.

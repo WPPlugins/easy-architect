@@ -12,6 +12,10 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+/** @var array $attributes */
+/** @var WP_Block $block */
+/** @var string $content */
+
 (function() use ($attributes, $block) {
 
     // Get block attributes with defaults
